@@ -1,0 +1,4745 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>LY FIXMAN - ລະບົບຈັດການຮ້ອມແປງ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <style>
+    :root {
+      --primary: #14533c;
+      --primary-dark: #0c3828;
+      --primary-light: #edf5f1;
+      --gold: #c69214;
+      --gold-light: #fbf7eb;
+      --bg: #eef1ef;
+      --card: #ffffff;
+      --text: #18201c;
+      --muted: #66706b;
+      --border: #dde3df;
+      --danger: #c93b47;
+      --danger-light: #fdf2f3;
+      --info: #1d5bbf;
+      --info-light: #f0f5fc;
+      --radius: 16px;
+      --shadow: 0 2px 10px rgba(18, 38, 28, 0.045), 0 1px 2px rgba(18, 38, 28, 0.03);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Phetsarath OT", "Noto Sans Lao", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top, #e2e7e4 0%, #d4dbd7 100%);
+      color: var(--text);
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .en-num {
+      font-family: "Phetsarath OT", "Noto Sans Lao", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+    }
+
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg);
+      position: relative;
+      padding-bottom: 92px;
+      box-shadow: 0 10px 40px rgba(15, 28, 22, 0.12);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(221, 227, 223, 0.85);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #196449 0%, #0d3b2a 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(198, 146, 20, 0.75);
+      box-shadow: 0 3px 10px rgba(20, 83, 60, 0.18);
+      overflow: hidden;
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-title-wrap {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+      flex-wrap: wrap;
+    }
+
+    .role-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .role-owner {
+      background: #eaf4ef;
+      color: #14533c;
+      border-color: #c5dfd2;
+    }
+
+    .role-staff {
+      background: #fbf6e8;
+      color: #8c6405;
+      border-color: #ebd596;
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #1b8a5a;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .sync-dot.synced { background: #1b8a5a; box-shadow: 0 0 0 3px rgba(27, 138, 90, 0.14); }
+    .sync-dot.syncing { background: #e0a800; }
+    .sync-dot.error { background: #c93b47; }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #f8faf9;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+      background: #edf1ef;
+    }
+
+    .login-screen {
+      padding: 34px 18px 40px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: linear-gradient(180deg, #f5f7f6 0%, #eaefec 100%);
+    }
+
+    .login-card {
+      background: var(--card);
+      border: 1px solid rgba(221, 227, 223, 0.9);
+      border-radius: 24px;
+      padding: 28px 22px;
+      box-shadow: 0 14px 36px rgba(16, 36, 26, 0.08), 0 2px 6px rgba(16, 36, 26, 0.03);
+      text-align: center;
+    }
+
+    .login-lock-badge {
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      margin: 0 auto 12px;
+      background: linear-gradient(145deg, #185e44 0%, #0d3828 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      border: 1.5px solid rgba(198, 146, 20, 0.55);
+      box-shadow: 0 10px 22px rgba(20, 83, 60, 0.2);
+    }
+
+    .login-shop-name {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      letter-spacing: 0.03em;
+      line-height: 1.25;
+      margin-bottom: 18px;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .input-with-icon {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-with-icon input {
+      padding-right: 42px;
+    }
+
+    .eye-toggle-btn {
+      position: absolute;
+      right: 10px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 16px;
+      padding: 4px;
+      color: var(--muted);
+    }
+
+    .login-submit-btn {
+      background: linear-gradient(180deg, #186247 0%, #114733 100%);
+      color: #fff;
+      border: 1px solid #0e3d2b;
+      border-radius: 13px;
+      padding: 13px 16px;
+      width: 100%;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(20, 83, 60, 0.22);
+      transition: all 0.15s ease;
+    }
+
+    .login-submit-btn:active {
+      transform: scale(0.985);
+    }
+
+    .view-section {
+      display: none;
+      padding: 16px;
+      animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(221, 227, 223, 0.9);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 13px 14px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-box::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 12px;
+      bottom: 12px;
+      width: 3.5px;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .stat-box.green { background: #ffffff; border-color: #d6e6de; }
+    .stat-box.green::before { background: var(--primary); }
+
+    .stat-box.gold { background: #ffffff; border-color: #ece1c2; }
+    .stat-box.gold::before { background: var(--gold); }
+
+    .stat-box.red { background: #ffffff; border-color: #efd4d7; }
+    .stat-box.red::before { background: var(--danger); }
+
+    .stat-box.blue { background: #ffffff; border-color: #d3e0f3; }
+    .stat-box.blue::before { background: var(--info); }
+
+    .stat-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .stat-val {
+      font-size: clamp(14px, 4vw, 17.5px);
+      font-weight: 700;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .stat-box.green .stat-val { color: var(--primary); }
+    .stat-box.gold .stat-val { color: #9c7106; }
+    .stat-box.red .stat-val { color: var(--danger); }
+    .stat-box.blue .stat-val { color: var(--info); }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .quick-actions .btn {
+      padding: 10px 6px;
+      font-size: 12px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 15px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(180deg, #186247 0%, #124b36 100%);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(20, 83, 60, 0.18);
+    }
+    .btn-gold {
+      background: linear-gradient(180deg, #d49e1c 0%, #b8860f 100%);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(198, 146, 20, 0.2);
+    }
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    }
+    .btn-danger {
+      background: var(--danger-light);
+      color: var(--danger);
+      border: 1px solid #f0c4c8;
+    }
+    .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 10px; }
+    .btn-block { width: 100%; }
+
+    .filter-row {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+
+    .filter-row::-webkit-scrollbar { display: none; }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: #f8faf9;
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(20, 83, 60, 0.2);
+    }
+
+    .doc-item {
+      background: #fcfdfd;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 10px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.025);
+      transition: border-color 0.15s;
+    }
+
+    .doc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .doc-id { font-weight: 700; font-size: 14px; color: var(--primary); }
+    .doc-type-badge { font-size: 11px; padding: 2px 8px; border-radius: 7px; font-weight: 700; }
+    .badge-receipt { background: #eaf4ef; color: #14533c; }
+    .badge-repair { background: #fbf6e8; color: #8c6405; }
+    .badge-order { background: #eef4fc; color: #1d5bbf; }
+    .doc-meta { font-size: 12px; color: var(--muted); margin-bottom: 8px; line-height: 1.45; }
+    .doc-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 9px;
+      border-top: 1px solid #edf1ef;
+      flex-wrap: wrap;
+    }
+
+    .doc-amount { font-weight: 700; font-size: 14px; color: var(--text); }
+    .doc-actions { display: flex; gap: 6px; }
+
+    .form-group { margin-bottom: 11px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    label { display: block; font-size: 12px; font-weight: 700; color: #47524c; margin-bottom: 5px; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d5ddd8;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--text);
+      background: #fcfdfd;
+      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(20, 83, 60, 0.1);
+    }
+
+    .type-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #eaefec;
+      padding: 4px;
+      border-radius: 13px;
+      margin-bottom: 14px;
+    }
+
+    .type-switch.three-cols {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .type-btn {
+      border: none;
+      background: transparent;
+      padding: 9px 6px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      color: var(--muted);
+      transition: all 0.15s ease;
+    }
+
+    .type-btn.active {
+      background: var(--card);
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    .item-row-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px;
+      margin-bottom: 9px;
+      background: #f9fbfa;
+    }
+
+    .item-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .total-box {
+      background: #f4f8f6;
+      border: 1px solid #cfe0d7;
+      border-radius: 14px;
+      padding: 13px;
+      margin-top: 12px;
+    }
+
+    .total-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+
+    .total-line:last-child { margin-bottom: 0; }
+    .total-line.grand {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+      padding-top: 6px;
+      border-top: 1px dashed #b9d2c5;
+    }
+
+    .tech-banner {
+      background: var(--gold-light);
+      border: 1px solid #ebd596;
+      border-radius: 13px;
+      padding: 11px 13px;
+      margin-bottom: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .order-period-box {
+      background: var(--info-light);
+      border: 1px solid #c9dbf5;
+      border-radius: 13px;
+      padding: 11px 12px;
+      margin-bottom: 12px;
+    }
+
+    .perm-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .perm-check {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: #f8faf9;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .perm-check input {
+      width: auto;
+      margin: 0;
+    }
+
+    .report-page-card {
+      background: #ffffff;
+      border: 1px solid #d5e2da;
+      border-radius: 16px;
+      padding: 16px 16px;
+      color: #18201c;
+      box-shadow: 0 6px 24px rgba(15, 45, 32, 0.06);
+      margin-bottom: 14px;
+    }
+
+    .report-page-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .report-top-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .report-brand-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .report-logo-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #165940 0%, #0d3828 100%);
+      color: #ffffff;
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 15px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .report-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .report-shop-name {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.25;
+      text-align: left;
+    }
+
+    .report-tagline-txt {
+      font-size: 11px;
+      font-weight: 700;
+      color: #b5830a;
+      line-height: 1.3;
+      margin-top: 1px;
+      text-align: left;
+    }
+
+    .report-sub {
+      font-size: 10.5px;
+      color: var(--muted);
+      line-height: 1.35;
+      text-align: left;
+      margin-top: 2px;
+    }
+
+    .report-print-date {
+      font-size: 10.5px;
+      color: var(--muted);
+      text-align: right;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .report-main-title {
+      text-align: center;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 4px 0 11px;
+      line-height: 1.3;
+    }
+
+    .report-page-card .summary-grid {
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    .report-page-card .stat-box {
+      border-radius: 13px;
+      padding: 10px 12px;
+      box-shadow: none;
+    }
+
+    .report-page-card .stat-box::before {
+      display: none;
+    }
+
+    .report-page-card .stat-box.green { background: #edf7f1; border: 1px solid #c6e4d2; }
+    .report-page-card .stat-box.gold { background: #fcf8ea; border: 1px solid #efe0a8; }
+    .report-page-card .stat-box.red { background: #fdf0f1; border: 1px solid #f5ccd0; }
+    .report-page-card .stat-box.blue { background: #edf5fc; border: 1px solid #c6e0f7; }
+
+    .report-page-card .stat-label {
+      font-size: 11px;
+      margin-bottom: 3px;
+      line-height: 1.25;
+      color: #5c6862;
+    }
+
+    .report-page-card .stat-val {
+      font-size: 15.5px;
+      line-height: 1.25;
+    }
+
+    .report-list-heading {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      padding-bottom: 5px;
+      border-bottom: 1px solid #d5e2da;
+      margin-bottom: 6px;
+    }
+
+    .report-entry-item {
+      padding: 7px 2px;
+      border-bottom: 1px dashed #dce5df;
+    }
+
+    .report-entry-item:last-child {
+      border-bottom: none;
+    }
+
+    .report-entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #18201c;
+      line-height: 1.35;
+    }
+
+    .report-entry-amt {
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .report-entry-meta {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.4;
+      margin-top: 2px;
+    }
+
+    .report-page-card .signature-row {
+      gap: 24px;
+      margin-top: 26px;
+      font-size: 12px;
+    }
+
+    .report-page-card .sig-line {
+      height: 54px;
+      margin-bottom: 6px;
+    }
+
+    .report-sig-sub {
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .report-page-card.a4-export-sheet {
+      width: 794px !important;
+      max-width: 794px !important;
+      min-height: 1123px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      padding: 32px 38px !important;
+      margin: 0 !important;
+    }
+
+    .report-page-card.a4-export-sheet .report-shop-name { font-size: 20px !important; }
+    .report-page-card.a4-export-sheet .report-tagline-txt { font-size: 13px !important; }
+    .report-page-card.a4-export-sheet .report-sub { font-size: 12px !important; }
+    .report-page-card.a4-export-sheet .report-print-date { font-size: 12px !important; }
+    .report-page-card.a4-export-sheet .report-main-title { font-size: 19px !important; margin: 8px 0 14px !important; }
+    .report-page-card.a4-export-sheet .stat-label { font-size: 13px !important; }
+    .report-page-card.a4-export-sheet .stat-val { font-size: 19px !important; }
+    .report-page-card.a4-export-sheet .report-list-heading { font-size: 15px !important; }
+    .report-page-card.a4-export-sheet .report-entry-top { font-size: 14px !important; }
+    .report-page-card.a4-export-sheet .report-entry-meta { font-size: 12.5px !important; }
+    .report-page-card.a4-export-sheet .signature-row { font-size: 14px !important; margin-top: 34px !important; }
+    .report-page-card.a4-export-sheet .sig-line { height: 64px !important; margin-bottom: 8px !important; }
+    .report-page-card.a4-export-sheet .report-sig-sub { font-size: 12px !important; }
+
+    .bill-sheet {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 16px;
+      color: #18201c;
+      border: 1px solid #dce5df;
+      box-shadow: var(--shadow);
+    }
+
+    .bill-top-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e6ece8;
+    }
+
+    .bill-brand-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .bill-circle-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .bill-circle-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .bill-meta-right {
+      text-align: right;
+      flex-shrink: 0;
+      font-size: 11.5px;
+    }
+
+    .bill-doc-code {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .bill-center-heading {
+      text-align: center;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 10px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .bill-info-panel {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 10px;
+      background: #f4faf6;
+      border: 1px solid #d5e7dc;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 11.5px;
+    }
+
+    .bill-info-right {
+      text-align: right;
+      border-left: 1px solid #d5e7dc;
+      padding-left: 10px;
+    }
+
+    .bill-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 12px;
+      font-size: 11.5px;
+    }
+
+    .bill-table th {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 8px 8px;
+      font-weight: 700;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    .bill-table th:nth-child(2),
+    .bill-table td:nth-child(2) {
+      text-align: left;
+      padding-right: 10px;
+    }
+
+    .bill-table th:nth-child(3),
+    .bill-table td:nth-child(3) {
+      text-align: center;
+      padding-left: 6px;
+      padding-right: 10px;
+    }
+
+    .bill-table th:nth-child(4),
+    .bill-table td:nth-child(4) {
+      text-align: right;
+      padding-left: 10px;
+      padding-right: 14px;
+      white-space: nowrap;
+    }
+
+    .bill-table th:nth-child(5),
+    .bill-table td:nth-child(5) {
+      text-align: right;
+      padding-left: 14px;
+      white-space: nowrap;
+    }
+
+    .bill-table td {
+      padding: 9px 8px;
+      border-bottom: 1px solid #eef2ef;
+      vertical-align: top;
+    }
+
+    .bill-summary-card {
+      display: grid;
+      grid-template-columns: 116px 1fr;
+      gap: 10px;
+      align-items: center;
+      background: #f6f9f7;
+      border: 1px solid #e2eae5;
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+
+    .bill-qr-box {
+      background: #ffffff;
+      border: 1.5px solid #9ad3b3;
+      border-radius: 10px;
+      padding: 6px;
+      text-align: center;
+    }
+
+    .bill-qr-box img {
+      width: 96px;
+      height: 96px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .bill-calc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+    }
+
+    .bill-calc-table td {
+      padding: 3px 2px;
+    }
+
+    .bill-calc-table td:last-child {
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .bill-footer-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--primary);
+      font-weight: 700;
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px solid #e8ece9;
+    }
+
+    .signature-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 46px;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .sig-line {
+      border-bottom: 1px dotted #64746d;
+      height: 58px;
+      margin-bottom: 8px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(221, 227, 223, 0.9);
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      padding: 7px 6px 10px;
+      z-index: 50;
+      box-shadow: 0 -4px 20px rgba(15, 28, 22, 0.05);
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      padding: 5px 2px;
+      border-radius: 11px;
+      min-width: 0;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn span.nav-ico {
+      font-size: 17px;
+      line-height: 1.1;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 24, 20, 0.5);
+      backdrop-filter: blur(3px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--card);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 440px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 18px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.2);
+    }
+
+    .toast {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-12px);
+      background: #1c2621;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.22s;
+      max-width: 90%;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .browser-alert-banner {
+      position: fixed;
+      top: 62px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      width: calc(100% - 24px);
+      max-width: 456px;
+      background: #ffffff;
+      border: 2px solid var(--primary);
+      border-left: 6px solid var(--gold);
+      border-radius: 15px;
+      padding: 11px 14px;
+      z-index: 220;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      box-shadow: 0 12px 30px rgba(15, 45, 32, 0.2);
+    }
+
+    .browser-alert-banner.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+
+    .browser-alert-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .browser-alert-body {
+      font-size: 12px;
+      color: var(--text);
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 14px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .code-box {
+      background: #141a17;
+      color: #d8f3dc;
+      padding: 11px;
+      border-radius: 11px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 11px;
+      max-height: 170px;
+      overflow: auto;
+      white-space: pre;
+      margin-bottom: 8px;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 10mm 12mm;
+    }
+
+    @media print {
+      body { background: #fff !important; margin: 0; padding: 0; }
+      .topbar, .bottom-nav, .toast, .browser-alert-banner, .modal-backdrop, #loginScreen, .no-print { display: none !important; }
+      .app-shell { max-width: 100% !important; width: 100% !important; box-shadow: none !important; padding-bottom: 0 !important; background: #fff !important; margin: 0 !important; }
+      .view-section { display: none !important; padding: 0 !important; margin: 0 !important; }
+      #view-printbill.active, #view-reports.active { display: block !important; }
+      .card { border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; }
+      .report-page-card {
+        width: 100% !important;
+        max-width: 100% !important;
+        border: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        padding: 4px 6px !important;
+        margin: 0 !important;
+        page-break-after: always;
+        break-after: page;
+      }
+      .report-page-card:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .report-entry-item {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .report-page-card .signature-row {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+  <div id="browserAlertBanner" class="browser-alert-banner" role="alert">
+    <div class="browser-alert-title">
+      <span id="browserAlertTitleText">🔔 ແຈ້ງເຕືອນການບັນທຶກ</span>
+      <button type="button" id="btnCloseAlertBanner" style="border:none;background:none;font-size:14px;cursor:pointer;color:var(--muted);padding:0 2px;">✕</button>
+    </div>
+    <div class="browser-alert-body en-num" id="browserAlertBodyText"></div>
+  </div>
+
+  <div class="app-shell">
+    <header class="topbar" id="appTopbar" style="display:none;">
+      <div class="brand-box">
+        <div class="brand-logo" id="topBrandLogo">LY</div>
+        <div class="brand-title-wrap">
+          <div class="brand-title" id="topBrandName">LY FIXMAN</div>
+          <div class="brand-sub">
+            <span class="sync-dot synced" id="syncDot"></span>
+            <span id="syncStatusText">ພ້ອມໃຊ້ງານ</span>
+            <button type="button" class="role-badge role-staff" id="btnSwitchRoleBadge" title="ສະຫຼັບບັນຊີ">
+              <span id="roleBadgeText">👤 ພະນັກງານ</span>
+            </button>
+            <button type="button" class="btn btn-danger btn-sm" id="btnTopLogout" style="padding:2px 8px;font-size:10.5px;border-radius:8px;" title="ອອກຈາກລະບົບ">🚪 ອອກ</button>
+          </div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="icon-btn" id="btnTopSync" title="ຊິ້ງຂໍ້ມູນ Cloud">🔄</button>
+        <button type="button" class="icon-btn" id="btnTopSettings" title="ຕັ້ງຄ່າ">⚙️</button>
+      </div>
+    </header>
+
+    <section id="loginScreen" class="login-screen" style="display:flex;">
+      <div class="login-card">
+        <div class="login-lock-badge">🔒</div>
+        <div class="login-shop-name" id="loginShopName">LY FIXMAN</div>
+
+        <div class="form-group" style="text-align:left;">
+          <label for="loginAccountSelect">ເລືອກບັນຊີ</label>
+          <select id="loginAccountSelect">
+            <option value="owner">👑 ເຈົ້າຂອງຮ້ານ</option>
+            <option value="staff_guest">👤 ພະນັກງານ</option>
+          </select>
+        </div>
+
+        <div class="form-group" style="text-align:left;">
+          <label for="loginPinInput">ລະຫັດ PIN</label>
+          <div class="input-with-icon">
+            <input type="password" id="loginPinInput" placeholder="ໃສ່ລະຫັດ PIN" autocomplete="off" />
+            <button type="button" class="eye-toggle-btn" id="btnTogglePinEye" title="ເບິ່ງ/ເຊື່ອງລະຫັດ">👁️</button>
+          </div>
+          <div style="display:flex;justify-content:flex-end;align-items:center;margin-top:5px;">
+            <button type="button" id="btnForgotPin" style="border:none;background:none;color:#0d6efd;font-size:11.5px;font-weight:700;cursor:pointer;padding:0;">ລືມລະຫັດ PIN?</button>
+          </div>
+        </div>
+
+        <button type="button" class="login-submit-btn" id="btnLoginSubmit">ເຂົ້າສູ່ລະບົບ</button>
+      </div>
+    </section>
+
+    <main id="mainAppContent" style="display:none;">
+      <section id="view-home" class="view-section active">
+        <div class="summary-grid">
+          <div class="stat-box green">
+            <div class="stat-label">ຍອດໃນເດືອນ (₭)</div>
+            <div class="stat-val en-num" id="dashMonthTotal">₭ 0</div>
+          </div>
+          <div class="stat-box gold">
+            <div class="stat-label">ມັດຈຳ (₭)</div>
+            <div class="stat-val en-num" id="dashDepositTotal">₭ 0</div>
+          </div>
+          <div class="stat-box red">
+            <div class="stat-label">ຄ້າງຊຳລະ (₭)</div>
+            <div class="stat-val en-num" id="dashBalanceTotal">₭ 0</div>
+          </div>
+          <div class="stat-box blue">
+            <div class="stat-label">ຍອດໃນປີ (₭)</div>
+            <div class="stat-val en-num" id="dashYearTotal">₭ 0</div>
+          </div>
+        </div>
+
+        <div class="quick-actions">
+          <button type="button" class="btn btn-primary" id="btnQuickReceipt">🧾 ໃບຮັບເງິນ</button>
+          <button type="button" class="btn btn-outline" id="btnQuickRepair">🔧 ໃບຮັບສ້ອມ</button>
+          <button type="button" class="btn btn-outline" id="btnQuickOrder">📦 ໃບສັ່ງເຄື່ອງ</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>ລາຍການລ່າສຸດ</span>
+            <span style="font-size:12px;color:var(--muted);" class="en-num" id="homeDocCount">0 ລາຍການ</span>
+          </div>
+          <div class="filter-row" id="homeFilters">
+            <button type="button" class="chip active" data-filter="all">ທັງໝົດ</button>
+            <button type="button" class="chip" data-filter="repair">ໃບຮັບສ້ອມ</button>
+            <button type="button" class="chip" data-filter="receipt">ໃບຮັບເງິນ</button>
+            <button type="button" class="chip" data-filter="order">ໃບສັ່ງເຄື່ອງ</button>
+            <button type="button" class="chip" data-filter="pending">ກຳລັງສ້ອມ / ຄ້າງ</button>
+            <button type="button" class="chip" data-filter="done">ສຳເລັດແລ້ວ</button>
+          </div>
+          <div id="homeDocList"></div>
+        </div>
+      </section>
+
+      <section id="view-docs" class="view-section">
+        <div class="card">
+          <div class="card-title">
+            <span>📄 ເອກະສານທັງໝົດ</span>
+            <button type="button" class="btn btn-primary btn-sm" id="btnDocsNew">+ ສ້າງໃໝ່</button>
+          </div>
+          <div class="filter-row" id="docsTypeFilters">
+            <button type="button" class="chip active" data-docfilter="all">ທັງໝົດ</button>
+            <button type="button" class="chip" data-docfilter="receipt">ໃບຮັບເງິນ</button>
+            <button type="button" class="chip" data-docfilter="repair">ໃບຮັບສ້ອມ</button>
+            <button type="button" class="chip" data-docfilter="order">ໃບສັ່ງເຄື່ອງ</button>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <input type="text" id="docSearchInput" placeholder="ຄົ້ນຫາ: ເລກທີບິນ, ຊື່ລູກຄ້າ, ເບີໂທ, ລຸ້ນ, ຊື່ຊ່າງ..." />
+          </div>
+        </div>
+        <div id="allDocList"></div>
+      </section>
+
+      <section id="view-editor" class="view-section">
+        <div class="card">
+          <div class="card-title">
+            <span id="editorFormTitle">ສ້າງເອກະສານໃໝ່</span>
+            <span class="doc-type-badge badge-receipt en-num" id="editorDocBadge">REC-0001</span>
+          </div>
+
+          <div class="type-switch three-cols">
+            <button type="button" class="type-btn active" id="btnTypeReceipt">🧾 ໃບຮັບເງິນ</button>
+            <button type="button" class="type-btn" id="btnTypeRepair">🔧 ໃບຮັບສ້ອມ</button>
+            <button type="button" class="type-btn" id="btnTypeOrder">📦 ໃບສັ່ງເຄື່ອງ</button>
+          </div>
+
+          <div class="tech-banner" id="techBannerBox" style="display:none;">
+            <div>
+              <div style="font-size:12.5px;font-weight:700;color:#8a6400;">👷 ຂໍ້ມູນຝ່າຍຊ່າງສ້ອມ</div>
+              <div style="font-size:11.5px;color:#6c5209;" id="techBannerSummary">ຍັງບໍ່ໄດ້ບັນທຶກຂໍ້ມູນຊ່າງ</div>
+            </div>
+            <button type="button" class="btn btn-gold btn-sm" id="btnOpenTechModal">ຊ່າງຮັບງານ</button>
+          </div>
+
+          <div class="order-period-box" id="orderPeriodFields" style="display:none;">
+            <div style="font-size:12.5px;font-weight:700;color:var(--info);margin-bottom:7px;">📅 ກຳນົດໄລຍະເວລາສັ່ງເຄື່ອງ</div>
+            <div class="form-row" style="margin-bottom:0;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="fOrderFromDate">ແຕ່ວັນທີ</label>
+                <input type="date" id="fOrderFromDate" class="en-num" />
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="fOrderToDate">ຫາວັນທີ</label>
+                <input type="date" id="fOrderToDate" class="en-num" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fDocNo">ເລກທີເອກະສານ</label>
+              <input type="text" id="fDocNo" class="en-num" placeholder="REC-0001" />
+            </div>
+            <div class="form-group">
+              <label for="fDocDate">ວັນທີ</label>
+              <input type="date" id="fDocDate" class="en-num" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fCurrency">ສະກຸນເງິນ (ບິນຫຼັກ)</label>
+              <select id="fCurrency">
+                <option value="₭">ກີບ (₭)</option>
+                <option value="฿">ບາດ (฿)</option>
+                <option value="$">ໂດລາ ($)</option>
+                <option value="¥">ຢວນ (¥)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="fDocStatus">ສະຖານະເອກະສານ</label>
+              <select id="fDocStatus">
+                <option value="ກຳລັງສ້ອມ">ກຳລັງສ້ອມ</option>
+                <option value="ລໍຖ້າອາໄຫຼ່">ລໍຖ້າອາໄຫຼ່</option>
+                <option value="ກຳລັງສັ່ງເຄື່ອງ">ກຳລັງສັ່ງເຄື່ອງ</option>
+                <option value="ສຳເລັດແລ້ວ">ສຳເລັດແລ້ວ</option>
+                <option value="ສົ່ງມອບແລ້ວ">ສົ່ງມອບແລ້ວ</option>
+                <option value="ຈ່າຍຄົບແລ້ວ">ຈ່າຍຄົບແລ້ວ</option>
+                <option value="ຄ້າງຊຳລະ">ຄ້າງຊຳລະ</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fReceiptTechName">ຊ່າງຮັບຜິດຊອບ</label>
+              <select id="fReceiptTechName">
+                <option value="">-- ເລືອກຊ່າງຮັບຜິດຊອບ --</option>
+              </select>
+            </div>
+            <div class="form-group" id="exchangeRateWrap" style="display:none;">
+              <label for="fExchangeRate">ອັດຕາແລກປ່ຽນ (1 ຫົວໜ່ວຍເປັນ ₭)</label>
+              <input type="text" inputmode="decimal" id="fExchangeRate" class="en-num" value="0" placeholder="ເຊັ່ນ 680 ຫຼື 21500" />
+            </div>
+          </div>
+
+          <div id="exchangeRateInfoLine" style="display:none;font-size:11.5px;color:#0d6efd;font-weight:700;margin-bottom:8px;" class="en-num"></div>
+
+          <div style="font-size:12.5px;font-weight:700;color:var(--primary);margin:8px 0 6px;">👤 ຂໍ້ມູນລູກຄ້າ / ຜູ້ສັ່ງເຄື່ອງ</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fCustName">ຊື່ລູກຄ້າ / ຮ້ານຄ້າ</label>
+              <input type="text" id="fCustName" placeholder="ຊື່ລູກຄ້າ" />
+            </div>
+            <div class="form-group">
+              <label for="fCustPhone">ເບີໂທ</label>
+              <input type="text" id="fCustPhone" class="en-num" placeholder="020 xxxxxxxx" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fCustAddr">ທີ່ຢູ່</label>
+              <input type="text" id="fCustAddr" placeholder="ບ້ານ / ເມືອງ / ແຂວງ" />
+            </div>
+            <div class="form-group">
+              <label for="fCustSocial">WhatsApp / FB</label>
+              <input type="text" id="fCustSocial" placeholder="ຊື່ FB ຫຼື ເບີ WhatsApp" />
+            </div>
+          </div>
+
+          <div id="repairDeviceFields" style="display:none;">
+            <div style="font-size:12.5px;font-weight:700;color:var(--primary);margin:8px 0 6px;">💻 ຂໍ້ມູນອຸປະກອນ / ລາຍລະອຽດເຄື່ອງ</div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fDeviceModel">ຍີ່ຫໍ້ / ລຸ້ນ</label>
+                <input type="text" id="fDeviceModel" placeholder="ເຊັ່ນ Acer, iPhone 13" />
+              </div>
+              <div class="form-group">
+                <label for="fSerialNo">Serial No (S/N)</label>
+                <input type="text" id="fSerialNo" class="en-num" placeholder="S/N" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="fSymptom">ອາການເບື້ອງຕົ້ນ / ໝາຍເຫດການສັ່ງ</label>
+              <input type="text" id="fSymptom" placeholder="ອາການເສຍ / ລາຍລະອຽດເພີ່ມເຕີມ" />
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0 6px;">
+            <span style="font-size:12.5px;font-weight:700;color:var(--primary);">🛒 ລາຍການສິນຄ້າ / ບໍລິການ</span>
+            <button type="button" class="btn btn-outline btn-sm" id="btnAddItemRow">+ ເພີ່ມລາຍການ</button>
+          </div>
+          <div id="itemsContainer"></div>
+
+          <div class="total-box">
+            <div class="total-line grand">
+              <span>ລວມທັງໝົດ</span>
+              <span class="en-num" id="fTotal">₭ 0</span>
+            </div>
+
+            <div class="form-row" style="margin-top:8px;margin-bottom:6px;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="fDeposit">ເງິນມັດຈຳ</label>
+                <input type="text" inputmode="decimal" id="fDeposit" class="en-num" value="0" />
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="fDepositCurrency">ສະກຸນເງິນມັດຈຳ</label>
+                <select id="fDepositCurrency">
+                  <option value="₭">ກີບ (₭)</option>
+                  <option value="฿">ບາດ (฿)</option>
+                  <option value="$">ໂດລາ ($)</option>
+                  <option value="¥">ຢວນ (¥)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="total-line" style="margin-top:6px;">
+              <span>ຍອດຄ້າງຊຳລະ</span>
+              <span class="en-num" id="fBalance" style="font-weight:700;color:var(--danger);">₭ 0</span>
+            </div>
+            <div id="balanceStatusNote" style="font-size:11.5px;color:var(--muted);margin-bottom:4px;" class="en-num"></div>
+            <div id="docKipSummaryBox" style="font-size:11.5px;color:#084298;font-weight:700;" class="en-num"></div>
+          </div>
+
+          <div class="form-row" style="margin-top:12px;">
+            <button type="button" class="btn btn-outline" id="btnCancelEdit">ຍົກເລີກ</button>
+            <button type="button" class="btn btn-primary" id="btnSaveDoc">💾 ບັນທຶກເອກະສານ</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-printbill" class="view-section">
+        <div class="card no-print">
+          <div class="card-title">
+            <span>🖨️ ພິມໃບບິນຮັບເງິນ, ໃບຮັບສ້ອມ & ໃບສັ່ງເຄື່ອງ</span>
+            <button type="button" class="btn btn-primary btn-sm" id="btnPrintBillNow">🖨️ ສັ່ງພິມບິນ</button>
+          </div>
+          <div class="form-group" style="margin-bottom:8px;">
+            <label for="printDocSelect">ເລືອກເອກະສານທີ່ຕ້ອງການພິມ</label>
+            <select id="printDocSelect"></select>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm btn-block" id="btnDownloadBillPng">📷 ບັນທຶກໃບບິນເປັນຮູບ PNG</button>
+        </div>
+
+        <div id="billPrintArea" class="bill-sheet" style="margin-bottom:12px;">
+          <div class="bill-top-banner">
+            <div class="bill-brand-left">
+              <div class="bill-circle-logo" id="billPrintLogoBox">LY</div>
+              <div style="min-width:0;">
+                <div class="report-shop-name" id="billPrintShopName" style="font-size:15.5px;text-align:left;">LY FIXMAN</div>
+                <div id="billPrintShopTagline" style="font-size:11px;color:#b47b00;font-weight:700;"></div>
+                <div class="report-sub" id="billPrintShopAddr" style="text-align:left;font-size:10.5px;"></div>
+                <div class="report-sub en-num" id="billPrintShopContact" style="text-align:left;font-size:10.5px;color:#1b2420;font-weight:600;"></div>
+              </div>
+            </div>
+            <div class="bill-meta-right en-num">
+              <div class="bill-doc-code" id="billPrintDocNo">REC-0001</div>
+              <div style="color:var(--muted);" id="billPrintDocDate">ວັນທີ: -</div>
+            </div>
+          </div>
+
+          <div class="bill-center-heading" id="billPrintTitle">ໃບຮັບເງິນ</div>
+          <div id="billPrintBody" style="font-size:12px;"></div>
+          <div class="bill-footer-note" id="billPrintFooterNote">✨ ວ່ອງໄວ ໝັ້ນໃຈ ບໍລິການດີ • ຂອບໃຈທີ່ໃຊ້ບໍລິການ LY FIXMAN ✨</div>
+        </div>
+      </section>
+
+      <section id="view-techs" class="view-section">
+        <div class="card">
+          <div class="card-title">
+            <span id="techFormTitle">👷 ຈັດການຂໍ້ມູນຊ່າງສ້ອມ</span>
+            <button type="button" class="btn btn-outline btn-sm" id="btnClearTechForm">ລ້າງຟອມ</button>
+          </div>
+          <input type="hidden" id="tmEditId" />
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="tmName">ຊື່ຊ່າງ *</label>
+              <input type="text" id="tmName" placeholder="ຊື່ຊ່າງສ້ອມ" />
+            </div>
+            <div class="form-group">
+              <label for="tmPhone">ເບີໂທ</label>
+              <input type="text" id="tmPhone" class="en-num" placeholder="020 xxxxxxxx" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="tmAddress">ທີ່ຢູ່</label>
+              <input type="text" id="tmAddress" placeholder="ບ້ານ / ເມືອງ / ແຂວງ" />
+            </div>
+            <div class="form-group">
+              <label for="tmJoinDate">ວັນເດືອນປີເຂົ້າເຮັດວຽກ</label>
+              <input type="date" id="tmJoinDate" class="en-num" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="tmSpecialty">ວິຊາສະເພາະ</label>
+              <input type="text" id="tmSpecialty" placeholder="ເຊັ່ນ ຄອມພິວເຕີ, ມືຖື, ເຄື່ອງໃຊ້ໄຟຟ້າ" />
+            </div>
+            <div class="form-group">
+              <label for="tmEducation">ຊັ້ນຈົບ</label>
+              <input type="text" id="tmEducation" placeholder="ເຊັ່ນ ປະລິນຍາຕີ, ຊັ້ນສູງ, ວິຊາຊີບ" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="tmExperience">ປະສົບການ</label>
+            <input type="text" id="tmExperience" placeholder="ເຊັ່ນ ສ້ອມແປງອຸປະກອນໄອທີ 5 ປີ" />
+          </div>
+
+          <button type="button" class="btn btn-primary btn-block" id="btnSaveTechProfile">💾 ບັນທຶກຂໍ້ມູນຊ່າງ</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>ລາຍຊື່ຊ່າງສ້ອມທັງໝົດ</span>
+            <span style="font-size:12px;color:var(--muted);" class="en-num" id="techListCount">0 ຄົນ</span>
+          </div>
+          <div id="techManagerList"></div>
+        </div>
+      </section>
+
+      <section id="view-reports" class="view-section">
+        <div class="card no-print">
+          <div class="type-switch" style="margin-bottom:10px;">
+            <button type="button" class="type-btn active" id="btnRepTabFinance">💰 ລາຍງານຍອດເງິນ</button>
+            <button type="button" class="type-btn" id="btnRepTabTech">👷 ຜົນງານຊ່າງສ້ອມ</button>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="repPeriodType">ຮູບແບບສະຫຼຸບ</label>
+              <select id="repPeriodType">
+                <option value="month">ສະຫຼຸບລາຍເດືອນ</option>
+                <option value="year">ສະຫຼຸບລາຍປີ</option>
+              </select>
+            </div>
+            <div class="form-group" id="repMonthWrap">
+              <label for="repMonthInput">ເລືອກເດືອນ</label>
+              <input type="month" id="repMonthInput" class="en-num" />
+            </div>
+            <div class="form-group" id="repYearWrap" style="display:none;">
+              <label for="repYearInput">ເລືອກປີ</label>
+              <input type="number" id="repYearInput" class="en-num" min="2020" max="2099" />
+            </div>
+          </div>
+
+          <div class="form-group" id="repTechFilterWrap" style="display:none;">
+            <label for="repTechSelect">ເລືອກຊື່ຊ່າງເພື່ອເບິ່ງຜົນງານ</label>
+            <select id="repTechSelect">
+              <option value="ALL">ຊ່າງທັງໝົດ</option>
+            </select>
+          </div>
+
+          <div class="form-row" style="margin-bottom:0;">
+            <button type="button" class="btn btn-outline" id="btnPrintReportA4">🖨️ ສັ່ງພິມ A4</button>
+            <button type="button" class="btn btn-primary" id="btnDownloadReportPng">📷 ໂຫຼດຮູບ A4 (PNG)</button>
+          </div>
+        </div>
+
+        <div id="reportCaptureArea">
+          <div id="financeReportBody"></div>
+          <div id="techReportBody" style="display:none;"></div>
+        </div>
+      </section>
+
+      <section id="view-settings" class="view-section">
+        <div class="card">
+          <div class="card-title">
+            <span>🏪 ຂໍ້ມູນຮ້ານ & ຄິວອາຮ້ານໃນໃບບິນ</span>
+            <span class="role-badge role-owner">👑 ເຈົ້າຂອງຮ້ານ</span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="setShopName">ຊື່ຮ້ານ</label>
+              <input type="text" id="setShopName" placeholder="LY FIXMAN" />
+            </div>
+            <div class="form-group">
+              <label for="setShopTagline">ຄຳຂວັນຮ້ານ</label>
+              <input type="text" id="setShopTagline" placeholder="ວ່ອງໄວ ໝັ້ນໃຈ ບໍລິການດີ" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="setShopPhone">ເບີໂທຮ້ານ</label>
+              <input type="text" id="setShopPhone" class="en-num" placeholder="020 xxxxxxxx" />
+            </div>
+            <div class="form-group">
+              <label for="setShopSocial">Facebook / WhatsApp</label>
+              <input type="text" id="setShopSocial" placeholder="ຊື່ເພຈ ຫຼື ເບີ WhatsApp" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="setShopAddress">ທີ່ຢູ່ຮ້ານ</label>
+            <input type="text" id="setShopAddress" placeholder="ບ້ານ / ເມືອງ / ແຂວງ" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="setShopLogoText">ຕົວອັກສອນໂລໂກ້</label>
+              <input type="text" id="setShopLogoText" maxlength="4" placeholder="LY" />
+            </div>
+            <div class="form-group">
+              <label for="setShopLogoFile">ຮູບໂລໂກ້ຮ້ານ</label>
+              <input type="file" id="setShopLogoFile" accept="image/*" />
+            </div>
+          </div>
+
+          <div id="setShopLogoPreviewWrap" style="display:none;align-items:center;gap:8px;margin-bottom:10px;">
+            <img id="setShopLogoPreviewImg" alt="Logo Preview" style="width:44px;height:44px;border-radius:10px;object-fit:cover;border:1px solid var(--border);" />
+            <button type="button" class="btn btn-danger btn-sm" id="btnClearShopLogo">ລຶບຮູບໂລໂກ້</button>
+          </div>
+
+          <div style="border-top:1px dashed var(--border);padding-top:10px;margin-top:6px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <label for="setShopQrFile" style="margin:0;color:var(--primary);">📱 ຄິວອາຮ້ານໃນໃບບິນ (QR Code)</label>
+              <button type="button" class="btn btn-danger btn-sm" id="btnClearShopQr">ລຶບ QR</button>
+            </div>
+            <input type="file" id="setShopQrFile" accept="image/*" style="margin-bottom:8px;" />
+            <input type="text" id="setShopQrLabel" placeholder="ເຊັ່ນ: BCEL One / ຊື່ບັນຊີຮ້ານ" style="margin-bottom:8px;" />
+            <div id="setShopQrPreviewWrap" style="display:none;text-align:center;background:#fafcfb;border:1px solid var(--border);border-radius:10px;padding:8px;margin-bottom:8px;">
+              <img id="setShopQrPreviewImg" alt="QR Preview" style="width:110px;height:110px;object-fit:contain;margin:0 auto;display:block;" />
+              <div id="setShopQrPreviewCaption" style="font-size:11px;color:var(--muted);margin-top:4px;"></div>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-block" id="btnSaveShopSettings">💾 ບັນທຶກຂໍ້ມູນຮ້ານ</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>👥 ຈັດການຂໍ້ມູນພະນັກງານ & ກຳນົດສິດ</span>
+          </div>
+          <input type="hidden" id="staffEditId" />
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="stName">ຊື່ພະນັກງານ *</label>
+              <input type="text" id="stName" placeholder="ຊື່ພະນັກງານ" />
+            </div>
+            <div class="form-group">
+              <label for="stPhone">ເບີໂທ</label>
+              <input type="text" id="stPhone" class="en-num" placeholder="020 xxxxxxxx" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="stPosition">ຕຳແໜ່ງ</label>
+              <input type="text" id="stPosition" placeholder="ເຊັ່ນ ພະນັກງານຮັບບິນ / ຜູ້ຊ່ວຍ" />
+            </div>
+            <div class="form-group">
+              <label for="stPin">ລະຫັດ PIN ເຂົ້າລະບົບ</label>
+              <input type="text" id="stPin" class="en-num" placeholder="ເຊັ່ນ 2222 (ຫວ່າງໄດ້)" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>ກຳນົດສິດການເຂົ້າເຖິງສ່ວນຕ່າງໆ (ບໍ່ສາມາດເຂົ້າໜ້າຕັ້ງຄ່າໄດ້)</label>
+            <div class="perm-grid">
+              <label class="perm-check"><input type="checkbox" id="permHome" checked /> 🏠 ໜ້າຫຼັກ</label>
+              <label class="perm-check"><input type="checkbox" id="permEditor" checked /> ➕ ສ້າງ/ແກ້ໄຂບິນ</label>
+              <label class="perm-check"><input type="checkbox" id="permDocs" checked /> 📄 ເອກະສານ</label>
+              <label class="perm-check"><input type="checkbox" id="permTechs" checked /> 👷 ຊ່າງສ້ອມ</label>
+              <label class="perm-check"><input type="checkbox" id="permReports" checked /> 📊 ລາຍງານ</label>
+              <label class="perm-check"><input type="checkbox" id="permDelete" /> 🗑️ ລຶບເອກະສານ</label>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <button type="button" class="btn btn-outline btn-sm" id="btnClearStaffForm">ລ້າງຟອມ</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btnSaveStaffProfile">💾 ບັນທຶກພະນັກງານ</button>
+          </div>
+
+          <div id="staffManagerList" style="margin-top:12px;"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>🔐 ປ່ຽນລະຫັດ PIN ເຈົ້າຂອງຮ້ານ</span>
+          </div>
+          <div class="form-group">
+            <label for="setOwnerPinInput">ລະຫັດ PIN ໃໝ່ຂອງເຈົ້າຂອງຮ້ານ (4 ຕົວເລກຂຶ້ນໄປ)</label>
+            <input type="password" id="setOwnerPinInput" class="en-num" placeholder="ໃສ່ລະຫັດ PIN ໃໝ່" />
+          </div>
+          <button type="button" class="btn btn-gold btn-block" id="btnSaveOwnerPin">🔑 ບັນທຶກລະຫັດ PIN ເຈົ້າຂອງຮ້ານ</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>☁️ ເຊື່ອມຕໍ່ Google Sheets (Apps Script)</span>
+          </div>
+          <div class="form-group">
+            <label for="gasUrlInput">ລິ້ງ Google Apps Script Web App (/exec) ຂອງ Sheet ຕົວເກົ່າ</label>
+            <input type="text" id="gasUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+          </div>
+          <div class="form-row" style="margin-bottom:8px;">
+            <button type="button" class="btn btn-primary btn-sm" id="btnSaveGasUrl">💾 ບັນທຶກລິ້ງ & ດຶງຂໍ້ມູນ</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnUseEmbeddedUrl">🔗 ໃຊ້ລິ້ງເລີ່ມຕົ້ນ</button>
+          </div>
+          <div class="form-row" style="margin-bottom:8px;">
+            <button type="button" class="btn btn-outline btn-sm" id="btnPullData">⬇️ ດຶງຂໍ້ມູນ</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnPushData">⬆️ ສົ່ງຂໍ້ມູນ</button>
+          </div>
+          <button type="button" class="btn btn-danger btn-sm btn-block" id="btnForceClearLocalCache" style="margin-bottom:8px;">🧹 ລ້າງ Cache ຂໍ້ມູນເກົ່າໃນເຄື່ອງ & ດຶງໃໝ່</button>
+          <button type="button" class="btn btn-outline btn-sm btn-block" id="btnCopyStaffLink" style="margin-bottom:10px;">🔗 ຄັດລອກລິ້ງ GitHub ພ້ອມ Sheet</button>
+
+          <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px;">ໂຄດສຳລັບວາງໃນ Google Apps Script (`Code.gs`):</div>
+          <div class="code-box" id="gasCodePreview">function doGet(e) {
+  var params = (e && e.parameter) ? e.parameter : {};
+  if (params.action === 'get') {
+    var payloadStr = JSON.stringify(getAllDataFromSheet());
+    if (params.callback) {
+      var safeCb = String(params.callback).replace(/[^a-zA-Z0-9_$.]/g, '');
+      return ContentService.createTextOutput(safeCb + '(' + payloadStr + ');')
+        .setMimeType(ContentService.MimeType.JAVASCRIPT);
+    }
+    return ContentService.createTextOutput(payloadStr)
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+  return HtmlService.createHtmlOutputFromFile('index')
+    .setTitle('LY FIXMAN - Cloud Connected')
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+}
+
+function doPost(e) {
+  try {
+    var payload = JSON.parse(e.postData.contents || '{}');
+    if (payload.action === 'deleteDoc') {
+      return ContentService.createTextOutput(JSON.stringify(deleteDocumentFromSheet(payload.id, payload.docNo)))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+    return ContentService.createTextOutput(JSON.stringify(saveDocumentToSheet(payload.doc || payload)))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ status: 'error', message: err.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}</div>
+          <button type="button" class="btn btn-outline btn-sm btn-block" id="btnCopyGasCode">📋 ຄັດລອກໂຄດ Code.gs</button>
+        </div>
+
+        <div class="card">
+          <button type="button" class="btn btn-danger btn-block" id="btnSettingsLogout">🚪 ອອກຈາກລະບົບ</button>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" id="bottomNav" style="display:none;">
+      <button type="button" class="nav-btn active" data-nav="home" id="navHome">
+        <span class="nav-ico">🏠</span>
+        <span>ໜ້າຫຼັກ</span>
+      </button>
+      <button type="button" class="nav-btn" data-nav="docs" id="navDocs">
+        <span class="nav-ico">📄</span>
+        <span>ເອກະສານ</span>
+      </button>
+      <button type="button" class="nav-btn" data-nav="new" id="navNew">
+        <span class="nav-ico">➕</span>
+        <span>ສ້າງໃໝ່</span>
+      </button>
+      <button type="button" class="nav-btn" data-nav="printbill" id="navPrintBill">
+        <span class="nav-ico">🖨️</span>
+        <span>ພິມບິນ</span>
+      </button>
+      <button type="button" class="nav-btn" data-nav="techs" id="navTechs">
+        <span class="nav-ico">👷</span>
+        <span>ຊ່າງສ້ອມ</span>
+      </button>
+      <button type="button" class="nav-btn" data-nav="reports" id="navReports">
+        <span class="nav-ico">📊</span>
+        <span>ລາຍງານ</span>
+      </button>
+      <button type="button" class="nav-btn" data-nav="settings" id="navSettings">
+        <span class="nav-ico">⚙️</span>
+        <span>ຕັ້ງຄ່າ</span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="modal-backdrop" id="techModal">
+    <div class="modal-card">
+      <div class="card-title">
+        <span>👷 ບັນທຶກຂໍ້ມູນຝ່າຍຊ່າງສ້ອມ</span>
+        <button type="button" class="icon-btn" id="btnCloseTechModal" style="width:30px;height:30px;font-size:14px;">✕</button>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="mDeviceModel">ຍີ່ຫໍ້ / ລຸ້ນ</label>
+          <input type="text" id="mDeviceModel" placeholder="ເຊັ່ນ Acer, iPhone" />
+        </div>
+        <div class="form-group">
+          <label for="mSerialNo">Serial No (S/N)</label>
+          <input type="text" id="mSerialNo" class="en-num" placeholder="S/N" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="mSymptom">ອາການ / ລາຍລະອຽດການສ້ອມ</label>
+        <input type="text" id="mSymptom" placeholder="ອາການທີ່ພົບ ຫຼື ວຽກທີ່ສ້ອມ" />
+      </div>
+
+      <div class="form-group">
+        <label for="mTechName">ຊື່ຊ່າງຜູ້ຮັບຜິດຊອບ</label>
+        <input type="text" id="mTechName" placeholder="ພິມຊື່ຊ່າງ ຫຼື ກົດເລືອກດ້ານລຸ່ມ" />
+        <div id="techQuickChips" class="filter-row" style="margin-top:6px;margin-bottom:0;"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="mTechStatus">ສະຖານະການສ້ອມ</label>
+        <select id="mTechStatus">
+          <option value="ກຳລັງສ້ອມ">ກຳລັງສ້ອມ</option>
+          <option value="ລໍຖ້າອາໄຫຼ່">ລໍຖ້າອາໄຫຼ່</option>
+          <option value="ສຳເລັດແລ້ວ">ສຳເລັດແລ້ວ</option>
+          <option value="ສົ່ງມອບແລ້ວ">ສົ່ງມອບແລ້ວ</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <button type="button" class="btn btn-outline" id="btnCancelTechModal">ປິດ</button>
+        <button type="button" class="btn btn-primary" id="btnSaveTechModal">✅ ຢືນຢັນຂໍ້ມູນຊ່າງ</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ໃສ່ລິ້ງ Google Apps Script Web App (/exec) ຂອງ Sheet ຕົວເກົ່າຂອງທ່ານທີ່ນີ້ (ຫຼື ຕັ້ງຜ່ານໜ້າຕັ້ງຄ່າ / ?gas=...)
+      const DEFAULT_GSHEET_WEBAPP_URL = '';
+
+      const STORAGE_KEYS = {
+        DOCS: 'ly_fixman_docs_v1',
+        DELETED_IDS: 'ly_fixman_deleted_ids_v1',
+        TECHS: 'ly_fixman_techs_v1',
+        GAS_URL: 'ly_fixman_gas_url_v1',
+        SHOP: 'ly_fixman_shop_v1',
+        STAFF: 'ly_fixman_staff_v1',
+        OWNER_PIN: 'ly_fixman_owner_pin_v1',
+        SESSION: 'ly_fixman_session_v1'
+      };
+      const ACTIVE_TAB_SESSION_KEY = 'ly_fixman_active_tab_session_v1';
+
+      const DEFAULT_SHOP = {
+        name: 'LY FIXMAN',
+        tagline: 'ວ່ອງໄວ ໝັ້ນໃຈ ບໍລິການດີ',
+        phone: '',
+        social: '',
+        address: '',
+        logoText: 'LY',
+        logoDataUrl: '',
+        qrDataUrl: '',
+        qrLabel: ''
+      };
+
+      const DEFAULT_STAFF_PERMS = {
+        home: true,
+        editor: true,
+        docs: true,
+        techs: true,
+        reports: true,
+        deleteDoc: false
+      };
+
+      let docs = [];
+      let deletedDocKeys = [];
+      let technicians = [];
+      let staffList = [];
+      let shopInfo = { ...DEFAULT_SHOP };
+      let ownerPin = '1234';
+      let currentSession = {
+        isLoggedIn: false,
+        role: 'staff',
+        staffId: '',
+        userName: 'ພະນັກງານທົ່ວໄປ',
+        permissions: { ...DEFAULT_STAFF_PERMS }
+      };
+
+      let currentFilter = 'all';
+      let currentDocTypeFilter = 'all';
+      let editingId = null;
+      let currentDocType = 'receipt';
+      let currentReportTab = 'finance';
+      let draftTech = {
+        deviceModel: '',
+        serialNo: '',
+        symptom: '',
+        techName: '',
+        techStatus: 'ກຳລັງສ້ອມ'
+      };
+      let draftItems = [];
+      let hasInitializedRemotePoll = false;
+      let knownDocFingerprints = new Map();
+
+      function getDocFingerprint(d) {
+        const { total } = computeDocTotals(d);
+        const itemsSig = Array.isArray(d.items)
+          ? d.items.map(it => `${it.name || ''}:${it.qty || 1}:${it.price || 0}`).join(';')
+          : '';
+        return [
+          String(d.id || ''),
+          String(d.docNo || ''),
+          String(d.docType || ''),
+          String(d.docStatus || ''),
+          String(total),
+          itemsSig,
+          String(d.updatedAt || '')
+        ].join('|');
+      }
+
+      function markAllCurrentDocsAsKnown() {
+        knownDocFingerprints = new Map();
+        docs.forEach(d => {
+          knownDocFingerprints.set(String(d.id || d.docNo), getDocFingerprint(d));
+        });
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove('show'), 2400);
+      }
+
+      function showInAppSaveAlert(title, bodyText) {
+        const banner = document.getElementById('browserAlertBanner');
+        const titleEl = document.getElementById('browserAlertTitleText');
+        const bodyEl = document.getElementById('browserAlertBodyText');
+        if (!banner) return;
+        if (titleEl) titleEl.textContent = `🔔 ${title}`;
+        if (bodyEl) bodyEl.textContent = bodyText;
+        banner.classList.add('show');
+        clearTimeout(showInAppSaveAlert._t);
+        showInAppSaveAlert._t = setTimeout(() => {
+          banner.classList.remove('show');
+        }, 5500);
+      }
+
+      function requestBrowserNotifyPermission() {
+        try {
+          if ('Notification' in window && Notification.permission === 'default') {
+            Notification.requestPermission().catch(() => {});
+          }
+        } catch (e) {}
+      }
+
+      function playNotifyBeep() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(880, ctx.currentTime);
+          osc.frequency.setValueAtTime(1174.66, ctx.currentTime + 0.09);
+          gain.gain.setValueAtTime(0.14, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.29);
+        } catch (e) {}
+      }
+
+      function sendBrowserNotification(title, bodyText) {
+        playNotifyBeep();
+        showInAppSaveAlert(title, bodyText);
+        try {
+          if (!('Notification' in window)) return;
+          if (Notification.permission === 'granted') {
+            const n = new Notification(title, {
+              body: bodyText,
+              icon: shopInfo.logoDataUrl || undefined,
+              tag: 'ly-fixman-save-' + Date.now()
+            });
+            setTimeout(() => { try { n.close(); } catch (e) {} }, 5000);
+          }
+        } catch (e) {}
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function stripLeadingZeroString(val) {
+        let s = String(val ?? '').trim();
+        if (!s) return '';
+        let neg = '';
+        if (s.startsWith('-')) {
+          neg = '-';
+          s = s.slice(1);
+        }
+        s = s.replace(/[^0-9.]/g, '');
+        const parts = s.split('.');
+        let intPart = parts[0] || '';
+        const decPart = parts.length > 1 ? '.' + parts.slice(1).join('') : '';
+        if (intPart.length > 1) {
+          intPart = intPart.replace(/^0+/, '');
+          if (intPart === '') intPart = '0';
+        }
+        return neg + intPart + decPart;
+      }
+
+      function parseNum(val) {
+        if (typeof val === 'number') return Number.isFinite(val) ? val : 0;
+        const cleaned = stripLeadingZeroString(val);
+        const n = parseFloat(cleaned);
+        return Number.isFinite(n) ? n : 0;
+      }
+
+      function formatMoney(amount, currency = '₭') {
+        const n = Number.isFinite(amount) ? amount : 0;
+        const hasDecimal = Math.abs(n % 1) > 0.0001;
+        const formatted = n.toLocaleString('en-US', {
+          minimumFractionDigits: hasDecimal ? 2 : 0,
+          maximumFractionDigits: 2
+        });
+        return `${currency || '₭'} ${formatted}`;
+      }
+
+      function formatShortDateDmy(isoStr) {
+        const iso = normalizeAnyDateToIso(isoStr);
+        const m = iso && iso.match(/^(\d{4})-(\d{2})-(\d{2})/);
+        if (m) return `${m[3]}/${m[2]}/${m[1]}`;
+        return String(isoStr || '').trim();
+      }
+
+      function formatOrderPeriodText(doc) {
+        if (!doc) return '';
+        const f = formatShortDateDmy(doc.orderFromDate);
+        const t = formatShortDateDmy(doc.orderToDate);
+        if (f && t) return `ແຕ່ວັນທີ ${f} ຫາ ${t}`;
+        if (f) return `ແຕ່ວັນທີ ${f}`;
+        if (t) return `ຫາວັນທີ ${t}`;
+        return '';
+      }
+
+      function setSyncStatus(state, label) {
+        const dot = document.getElementById('syncDot');
+        const txt = document.getElementById('syncStatusText');
+        if (dot) {
+          dot.className = 'sync-dot ' + (state || 'synced');
+        }
+        if (txt && label) {
+          txt.textContent = label;
+        }
+      }
+
+      function saveActiveSessionOnly() {
+        try {
+          if (currentSession.isLoggedIn) {
+            sessionStorage.setItem(ACTIVE_TAB_SESSION_KEY, JSON.stringify({
+              isLoggedIn: true,
+              role: currentSession.role,
+              staffId: currentSession.staffId,
+              userName: currentSession.userName,
+              permissions: currentSession.permissions
+            }));
+          } else {
+            sessionStorage.removeItem(ACTIVE_TAB_SESSION_KEY);
+          }
+        } catch (e) {}
+      }
+
+      function loadLocalData() {
+        try {
+          const rawDocs = localStorage.getItem(STORAGE_KEYS.DOCS);
+          docs = rawDocs ? JSON.parse(rawDocs) : [];
+          if (!Array.isArray(docs)) docs = [];
+        } catch (e) {
+          docs = [];
+        }
+
+        try {
+          const rawDel = localStorage.getItem(STORAGE_KEYS.DELETED_IDS);
+          deletedDocKeys = rawDel ? JSON.parse(rawDel) : [];
+          if (!Array.isArray(deletedDocKeys)) deletedDocKeys = [];
+        } catch (e) {
+          deletedDocKeys = [];
+        }
+
+        try {
+          const rawTechs = localStorage.getItem(STORAGE_KEYS.TECHS);
+          technicians = rawTechs ? JSON.parse(rawTechs) : [];
+          if (!Array.isArray(technicians)) technicians = [];
+        } catch (e) {
+          technicians = [];
+        }
+
+        try {
+          const rawStaff = localStorage.getItem(STORAGE_KEYS.STAFF);
+          staffList = rawStaff ? JSON.parse(rawStaff) : [];
+          if (!Array.isArray(staffList)) staffList = [];
+        } catch (e) {
+          staffList = [];
+        }
+
+        try {
+          const rawShop = localStorage.getItem(STORAGE_KEYS.SHOP);
+          shopInfo = rawShop ? { ...DEFAULT_SHOP, ...JSON.parse(rawShop) } : { ...DEFAULT_SHOP };
+        } catch (e) {
+          shopInfo = { ...DEFAULT_SHOP };
+        }
+
+        try {
+          const savedPin = localStorage.getItem(STORAGE_KEYS.OWNER_PIN);
+          if (savedPin && savedPin.trim()) ownerPin = savedPin.trim();
+        } catch (e) {}
+
+        let restoredFromTabSession = false;
+        try {
+          const rawTabSession = sessionStorage.getItem(ACTIVE_TAB_SESSION_KEY);
+          if (rawTabSession) {
+            const parsedTab = JSON.parse(rawTabSession);
+            if (parsedTab && parsedTab.isLoggedIn) {
+              currentSession = {
+                isLoggedIn: true,
+                role: parsedTab.role === 'owner' ? 'owner' : 'staff',
+                staffId: parsedTab.staffId || '',
+                userName: parsedTab.userName || (parsedTab.role === 'owner' ? 'ເຈົ້າຂອງຮ້ານ' : 'ພະນັກງານ'),
+                permissions: { ...DEFAULT_STAFF_PERMS, ...(parsedTab.permissions || {}) }
+              };
+              restoredFromTabSession = true;
+            }
+          }
+        } catch (e) {}
+
+        if (!restoredFromTabSession) {
+          try {
+            const rawSession = localStorage.getItem(STORAGE_KEYS.SESSION);
+            if (rawSession) {
+              const parsed = JSON.parse(rawSession);
+              if (parsed && typeof parsed === 'object') {
+                currentSession = {
+                  isLoggedIn: false,
+                  role: parsed.role === 'owner' ? 'owner' : 'staff',
+                  staffId: parsed.staffId || '',
+                  userName: parsed.userName || (parsed.role === 'owner' ? 'ເຈົ້າຂອງຮ້ານ' : 'ພະນັກງານທົ່ວໄປ'),
+                  permissions: { ...DEFAULT_STAFF_PERMS, ...(parsed.permissions || {}) }
+                };
+              }
+            }
+          } catch (e) {}
+        }
+      }
+
+      function saveLocalData() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.DOCS, JSON.stringify(docs));
+          localStorage.setItem(STORAGE_KEYS.DELETED_IDS, JSON.stringify(deletedDocKeys));
+          localStorage.setItem(STORAGE_KEYS.TECHS, JSON.stringify(technicians));
+          localStorage.setItem(STORAGE_KEYS.STAFF, JSON.stringify(staffList));
+          localStorage.setItem(STORAGE_KEYS.SHOP, JSON.stringify(shopInfo));
+          localStorage.setItem(STORAGE_KEYS.OWNER_PIN, ownerPin);
+          localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify({
+            isLoggedIn: false,
+            role: currentSession.role,
+            staffId: currentSession.staffId,
+            userName: currentSession.userName,
+            permissions: currentSession.permissions
+          }));
+          saveActiveSessionOnly();
+        } catch (e) {
+          showToast('ບໍ່ສາມາດບັນທຶກຂໍ້ມູນລົງເຄື່ອງໄດ້');
+        }
+      }
+
+      function isOwner() {
+        return currentSession.isLoggedIn && currentSession.role === 'owner';
+      }
+
+      function canAccess(key) {
+        if (!currentSession.isLoggedIn) return false;
+        if (isOwner()) return true;
+        if (key === 'settings') return false;
+        if (key === 'printbill') return true;
+        return currentSession.permissions[key] !== false;
+      }
+
+      function populateLoginAccountOptions() {
+        const sel = document.getElementById('loginAccountSelect');
+        if (!sel) return;
+        const prevVal = sel.value;
+        let html = '<option value="owner">👑 ເຈົ້າຂອງຮ້ານ</option>';
+        staffList.forEach(st => {
+          html += `<option value="staff_${escapeHtml(st.id)}">👤 ${escapeHtml(st.name)}${st.position ? ' (' + escapeHtml(st.position) + ')' : ''}</option>`;
+        });
+        html += '<option value="staff_guest">👤 ພະນັກງານ</option>';
+        sel.innerHTML = html;
+        if (prevVal && sel.querySelector(`option[value="${CSS.escape(prevVal)}"]`)) {
+          sel.value = prevVal;
+        }
+      }
+
+      function applySessionUI() {
+        const loginScreen = document.getElementById('loginScreen');
+        const topbar = document.getElementById('appTopbar');
+        const mainApp = document.getElementById('mainAppContent');
+        const bottomNav = document.getElementById('bottomNav');
+
+        const loginShopEl = document.getElementById('loginShopName');
+        if (loginShopEl) {
+          loginShopEl.textContent = shopInfo.name || 'LY FIXMAN';
+        }
+
+        if (!currentSession.isLoggedIn) {
+          if (loginScreen) loginScreen.style.display = 'flex';
+          if (topbar) topbar.style.display = 'none';
+          if (mainApp) mainApp.style.display = 'none';
+          if (bottomNav) bottomNav.style.display = 'none';
+          return;
+        }
+
+        if (loginScreen) loginScreen.style.display = 'none';
+        if (topbar) topbar.style.display = 'flex';
+        if (mainApp) mainApp.style.display = 'block';
+        if (bottomNav) bottomNav.style.display = 'grid';
+
+        const badgeBtn = document.getElementById('btnSwitchRoleBadge');
+        const badgeText = document.getElementById('roleBadgeText');
+        if (badgeBtn && badgeText) {
+          if (isOwner()) {
+            badgeBtn.className = 'role-badge role-owner';
+            badgeText.textContent = '👑 ເຈົ້າຂອງຮ້ານ';
+          } else {
+            badgeBtn.className = 'role-badge role-staff';
+            badgeText.textContent = `👤 ${currentSession.userName || 'ພະນັກງານ'}`;
+          }
+        }
+
+        const navHome = document.getElementById('navHome');
+        const navDocs = document.getElementById('navDocs');
+        const navNew = document.getElementById('navNew');
+        const navPrintBill = document.getElementById('navPrintBill');
+        const navTechs = document.getElementById('navTechs');
+        const navReports = document.getElementById('navReports');
+        const navSettings = document.getElementById('navSettings');
+
+        if (navHome) navHome.style.display = canAccess('home') ? 'flex' : 'none';
+        if (navDocs) navDocs.style.display = canAccess('docs') ? 'flex' : 'none';
+        if (navNew) navNew.style.display = canAccess('editor') ? 'flex' : 'none';
+        if (navPrintBill) navPrintBill.style.display = canAccess('printbill') ? 'flex' : 'none';
+        if (navTechs) navTechs.style.display = canAccess('techs') ? 'flex' : 'none';
+        if (navReports) navReports.style.display = canAccess('reports') ? 'flex' : 'none';
+        if (navSettings) navSettings.style.display = isOwner() ? 'flex' : 'none';
+
+        const btnTopSettings = document.getElementById('btnTopSettings');
+        if (btnTopSettings) btnTopSettings.style.display = isOwner() ? 'inline-flex' : 'none';
+      }
+
+      function handleLoginSubmit() {
+        const accVal = (document.getElementById('loginAccountSelect')?.value || 'owner');
+        const pinVal = (document.getElementById('loginPinInput')?.value || '').trim();
+
+        if (accVal === 'owner') {
+          if (pinVal !== ownerPin) {
+            showToast('ລະຫັດ PIN ເຈົ້າຂອງຮ້ານບໍ່ຖືກຕ້ອງ');
+            return;
+          }
+          currentSession = {
+            isLoggedIn: true,
+            role: 'owner',
+            staffId: 'owner',
+            userName: 'ເຈົ້າຂອງຮ້ານ',
+            permissions: {
+              home: true,
+              editor: true,
+              docs: true,
+              techs: true,
+              reports: true,
+              deleteDoc: true
+            }
+          };
+          const pinInp = document.getElementById('loginPinInput');
+          if (pinInp) pinInp.value = '';
+          saveLocalData();
+          applySessionUI();
+          renderAll();
+          switchView('home');
+          requestBrowserNotifyPermission();
+          showToast('ເຂົ້າສູ່ລະບົບສິດ ເຈົ້າຂອງຮ້ານ');
+          return;
+        }
+
+        if (accVal === 'staff_guest') {
+          currentSession = {
+            isLoggedIn: true,
+            role: 'staff',
+            staffId: 'staff_guest',
+            userName: 'ພະນັກງານ',
+            permissions: { ...DEFAULT_STAFF_PERMS }
+          };
+          const pinInp = document.getElementById('loginPinInput');
+          if (pinInp) pinInp.value = '';
+          saveLocalData();
+          applySessionUI();
+          renderAll();
+          switchView('home');
+          requestBrowserNotifyPermission();
+          showToast('ເຂົ້າສູ່ລະບົບສິດ ພະນັກງານ');
+          return;
+        }
+
+        const staffId = accVal.replace(/^staff_/, '');
+        const found = staffList.find(s => String(s.id) === String(staffId));
+        if (!found) {
+          showToast('ບໍ່ພົບບັນຊີພະນັກງານ');
+          return;
+        }
+        if (found.pin && String(found.pin).trim() !== '' && pinVal !== String(found.pin).trim()) {
+          showToast('ລະຫັດ PIN ຂອງພະນັກງານບໍ່ຖືກຕ້ອງ');
+          return;
+        }
+
+        currentSession = {
+          isLoggedIn: true,
+          role: 'staff',
+          staffId: found.id,
+          userName: found.name || 'ພະນັກງານ',
+          permissions: { ...DEFAULT_STAFF_PERMS, ...(found.permissions || {}) }
+        };
+        const pinInp = document.getElementById('loginPinInput');
+        if (pinInp) pinInp.value = '';
+        saveLocalData();
+        applySessionUI();
+        renderAll();
+        switchView('home');
+        requestBrowserNotifyPermission();
+        showToast(`ຍິນດີຕ້ອນຮັບ ${currentSession.userName}`);
+      }
+
+      function logoutToLoginScreen() {
+        currentSession.isLoggedIn = false;
+        saveLocalData();
+        populateLoginAccountOptions();
+        applySessionUI();
+        showToast('ອອກຈາກລະບົບແລ້ວ');
+      }
+
+      function isDocFullyPaidStatus(statusStr) {
+        const s = String(statusStr || '').replace(/\s+/g, '').trim();
+        return s.includes('ຈ່າຍຄົບ') || s.includes('ສົ່ງມອບ') || s === 'ສຳເລັດແລ້ວ';
+      }
+
+      function computeDocTotals(doc) {
+        const items = Array.isArray(doc.items) ? doc.items : [];
+        const total = items.reduce((sum, it) => sum + parseNum(it.qty) * parseNum(it.price), 0);
+        const deposit = parseNum(doc.deposit);
+        const isPaidDone = isDocFullyPaidStatus(doc.docStatus);
+        const balance = isPaidDone ? 0 : (total - deposit);
+        return { total, deposit, balance };
+      }
+
+      function toKipAmount(amount, currency, exchangeRate) {
+        const amt = parseNum(amount);
+        const curr = currency || '₭';
+        if (curr === '₭') return amt;
+        const rate = parseNum(exchangeRate);
+        return rate > 0 ? amt * rate : 0;
+      }
+
+      function normalizeAnyDateToIso(val) {
+        if (!val) return '';
+        if (val instanceof Date && !isNaN(val.getTime())) {
+          const y = val.getFullYear();
+          const m = String(val.getMonth() + 1).padStart(2, '0');
+          const d = String(val.getDate()).padStart(2, '0');
+          return `${y}-${m}-${d}`;
+        }
+        const s = String(val).trim();
+        if (!s) return '';
+
+        const isoMatch = s.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
+        if (isoMatch) {
+          return `${isoMatch[1]}-${isoMatch[2].padStart(2, '0')}-${isoMatch[3].padStart(2, '0')}`;
+        }
+
+        const dmyMatch = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+        if (dmyMatch) {
+          return `${dmyMatch[3]}-${dmyMatch[2].padStart(2, '0')}-${dmyMatch[1].padStart(2, '0')}`;
+        }
+
+        const ymMatch = s.match(/^(\d{4})[\/\-](\d{1,2})$/);
+        if (ymMatch) {
+          return `${ymMatch[1]}-${ymMatch[2].padStart(2, '0')}-01`;
+        }
+
+        return s;
+      }
+
+      function getDocIsoDate(doc) {
+        if (!doc || typeof doc !== 'object') return '';
+        const candidate = doc.docDate || doc.date || doc.createdAt || '';
+        const iso = normalizeAnyDateToIso(candidate);
+        if (iso && /^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso;
+        if (iso) return iso;
+        if (doc.updatedAt) {
+          const dt = new Date(Number(doc.updatedAt));
+          if (!isNaN(dt.getTime())) {
+            return normalizeAnyDateToIso(dt);
+          }
+        }
+        return '';
+      }
+
+      function matchesPeriodPrefix(doc, prefix) {
+        if (!prefix) return true;
+        const iso = getDocIsoDate(doc);
+        if (iso && iso.startsWith(prefix)) return true;
+        const rawDate = String(doc?.docDate || doc?.date || '').trim();
+        if (prefix.length === 4 && rawDate.includes(prefix)) return true;
+        if (prefix.length === 7) {
+          const [py, pm] = prefix.split('-');
+          const dmySlash = `/${pm}/${py}`;
+          const dmyDash = `-${pm}-${py}`;
+          const ymdSlash = `${py}/${pm}/`;
+          if (
+            rawDate.endsWith(dmySlash) ||
+            rawDate.endsWith(dmyDash) ||
+            rawDate.includes(ymdSlash) ||
+            rawDate.includes(`${py}-${pm}-`)
+          ) {
+            return true;
+          }
+        }
+        return false;
+      }
+
+      function normalizeDocType(rawType, docNo = '') {
+        const t = String(rawType || '').toLowerCase();
+        const no = String(docNo || '').toUpperCase();
+        if (t === 'repair' || t.includes('ສ້ອມ') || no.startsWith('REP-')) return 'repair';
+        if (t === 'order' || t.includes('ສັ່ງ') || no.startsWith('ORD-')) return 'order';
+        return 'receipt';
+      }
+
+      function getDocTypeLabel(type) {
+        if (type === 'repair') return 'ໃບຮັບສ້ອມ';
+        if (type === 'order') return 'ໃບສັ່ງເຄື່ອງ';
+        return 'ໃບຮັບເງິນ';
+      }
+
+      function getDocTypeBadgeHtml(type) {
+        if (type === 'repair') return '<span class="doc-type-badge badge-repair" style="margin-left:6px;">🔧 ໃບຮັບສ້ອມ</span>';
+        if (type === 'order') return '<span class="doc-type-badge badge-order" style="margin-left:6px;">📦 ໃບສັ່ງເຄື່ອງ</span>';
+        return '<span class="doc-type-badge badge-receipt" style="margin-left:6px;">🧾 ໃບຮັບເງິນ</span>';
+      }
+
+      function normalizeIncomingDoc(raw) {
+        if (!raw || typeof raw !== 'object') return null;
+        const items = Array.isArray(raw.items) && raw.items.length
+          ? raw.items.map(it => ({
+              name: it.name || 'ລາຍການ',
+              qty: parseNum(it.qty) || 1,
+              price: parseNum(it.price)
+            }))
+          : [{ name: 'ລາຍການ', qty: 1, price: parseNum(raw.total) }];
+
+        const normDate = normalizeAnyDateToIso(raw.docDate || raw.date || '') || new Date().toISOString().slice(0, 10);
+        const docNo = String(raw.docNo || raw.id || 'REC-0001');
+        const docType = normalizeDocType(raw.docType, docNo);
+
+        return {
+          id: String(raw.id || ('doc_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6))),
+          docNo,
+          docType,
+          docDate: normDate,
+          orderFromDate: normalizeAnyDateToIso(raw.orderFromDate || ''),
+          orderToDate: normalizeAnyDateToIso(raw.orderToDate || ''),
+          currency: raw.currency || '₭',
+          depositCurrency: raw.depositCurrency || raw.currency || '₭',
+          exchangeRate: parseNum(raw.exchangeRate),
+          custName: String(raw.custName || 'ລູກຄ້າທົ່ວໄປ'),
+          custPhone: String(raw.custPhone || ''),
+          custAddr: String(raw.custAddr || ''),
+          custSocial: String(raw.custSocial || ''),
+          deviceModel: String(raw.deviceModel || ''),
+          serialNo: String(raw.serialNo || ''),
+          symptom: String(raw.symptom || ''),
+          techName: String(raw.techName || ''),
+          techWork: String(raw.techWork || ''),
+          techStatus: String(raw.techStatus || raw.docStatus || 'ກຳລັງສ້ອມ'),
+          items,
+          total: parseNum(raw.total),
+          deposit: parseNum(raw.deposit),
+          balance: parseNum(raw.balance),
+          docStatus: String(raw.docStatus || 'ກຳລັງສ້ອມ'),
+          updatedAt: Number(raw.updatedAt) || Date.now()
+        };
+      }
+
+      function renderShopBranding() {
+        const name = shopInfo.name || 'LY FIXMAN';
+        const tagline = shopInfo.tagline || '';
+        const addr = shopInfo.address || '';
+        const contactParts = [];
+        if (shopInfo.phone) contactParts.push(`📞 ${shopInfo.phone}`);
+        if (shopInfo.social) contactParts.push(`🌐 ${shopInfo.social}`);
+        const contactText = contactParts.join('  •  ');
+
+        const topName = document.getElementById('topBrandName');
+        const loginShopName = document.getElementById('loginShopName');
+        const billShopName = document.getElementById('billPrintShopName');
+        const billShopTag = document.getElementById('billPrintShopTagline');
+        const billShopAddr = document.getElementById('billPrintShopAddr');
+        const billShopContact = document.getElementById('billPrintShopContact');
+        const billFooter = document.getElementById('billPrintFooterNote');
+
+        if (topName) topName.textContent = name;
+        if (loginShopName) loginShopName.textContent = name;
+        if (billShopName) billShopName.textContent = name;
+        if (billShopTag) billShopTag.textContent = tagline;
+        if (billShopAddr) billShopAddr.textContent = addr;
+        if (billShopContact) billShopContact.textContent = contactText;
+        if (billFooter) {
+          billFooter.textContent = `✨ ${tagline || 'ວ່ອງໄວ ໝັ້ນໃຈ ບໍລິການດີ'} • ຂອບໃຈທີ່ໃຊ້ບໍລິການ ${name} ✨`;
+        }
+
+        const logoHtml = shopInfo.logoDataUrl
+          ? `<img src="${escapeHtml(shopInfo.logoDataUrl)}" alt="Logo" />`
+          : escapeHtml((shopInfo.logoText || 'LY').slice(0, 4));
+
+        const topLogo = document.getElementById('topBrandLogo');
+        const billLogo = document.getElementById('billPrintLogoBox');
+        if (topLogo) topLogo.innerHTML = logoHtml;
+        if (billLogo) billLogo.innerHTML = logoHtml;
+
+        const logoPrevWrap = document.getElementById('setShopLogoPreviewWrap');
+        const logoPrevImg = document.getElementById('setShopLogoPreviewImg');
+        if (logoPrevWrap && logoPrevImg) {
+          if (shopInfo.logoDataUrl) {
+            logoPrevWrap.style.display = 'flex';
+            logoPrevImg.src = shopInfo.logoDataUrl;
+          } else {
+            logoPrevWrap.style.display = 'none';
+            logoPrevImg.src = '';
+          }
+        }
+
+        const qrPrevWrap = document.getElementById('setShopQrPreviewWrap');
+        const qrPrevImg = document.getElementById('setShopQrPreviewImg');
+        const qrPrevCap = document.getElementById('setShopQrPreviewCaption');
+        if (qrPrevWrap && qrPrevImg) {
+          if (shopInfo.qrDataUrl) {
+            qrPrevWrap.style.display = 'block';
+            qrPrevImg.src = shopInfo.qrDataUrl;
+            if (qrPrevCap) qrPrevCap.textContent = shopInfo.qrLabel || '';
+          } else {
+            qrPrevWrap.style.display = 'none';
+            qrPrevImg.src = '';
+            if (qrPrevCap) qrPrevCap.textContent = '';
+          }
+        }
+      }
+
+      function populateShopSettingsForm() {
+        const setVal = (id, v) => {
+          const el = document.getElementById(id);
+          if (el) el.value = v || '';
+        };
+        setVal('setShopName', shopInfo.name);
+        setVal('setShopTagline', shopInfo.tagline);
+        setVal('setShopPhone', shopInfo.phone);
+        setVal('setShopSocial', shopInfo.social);
+        setVal('setShopAddress', shopInfo.address);
+        setVal('setShopLogoText', shopInfo.logoText || 'LY');
+        setVal('setShopQrLabel', shopInfo.qrLabel);
+        renderShopBranding();
+      }
+
+      function saveShopSettings() {
+        if (!isOwner()) {
+          showToast('ສະເພາະເຈົ້າຂອງຮ້ານເທົ່ານັ້ນທີ່ປ່ຽນຂໍ້ມູນຮ້ານໄດ້');
+          return;
+        }
+        shopInfo = {
+          ...shopInfo,
+          name: (document.getElementById('setShopName')?.value || '').trim() || 'LY FIXMAN',
+          tagline: (document.getElementById('setShopTagline')?.value || '').trim(),
+          phone: (document.getElementById('setShopPhone')?.value || '').trim(),
+          social: (document.getElementById('setShopSocial')?.value || '').trim(),
+          address: (document.getElementById('setShopAddress')?.value || '').trim(),
+          logoText: ((document.getElementById('setShopLogoText')?.value || '').trim() || 'LY').slice(0, 4),
+          qrLabel: (document.getElementById('setShopQrLabel')?.value || '').trim()
+        };
+        saveLocalData();
+        renderShopBranding();
+        renderReports();
+        renderPrintBillPreview();
+        showToast('ບັນທຶກຂໍ້ມູນຮ້ານສຳເລັດ!');
+        if (getGasUrl()) {
+          syncPushShopToGas(shopInfo);
+        }
+      }
+
+      function readImageFileToDataUrl(file, maxSize, callback) {
+        if (!file || !file.type.startsWith('image/')) {
+          showToast('ກະລຸນາເລືອກໄຟລ໌ຮູບພາບ');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          const img = new Image();
+          img.onload = function () {
+            const canvas = document.createElement('canvas');
+            let w = img.width;
+            let h = img.height;
+            if (w > maxSize || h > maxSize) {
+              if (w > h) {
+                h = Math.round((h * maxSize) / w);
+                w = maxSize;
+              } else {
+                w = Math.round((w * maxSize) / h);
+                h = maxSize;
+              }
+            }
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            callback(canvas.toDataURL('image/png', 0.9));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function clearStaffForm() {
+        const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+        const setChk = (id, c) => { const el = document.getElementById(id); if (el) el.checked = c; };
+        setVal('staffEditId', '');
+        setVal('stName', '');
+        setVal('stPhone', '');
+        setVal('stPosition', '');
+        setVal('stPin', '');
+        setChk('permHome', true);
+        setChk('permEditor', true);
+        setChk('permDocs', true);
+        setChk('permTechs', true);
+        setChk('permReports', true);
+        setChk('permDelete', false);
+      }
+
+      function saveStaffProfile() {
+        if (!isOwner()) {
+          showToast('ສະເພາະເຈົ້າຂອງຮ້ານເທົ່ານັ້ນ');
+          return;
+        }
+        const name = (document.getElementById('stName')?.value || '').trim();
+        if (!name) {
+          showToast('ກະລຸນາປ້ອນຊື່ພະນັກງານ');
+          return;
+        }
+        const editId = (document.getElementById('staffEditId')?.value || '').trim();
+        const staffObj = {
+          id: editId || ('st_' + Date.now()),
+          name,
+          phone: (document.getElementById('stPhone')?.value || '').trim(),
+          position: (document.getElementById('stPosition')?.value || '').trim(),
+          pin: (document.getElementById('stPin')?.value || '').trim(),
+          permissions: {
+            home: !!document.getElementById('permHome')?.checked,
+            editor: !!document.getElementById('permEditor')?.checked,
+            docs: !!document.getElementById('permDocs')?.checked,
+            techs: !!document.getElementById('permTechs')?.checked,
+            reports: !!document.getElementById('permReports')?.checked,
+            deleteDoc: !!document.getElementById('permDelete')?.checked
+          },
+          updatedAt: Date.now()
+        };
+
+        const idx = staffList.findIndex(s => String(s.id) === String(staffObj.id));
+        if (idx >= 0) staffList[idx] = staffObj;
+        else staffList.push(staffObj);
+
+        saveLocalData();
+        populateLoginAccountOptions();
+        renderStaffList();
+        clearStaffForm();
+        showToast('ບັນທຶກຂໍ້ມູນພະນັກງານສຳເລັດ!');
+        if (getGasUrl()) {
+          syncPushStaffToGas(staffObj);
+        }
+      }
+
+      function editStaffProfile(id) {
+        const st = staffList.find(s => String(s.id) === String(id));
+        if (!st) return;
+        const setVal = (elId, v) => { const el = document.getElementById(elId); if (el) el.value = v || ''; };
+        const setChk = (elId, c) => { const el = document.getElementById(elId); if (el) el.checked = !!c; };
+        setVal('staffEditId', st.id);
+        setVal('stName', st.name);
+        setVal('stPhone', st.phone);
+        setVal('stPosition', st.position);
+        setVal('stPin', st.pin);
+        const p = st.permissions || DEFAULT_STAFF_PERMS;
+        setChk('permHome', p.home !== false);
+        setChk('permEditor', p.editor !== false);
+        setChk('permDocs', p.docs !== false);
+        setChk('permTechs', p.techs !== false);
+        setChk('permReports', p.reports !== false);
+        setChk('permDelete', !!p.deleteDoc);
+      }
+
+      function deleteStaffProfile(id) {
+        if (!isOwner()) return;
+        staffList = staffList.filter(s => String(s.id) !== String(id));
+        saveLocalData();
+        populateLoginAccountOptions();
+        renderStaffList();
+        showToast('ລຶບຂໍ້ມູນພະນັກງານແລ້ວ');
+      }
+
+      function renderStaffList() {
+        const box = document.getElementById('staffManagerList');
+        if (!box) return;
+        if (!staffList.length) {
+          box.innerHTML = '<div class="empty-state" style="padding:12px;">ຍັງບໍ່ມີບັນຊີພະນັກງານເພີ່ມ</div>';
+          return;
+        }
+        box.innerHTML = staffList.map(st => {
+          const p = st.permissions || DEFAULT_STAFF_PERMS;
+          const tags = [
+            p.home !== false ? 'ໜ້າຫຼັກ' : '',
+            p.editor !== false ? 'ສ້າງບິນ' : '',
+            p.docs !== false ? 'ເອກະສານ' : '',
+            p.techs !== false ? 'ຊ່າງ' : '',
+            p.reports !== false ? 'ລາຍງານ' : '',
+            p.deleteDoc ? 'ລຶບບິນ' : ''
+          ].filter(Boolean).join(', ');
+          return `
+            <div class="doc-item" style="margin-bottom:8px;">
+              <div class="doc-top">
+                <div>
+                  <div class="doc-id">👤 ${escapeHtml(st.name)}</div>
+                  <div class="doc-meta" style="margin-bottom:4px;">${escapeHtml(st.position || 'ພະນັກງານ')}${st.phone ? ' • ' + escapeHtml(st.phone) : ''}${st.pin ? ' • PIN: ' + escapeHtml(st.pin) : ''}</div>
+                  <div style="font-size:11px;color:var(--primary);">ສິດ: ${escapeHtml(tags || 'ບໍ່ມີ')}</div>
+                </div>
+                <div class="doc-actions">
+                  <button type="button" class="btn btn-outline btn-sm" data-editstaff="${escapeHtml(st.id)}">ແກ້ໄຂ</button>
+                  <button type="button" class="btn btn-danger btn-sm" data-delstaff="${escapeHtml(st.id)}">ລຶບ</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function populateReceiptTechDropdown(selectedName = '') {
+        const sel = document.getElementById('fReceiptTechName');
+        if (!sel) return;
+        let html = '<option value="">-- ເລືອກຊ່າງຮັບຜິດຊອບ --</option>';
+        const namesSet = new Set();
+        technicians.forEach(t => {
+          if (t && t.name) namesSet.add(String(t.name).trim());
+        });
+        if (selectedName && String(selectedName).trim()) {
+          namesSet.add(String(selectedName).trim());
+        }
+        namesSet.forEach(nm => {
+          html += `<option value="${escapeHtml(nm)}">${escapeHtml(nm)}</option>`;
+        });
+        sel.innerHTML = html;
+        sel.value = selectedName || '';
+      }
+
+      function renderTechChipsInModal() {
+        const chipsBox = document.getElementById('techQuickChips');
+        if (!chipsBox) return;
+        if (!technicians.length) {
+          chipsBox.innerHTML = '';
+          return;
+        }
+        chipsBox.innerHTML = technicians.map(t =>
+          `<button type="button" class="chip" data-picktech="${escapeHtml(t.name)}">👷 ${escapeHtml(t.name)}</button>`
+        ).join('');
+      }
+
+      function clearTechProfileForm() {
+        const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+        setVal('tmEditId', '');
+        setVal('tmName', '');
+        setVal('tmPhone', '');
+        setVal('tmAddress', '');
+        setVal('tmJoinDate', '');
+        setVal('tmSpecialty', '');
+        setVal('tmEducation', '');
+        setVal('tmExperience', '');
+        const titleEl = document.getElementById('techFormTitle');
+        if (titleEl) titleEl.textContent = '👷 ຈັດການຂໍ້ມູນຊ່າງສ້ອມ';
+      }
+
+      function saveTechProfile() {
+        const name = (document.getElementById('tmName')?.value || '').trim();
+        if (!name) {
+          showToast('ກະລຸນາປ້ອນຊື່ຊ່າງສ້ອມ');
+          return;
+        }
+        const editId = (document.getElementById('tmEditId')?.value || '').trim();
+        const techObj = {
+          id: editId || ('tech_' + Date.now()),
+          name,
+          phone: (document.getElementById('tmPhone')?.value || '').trim(),
+          address: (document.getElementById('tmAddress')?.value || '').trim(),
+          joinDate: (document.getElementById('tmJoinDate')?.value || '').trim(),
+          specialty: (document.getElementById('tmSpecialty')?.value || '').trim(),
+          education: (document.getElementById('tmEducation')?.value || '').trim(),
+          experience: (document.getElementById('tmExperience')?.value || '').trim(),
+          updatedAt: Date.now()
+        };
+
+        const idx = technicians.findIndex(t => String(t.id) === String(techObj.id));
+        if (idx >= 0) technicians[idx] = techObj;
+        else technicians.push(techObj);
+
+        saveLocalData();
+        renderTechManagerList();
+        populateReceiptTechDropdown(document.getElementById('fReceiptTechName')?.value || '');
+        clearTechProfileForm();
+        showToast('ບັນທຶກຂໍ້ມູນຊ່າງສຳເລັດ!');
+        if (getGasUrl()) {
+          syncPushTechToGas(techObj);
+        }
+      }
+
+      function editTechProfile(id) {
+        const t = technicians.find(item => String(item.id) === String(id));
+        if (!t) return;
+        const setVal = (elId, v) => { const el = document.getElementById(elId); if (el) el.value = v || ''; };
+        setVal('tmEditId', t.id);
+        setVal('tmName', t.name);
+        setVal('tmPhone', t.phone);
+        setVal('tmAddress', t.address);
+        setVal('tmJoinDate', t.joinDate);
+        setVal('tmSpecialty', t.specialty);
+        setVal('tmEducation', t.education);
+        setVal('tmExperience', t.experience);
+        const titleEl = document.getElementById('techFormTitle');
+        if (titleEl) titleEl.textContent = '✏️ ແກ້ໄຂຂໍ້ມູນຊ່າງສ້ອມ';
+      }
+
+      function deleteTechProfile(id) {
+        technicians = technicians.filter(item => String(item.id) !== String(id));
+        saveLocalData();
+        renderTechManagerList();
+        populateReceiptTechDropdown(document.getElementById('fReceiptTechName')?.value || '');
+        showToast('ລຶບຂໍ້ມູນຊ່າງແລ້ວ');
+      }
+
+      function renderTechManagerList() {
+        const listEl = document.getElementById('techManagerList');
+        const countEl = document.getElementById('techListCount');
+        if (countEl) countEl.textContent = `${technicians.length} ຄົນ`;
+        if (!listEl) return;
+
+        if (!technicians.length) {
+          listEl.innerHTML = '<div class="empty-state">ຍັງບໍ່ມີຂໍ້ມູນຊ່າງສ້ອມ</div>';
+          return;
+        }
+
+        listEl.innerHTML = technicians.map(t => {
+          const details = [
+            t.phone ? `📞 ${escapeHtml(t.phone)}` : '',
+            t.specialty ? `🛠️ ${escapeHtml(t.specialty)}` : '',
+            t.education ? `🎓 ${escapeHtml(t.education)}` : '',
+            t.experience ? `⭐ ${escapeHtml(t.experience)}` : '',
+            t.joinDate ? `📅 ເຂົ້າວຽກ: ${escapeHtml(t.joinDate)}` : '',
+            t.address ? `📍 ${escapeHtml(t.address)}` : ''
+          ].filter(Boolean).join(' • ');
+
+          return `
+            <div class="doc-item">
+              <div class="doc-top">
+                <div>
+                  <div class="doc-id">👷 ${escapeHtml(t.name)}</div>
+                  <div class="doc-meta" style="margin-bottom:0;margin-top:4px;">${details || 'ບໍ່ມີລາຍລະອຽດເພີ່ມເຕີມ'}</div>
+                </div>
+                <div class="doc-actions">
+                  <button type="button" class="btn btn-outline btn-sm" data-edittech="${escapeHtml(t.id)}">ແກ້ໄຂ</button>
+                  <button type="button" class="btn btn-danger btn-sm" data-deltech="${escapeHtml(t.id)}">ລຶບ</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function generateNextDocNo(type) {
+        const prefix = type === 'repair' ? 'REP-' : (type === 'order' ? 'ORD-' : 'REC-');
+        let maxNum = 0;
+        docs.forEach(d => {
+          const no = String(d.docNo || '');
+          if (no.startsWith(prefix)) {
+            const numPart = parseInt(no.replace(prefix, ''), 10);
+            if (!isNaN(numPart) && numPart > maxNum) maxNum = numPart;
+          }
+        });
+        return `${prefix}${String(maxNum + 1).padStart(4, '0')}`;
+      }
+
+      function setEditorDocType(type) {
+        currentDocType = normalizeDocType(type);
+        const btnRec = document.getElementById('btnTypeReceipt');
+        const btnRep = document.getElementById('btnTypeRepair');
+        const btnOrd = document.getElementById('btnTypeOrder');
+        const techBanner = document.getElementById('techBannerBox');
+        const orderPeriodBox = document.getElementById('orderPeriodFields');
+        const devFields = document.getElementById('repairDeviceFields');
+        const badge = document.getElementById('editorDocBadge');
+        const docNoInp = document.getElementById('fDocNo');
+
+        if (btnRec) btnRec.classList.toggle('active', currentDocType === 'receipt');
+        if (btnRep) btnRep.classList.toggle('active', currentDocType === 'repair');
+        if (btnOrd) btnOrd.classList.toggle('active', currentDocType === 'order');
+        if (techBanner) techBanner.style.display = currentDocType === 'repair' ? 'flex' : 'none';
+        if (orderPeriodBox) orderPeriodBox.style.display = currentDocType === 'order' ? 'block' : 'none';
+        if (devFields) devFields.style.display = (currentDocType === 'repair' || currentDocType === 'order') ? 'block' : 'none';
+
+        if (!editingId && docNoInp) {
+          const curNo = docNoInp.value.trim();
+          if (!curNo || curNo.startsWith('REC-') || curNo.startsWith('REP-') || curNo.startsWith('ORD-')) {
+            docNoInp.value = generateNextDocNo(currentDocType);
+          }
+        }
+        if (badge && docNoInp) {
+          badge.textContent = docNoInp.value.trim() || generateNextDocNo(currentDocType);
+          const badgeCls = currentDocType === 'repair' ? 'badge-repair' : (currentDocType === 'order' ? 'badge-order' : 'badge-receipt');
+          badge.className = `doc-type-badge en-num ${badgeCls}`;
+        }
+      }
+
+      function renderItemsEditor() {
+        const box = document.getElementById('itemsContainer');
+        if (!box) return;
+        if (!draftItems.length) {
+          draftItems = [{ name: '', qty: 1, price: 0 }];
+        }
+        box.innerHTML = draftItems.map((it, idx) => `
+          <div class="item-row-card">
+            <div class="item-row-top">
+              <span>ລາຍການທີ ${idx + 1}</span>
+              ${draftItems.length > 1 ? `<button type="button" class="btn btn-danger btn-sm" data-delitem="${idx}">ລຶບ</button>` : ''}
+            </div>
+            <div class="form-group" style="margin-bottom:8px;">
+              <input type="text" placeholder="ຊື່ສິນຄ້າ ຫຼື ລາຍການສ້ອມ" value="${escapeHtml(it.name)}" data-itemname="${idx}" />
+            </div>
+            <div class="form-row" style="margin-bottom:0;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label>ຈຳນວນ</label>
+                <input type="text" inputmode="decimal" class="en-num" value="${escapeHtml(String(it.qty ?? 1))}" data-itemqty="${idx}" />
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label>ລາຄາ</label>
+                <input type="text" inputmode="decimal" class="en-num" value="${escapeHtml(String(it.price ?? 0))}" data-itemprice="${idx}" />
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function updateTechBannerText() {
+        const el = document.getElementById('techBannerSummary');
+        if (!el) return;
+        const parts = [];
+        if (draftTech.techName) parts.push(`ຊ່າງ: ${draftTech.techName}`);
+        if (draftTech.deviceModel) parts.push(`ລຸ້ນ: ${draftTech.deviceModel}`);
+        if (draftTech.techStatus) parts.push(`ສະຖານະ: ${draftTech.techStatus}`);
+        el.textContent = parts.length ? parts.join(' • ') : 'ຍັງບໍ່ໄດ້ບັນທຶກຂໍ້ມູນຊ່າງ';
+      }
+
+      function recalcTotals() {
+        const curr = document.getElementById('fCurrency')?.value || '₭';
+        const depCurr = document.getElementById('fDepositCurrency')?.value || curr;
+        const rate = parseNum(document.getElementById('fExchangeRate')?.value);
+        const statusVal = document.getElementById('fDocStatus')?.value || '';
+        const isPaidDone = isDocFullyPaidStatus(statusVal);
+
+        const exWrap = document.getElementById('exchangeRateWrap');
+        const exInfo = document.getElementById('exchangeRateInfoLine');
+        if (exWrap) {
+          exWrap.style.display = (curr !== '₭' || depCurr !== '₭') ? 'block' : 'none';
+        }
+
+        const total = draftItems.reduce((sum, it) => sum + parseNum(it.qty) * parseNum(it.price), 0);
+        const depositRaw = parseNum(document.getElementById('fDeposit')?.value);
+
+        let depositInMainCurr = depositRaw;
+        if (depCurr !== curr) {
+          const depKip = toKipAmount(depositRaw, depCurr, rate);
+          if (curr === '₭') {
+            depositInMainCurr = depKip;
+          } else if (rate > 0) {
+            depositInMainCurr = depKip / rate;
+          }
+        }
+
+        const balance = isPaidDone ? 0 : (total - depositInMainCurr);
+
+        const totalEl = document.getElementById('fTotal');
+        const balEl = document.getElementById('fBalance');
+        const noteEl = document.getElementById('balanceStatusNote');
+        const kipBox = document.getElementById('docKipSummaryBox');
+
+        if (totalEl) totalEl.textContent = formatMoney(total, curr);
+        if (balEl) {
+          balEl.textContent = formatMoney(balance, curr);
+          balEl.style.color = balance > 0 ? 'var(--danger)' : 'var(--primary)';
+        }
+        if (noteEl) {
+          if (balance === 0) noteEl.textContent = 'ຈ່າຍຄົບແລ້ວ';
+          else if (balance > 0) noteEl.textContent = `ຍັງຄ້າງຊຳລະ ${formatMoney(balance, curr)}`;
+          else noteEl.textContent = `ລູກຄ້າຈ່າຍເກີນ ${formatMoney(Math.abs(balance), curr)}`;
+        }
+
+        if (exInfo) {
+          if (curr !== '₭') {
+            const totKip = toKipAmount(total, curr, rate);
+            exInfo.style.display = 'block';
+            exInfo.textContent = rate > 0
+              ? `ທຽບເທົ່າກີບ: ລວມ ${formatMoney(totKip, '₭')} (ອັດຕາ 1 ${curr} = ${rate.toLocaleString('en-US')} ₭)`
+              : `ກະລຸນາໃສ່ອັດຕາແລກປ່ຽນ (1 ${curr} = ? ₭)`;
+          } else {
+            exInfo.style.display = 'none';
+          }
+        }
+
+        if (kipBox) {
+          if (curr !== '₭' || depCurr !== '₭') {
+            const totKip = toKipAmount(total, curr, rate);
+            const depKip = toKipAmount(depositRaw, depCurr, rate);
+            const balKip = isPaidDone ? 0 : (totKip - depKip);
+            kipBox.textContent = `ສະຫຼຸບເງິນກີບ: ລວມ ${formatMoney(totKip, '₭')} | ມັດຈຳ ${formatMoney(depKip, '₭')} | ຄ້າງ ${formatMoney(balKip, '₭')}`;
+          } else {
+            kipBox.textContent = '';
+          }
+        }
+      }
+
+      function openNewEditor(type = 'receipt') {
+        if (!canAccess('editor')) {
+          showToast('ບໍ່ມີສິດສ້າງເອກະສານ');
+          return;
+        }
+        const normType = normalizeDocType(type);
+        editingId = null;
+        const titleEl = document.getElementById('editorFormTitle');
+        if (titleEl) titleEl.textContent = 'ສ້າງເອກະສານໃໝ່';
+
+        const today = new Date().toISOString().slice(0, 10);
+        const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+        setVal('fDocNo', generateNextDocNo(normType));
+        setVal('fDocDate', today);
+        setVal('fOrderFromDate', normType === 'order' ? today : '');
+        setVal('fOrderToDate', '');
+        setVal('fCurrency', '₭');
+        setVal('fDepositCurrency', '₭');
+        setVal('fExchangeRate', '0');
+        const defaultStatus = normType === 'repair' ? 'ກຳລັງສ້ອມ' : (normType === 'order' ? 'ກຳລັງສັ່ງເຄື່ອງ' : 'ຈ່າຍຄົບແລ້ວ');
+        setVal('fDocStatus', defaultStatus);
+        setVal('fCustName', '');
+        setVal('fCustPhone', '');
+        setVal('fCustAddr', '');
+        setVal('fCustSocial', '');
+        setVal('fDeviceModel', '');
+        setVal('fSerialNo', '');
+        setVal('fSymptom', '');
+        setVal('fDeposit', '0');
+
+        populateReceiptTechDropdown('');
+        draftTech = {
+          deviceModel: '',
+          serialNo: '',
+          symptom: '',
+          techName: '',
+          techStatus: 'ກຳລັງສ້ອມ'
+        };
+        draftItems = [{ name: '', qty: 1, price: 0 }];
+
+        setEditorDocType(normType);
+        updateTechBannerText();
+        renderItemsEditor();
+        recalcTotals();
+        switchView('editor');
+      }
+
+      function editDoc(id) {
+        if (!canAccess('editor')) {
+          showToast('ບໍ່ມີສິດແກ້ໄຂເອກະສານ');
+          return;
+        }
+        const doc = docs.find(d => String(d.id) === String(id));
+        if (!doc) return;
+
+        editingId = doc.id;
+        const titleEl = document.getElementById('editorFormTitle');
+        if (titleEl) titleEl.textContent = `ແກ້ໄຂເອກະສານ (${doc.docNo || doc.id})`;
+
+        const setVal = (elId, v) => { const el = document.getElementById(elId); if (el) el.value = v ?? ''; };
+        setVal('fDocNo', doc.docNo || '');
+        setVal('fDocDate', getDocIsoDate(doc) || new Date().toISOString().slice(0, 10));
+        setVal('fOrderFromDate', normalizeAnyDateToIso(doc.orderFromDate || ''));
+        setVal('fOrderToDate', normalizeAnyDateToIso(doc.orderToDate || ''));
+        setVal('fCurrency', doc.currency || '₭');
+        setVal('fDepositCurrency', doc.depositCurrency || doc.currency || '₭');
+        setVal('fExchangeRate', String(doc.exchangeRate || 0));
+        setVal('fDocStatus', doc.docStatus || 'ກຳລັງສ້ອມ');
+        setVal('fCustName', doc.custName || '');
+        setVal('fCustPhone', doc.custPhone || '');
+        setVal('fCustAddr', doc.custAddr || '');
+        setVal('fCustSocial', doc.custSocial || '');
+        setVal('fDeviceModel', doc.deviceModel || '');
+        setVal('fSerialNo', doc.serialNo || '');
+        setVal('fSymptom', doc.symptom || '');
+        setVal('fDeposit', String(doc.deposit ?? 0));
+
+        populateReceiptTechDropdown(doc.techName || '');
+        draftTech = {
+          deviceModel: doc.deviceModel || '',
+          serialNo: doc.serialNo || '',
+          symptom: doc.symptom || '',
+          techName: doc.techName || '',
+          techStatus: doc.techStatus || doc.docStatus || 'ກຳລັງສ້ອມ'
+        };
+        draftItems = Array.isArray(doc.items) && doc.items.length
+          ? doc.items.map(it => ({ name: it.name || '', qty: it.qty ?? 1, price: it.price ?? 0 }))
+          : [{ name: '', qty: 1, price: 0 }];
+
+        setEditorDocType(doc.docType || 'receipt');
+        updateTechBannerText();
+        renderItemsEditor();
+        recalcTotals();
+        switchView('editor');
+      }
+
+      function saveCurrentDocument() {
+        const docNo = (document.getElementById('fDocNo')?.value || '').trim() || generateNextDocNo(currentDocType);
+        const docDate = (document.getElementById('fDocDate')?.value || '').trim() || new Date().toISOString().slice(0, 10);
+        const orderFromDate = currentDocType === 'order' ? (document.getElementById('fOrderFromDate')?.value || '').trim() : '';
+        const orderToDate = currentDocType === 'order' ? (document.getElementById('fOrderToDate')?.value || '').trim() : '';
+        const currency = document.getElementById('fCurrency')?.value || '₭';
+        const depositCurrency = document.getElementById('fDepositCurrency')?.value || currency;
+        const exchangeRate = parseNum(document.getElementById('fExchangeRate')?.value);
+        const docStatus = document.getElementById('fDocStatus')?.value || 'ກຳລັງສ້ອມ';
+        const custName = (document.getElementById('fCustName')?.value || '').trim() || 'ລູກຄ້າທົ່ວໄປ';
+        const custPhone = (document.getElementById('fCustPhone')?.value || '').trim();
+        const custAddr = (document.getElementById('fCustAddr')?.value || '').trim();
+        const custSocial = (document.getElementById('fCustSocial')?.value || '').trim();
+
+        const devModelInput = (document.getElementById('fDeviceModel')?.value || '').trim();
+        const serialInput = (document.getElementById('fSerialNo')?.value || '').trim();
+        const symptomInput = (document.getElementById('fSymptom')?.value || '').trim();
+        const receiptTechSel = (document.getElementById('fReceiptTechName')?.value || '').trim();
+
+        const deviceModel = devModelInput || draftTech.deviceModel || '';
+        const serialNo = serialInput || draftTech.serialNo || '';
+        const symptom = symptomInput || draftTech.symptom || '';
+        const techName = currentDocType === 'repair'
+          ? (draftTech.techName || receiptTechSel || '')
+          : (receiptTechSel || draftTech.techName || '');
+
+        const cleanedItems = draftItems
+          .map(it => ({
+            name: String(it.name || '').trim() || 'ລາຍການ',
+            qty: parseNum(it.qty) || 1,
+            price: parseNum(it.price)
+          }))
+          .filter(it => it.name || it.price > 0);
+
+        const itemsToSave = cleanedItems.length ? cleanedItems : [{ name: 'ບໍລິການ', qty: 1, price: 0 }];
+        const total = itemsToSave.reduce((s, it) => s + it.qty * it.price, 0);
+        const deposit = parseNum(document.getElementById('fDeposit')?.value);
+        const isPaidDone = isDocFullyPaidStatus(docStatus);
+
+        let depositInMain = deposit;
+        if (depositCurrency !== currency) {
+          const depKip = toKipAmount(deposit, depositCurrency, exchangeRate);
+          depositInMain = currency === '₭' ? depKip : (exchangeRate > 0 ? depKip / exchangeRate : 0);
+        }
+        const balance = isPaidDone ? 0 : (total - depositInMain);
+
+        const docObj = {
+          id: editingId || ('doc_' + Date.now()),
+          docNo,
+          docType: currentDocType,
+          docDate,
+          orderFromDate,
+          orderToDate,
+          currency,
+          depositCurrency,
+          exchangeRate,
+          custName,
+          custPhone,
+          custAddr,
+          custSocial,
+          deviceModel,
+          serialNo,
+          symptom,
+          techName,
+          techWork: draftTech.techWork || symptom,
+          techStatus: draftTech.techStatus || docStatus,
+          items: itemsToSave,
+          total,
+          deposit,
+          balance,
+          docStatus,
+          updatedAt: Date.now()
+        };
+
+        deletedDocKeys = deletedDocKeys.filter(k => k !== String(docObj.id) && k !== String(docObj.docNo));
+
+        const idx = docs.findIndex(d => String(d.id) === String(docObj.id));
+        if (idx >= 0) docs[idx] = docObj;
+        else docs.unshift(docObj);
+
+        knownDocFingerprints.set(String(docObj.id || docObj.docNo), getDocFingerprint(docObj));
+        saveLocalData();
+        renderAll();
+        const typeLabel = getDocTypeLabel(docObj.docType);
+        const totalFormatted = formatMoney(docObj.total, docObj.currency);
+        showToast(`ບັນທຶກ${typeLabel} (${docObj.docNo}) ສຳເລັດ!`);
+        sendBrowserNotification(
+          `${shopInfo.name || 'LY FIXMAN'} • ບັນທຶກ${typeLabel}ແລ້ວ`,
+          `ເລກທີ: ${docObj.docNo} | ລູກຄ້າ: ${docObj.custName} | ຍອດ: ${totalFormatted} (${docObj.docStatus})`
+        );
+
+        if (getGasUrl()) {
+          syncPushDocToGas(docObj);
+        }
+
+        populatePrintDocSelect(docObj.id);
+        renderPrintBillPreview();
+        switchView('docs');
+      }
+
+      function deleteDoc(id) {
+        if (!isOwner() && !currentSession.permissions?.deleteDoc) {
+          showToast('ບໍ່ມີສິດລຶບເອກະສານ');
+          return;
+        }
+        const target = docs.find(d => String(d.id) === String(id));
+        if (target) {
+          if (target.id) deletedDocKeys.push(String(target.id));
+          if (target.docNo) deletedDocKeys.push(String(target.docNo));
+          deletedDocKeys = Array.from(new Set(deletedDocKeys));
+          knownDocFingerprints.delete(String(target.id || target.docNo));
+        }
+
+        docs = docs.filter(d => String(d.id) !== String(id));
+        saveLocalData();
+        renderAll();
+        showToast('ລຶບເອກະສານແລ້ວ');
+
+        if (getGasUrl() && target) {
+          syncDeleteDocFromGas(target.id, target.docNo);
+        }
+      }
+
+      function openPrintBillForDoc(id) {
+        populatePrintDocSelect(id);
+        renderPrintBillPreview();
+        switchView('printbill');
+      }
+
+      function populatePrintDocSelect(selectedId = '') {
+        const sel = document.getElementById('printDocSelect');
+        if (!sel) return;
+        if (!docs.length) {
+          sel.innerHTML = '<option value="">-- ຍັງບໍ່ມີເອກະສານ --</option>';
+          return;
+        }
+        sel.innerHTML = docs.map(d =>
+          `<option value="${escapeHtml(d.id)}">${escapeHtml(d.docNo || d.id)} • ${escapeHtml(d.custName || 'ລູກຄ້າ')} (${escapeHtml(d.docDate || '')})</option>`
+        ).join('');
+        if (selectedId && sel.querySelector(`option[value="${CSS.escape(String(selectedId))}"]`)) {
+          sel.value = String(selectedId);
+        } else if (!sel.value) {
+          sel.value = String(docs[0].id);
+        }
+      }
+
+      function renderPrintBillPreview() {
+        const sel = document.getElementById('printDocSelect');
+        const docId = sel ? sel.value : (docs[0]?.id || '');
+        const doc = docs.find(d => String(d.id) === String(docId)) || docs[0];
+
+        const noEl = document.getElementById('billPrintDocNo');
+        const dateEl = document.getElementById('billPrintDocDate');
+        const titleEl = document.getElementById('billPrintTitle');
+        const bodyEl = document.getElementById('billPrintBody');
+
+        renderShopBranding();
+
+        if (!doc) {
+          if (noEl) noEl.textContent = 'REC-0001';
+          if (dateEl) dateEl.textContent = 'ວັນທີ: -';
+          if (titleEl) titleEl.textContent = 'ໃບຮັບເງິນ';
+          if (bodyEl) bodyEl.innerHTML = '<div class="empty-state">ຍັງບໍ່ມີຂໍ້ມູນເອກະສານສຳລັບພິມບິນ</div>';
+          return;
+        }
+
+        const curr = doc.currency || '₭';
+        const depCurr = doc.depositCurrency || curr;
+        const rate = parseNum(doc.exchangeRate);
+        const { total, deposit } = computeDocTotals(doc);
+        const isPaidDone = isDocFullyPaidStatus(doc.docStatus);
+
+        const totalKip = toKipAmount(total, curr, rate);
+        const depositKip = toKipAmount(deposit, depCurr, rate);
+        const balanceKip = isPaidDone ? 0 : (totalKip - depositKip);
+
+        let depositInMain = deposit;
+        if (depCurr !== curr) {
+          if (curr === '₭') {
+            depositInMain = depositKip;
+          } else if (rate > 0) {
+            depositInMain = depositKip / rate;
+          } else {
+            depositInMain = 0;
+          }
+        }
+        const balance = isPaidDone ? 0 : (total - depositInMain);
+
+        let totalOther = 0;
+        let depositOther = 0;
+        let balanceOther = 0;
+        if (curr === '₭' && rate > 0) {
+          totalOther = total / rate;
+          depositOther = depositKip / rate;
+          balanceOther = balanceKip / rate;
+        }
+
+        if (noEl) noEl.textContent = doc.docNo || doc.id;
+        if (dateEl) dateEl.textContent = `ວັນທີ: ${doc.docDate || '-'}`;
+        if (titleEl) {
+          titleEl.textContent = doc.docType === 'repair'
+            ? 'ໃບຮັບສ້ອມ / ໃບຮັບເຄື່ອງ'
+            : (doc.docType === 'order' ? 'ໃບສັ່ງເຄື່ອງ' : 'ໃບຮັບເງິນ');
+        }
+
+        const rowsHtml = (Array.isArray(doc.items) ? doc.items : []).map((it, i) => {
+          const qty = parseNum(it.qty) || 1;
+          const price = parseNum(it.price);
+          const lineAmt = qty * price;
+
+          return `
+            <tr>
+              <td class="en-num">${i + 1}</td>
+              <td>${escapeHtml(it.name || 'ລາຍການ')}</td>
+              <td class="en-num">${qty}</td>
+              <td class="en-num">${formatMoney(price, curr)}</td>
+              <td class="en-num">${formatMoney(lineAmt, curr)}</td>
+            </tr>
+          `;
+        }).join('');
+
+        const qrHtml = shopInfo.qrDataUrl
+          ? `<div class="bill-qr-box">
+               <img src="${escapeHtml(shopInfo.qrDataUrl)}" alt="QR Code" />
+               <div style="font-size:9.5px;color:var(--muted);margin-top:3px;">${escapeHtml(shopInfo.qrLabel || 'ສະແກນຊຳລະ')}</div>
+             </div>`
+          : `<div class="bill-qr-box" style="display:flex;align-items:center;justify-content:center;min-height:104px;color:var(--muted);font-size:10px;">
+               ບໍ່ມີ QR Code
+             </div>`;
+
+        let calcRowsHtml = '';
+        if (curr !== '₭') {
+          calcRowsHtml = `
+            <tr>
+              <td>ລວມທັງໝົດ (${escapeHtml(curr)}):</td>
+              <td class="en-num" style="color:var(--primary);">${formatMoney(total, curr)}</td>
+            </tr>
+            <tr>
+              <td>ລວມທັງໝົດ (₭):</td>
+              <td class="en-num" style="color:var(--info);">${rate > 0 ? formatMoney(totalKip, '₭') : '₭ 0'}</td>
+            </tr>
+            <tr>
+              <td>ເງິນມັດຈຳ (${escapeHtml(depCurr)}):</td>
+              <td class="en-num" style="color:#9c7106;">${formatMoney(deposit, depCurr)}</td>
+            </tr>
+            ${depCurr !== '₭' ? `
+            <tr>
+              <td>ເງິນມັດຈຳ (₭):</td>
+              <td class="en-num" style="color:#9c7106;">${rate > 0 ? formatMoney(depositKip, '₭') : '₭ 0'}</td>
+            </tr>` : ''}
+            <tr>
+              <td>ຄ້າງຊຳລະ (${escapeHtml(curr)}):</td>
+              <td class="en-num" style="color:${balance > 0 ? 'var(--danger)' : 'var(--primary)'};">${formatMoney(balance, curr)}</td>
+            </tr>
+            <tr>
+              <td>ຄ້າງຊຳລະ (₭):</td>
+              <td class="en-num" style="color:${balanceKip > 0 ? 'var(--danger)' : 'var(--primary)'};">${rate > 0 ? formatMoney(balanceKip, '₭') : '₭ 0'}</td>
+            </tr>
+          `;
+        } else {
+          calcRowsHtml = `
+            <tr>
+              <td>ລວມທັງໝົດ (₭):</td>
+              <td class="en-num" style="color:var(--primary);">${formatMoney(total, '₭')}</td>
+            </tr>
+            ${rate > 0 ? `
+            <tr>
+              <td>ທຽບເທົ່າບາດ (฿):</td>
+              <td class="en-num" style="color:var(--info);">${formatMoney(totalOther, '฿')}</td>
+            </tr>` : ''}
+            <tr>
+              <td>ເງິນມັດຈຳ (${escapeHtml(depCurr)}):</td>
+              <td class="en-num" style="color:#9c7106;">${formatMoney(deposit, depCurr)}</td>
+            </tr>
+            <tr>
+              <td>ຄ້າງຊຳລະ (₭):</td>
+              <td class="en-num" style="color:${balance > 0 ? 'var(--danger)' : 'var(--primary)'};">${formatMoney(balance, '₭')}</td>
+            </tr>
+            ${rate > 0 ? `
+            <tr>
+              <td>ຄ້າງຊຳລະ (฿):</td>
+              <td class="en-num" style="color:${balanceOther > 0 ? 'var(--danger)' : 'var(--primary)'};">${formatMoney(balanceOther, '฿')}</td>
+            </tr>` : ''}
+          `;
+        }
+
+        const custTitleLabel = doc.docType === 'order' ? 'ຜູ້ສັ່ງ / ຮ້ານຄ້າ:' : 'ລູກຄ້າ:';
+        const sigRightLabel = doc.docType === 'order' ? 'ຜູ້ສັ່ງ / ຜູ້ຮັບເຄື່ອງ' : 'ລູກຄ້າ';
+        const orderPeriodStr = doc.docType === 'order' ? formatOrderPeriodText(doc) : '';
+
+        if (bodyEl) {
+          bodyEl.innerHTML = `
+            <div class="bill-info-panel">
+              <div>
+                <div><strong>${custTitleLabel}</strong> ${escapeHtml(doc.custName || 'ລູກຄ້າທົ່ວໄປ')}</div>
+                <div><strong>ເບີໂທ:</strong> <span class="en-num">${escapeHtml(doc.custPhone || '-')}</span></div>
+                <div><strong>ທີ່ຢູ່:</strong> ${escapeHtml(doc.custAddr || '-')}</div>
+                ${doc.custSocial ? `<div><strong>FB/WA:</strong> ${escapeHtml(doc.custSocial)}</div>` : ''}
+              </div>
+              <div class="bill-info-right">
+                <div><strong>ສະຖານະ:</strong> ${escapeHtml(doc.docStatus || '-')}</div>
+                ${orderPeriodStr ? `<div><strong>ໄລຍະສັ່ງ:</strong> <span class="en-num">${escapeHtml(orderPeriodStr)}</span></div>` : ''}
+                ${doc.techName ? `<div><strong>ຊ່າງ:</strong> ${escapeHtml(doc.techName)}</div>` : ''}
+                ${doc.deviceModel ? `<div><strong>ລຸ້ນ:</strong> ${escapeHtml(doc.deviceModel)}</div>` : ''}
+                ${doc.serialNo ? `<div><strong>S/N:</strong> <span class="en-num">${escapeHtml(doc.serialNo)}</span></div>` : ''}
+                ${doc.symptom ? `<div><strong>${doc.docType === 'order' ? 'ໝາຍເຫດ:' : 'ອາການ:'}</strong> ${escapeHtml(doc.symptom)}</div>` : ''}
+              </div>
+            </div>
+
+            <table class="bill-table">
+              <thead>
+                <tr>
+                  <th style="width:32px;">#</th>
+                  <th>ລາຍການ</th>
+                  <th>ຈຳນວນ</th>
+                  <th>ລາຄາ</th>
+                  <th style="text-align:right;">ລວມ</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+
+            <div class="bill-summary-card">
+              ${qrHtml}
+              <table class="bill-calc-table">
+                ${calcRowsHtml}
+              </table>
+            </div>
+
+            <div class="signature-row" style="margin-top:46px;">
+              <div>
+                <div class="sig-line" style="height:58px;margin-bottom:8px;"></div>
+                <div style="font-weight:700;">ຜູ້ຮັບເງິນ / ຜູ້ຮັບເຄື່ອງ</div>
+              </div>
+              <div>
+                <div class="sig-line" style="height:58px;margin-bottom:8px;"></div>
+                <div style="font-weight:700;">${sigRightLabel}</div>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      function renderHome() {
+        const now = new Date();
+        const curMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+        const curYear = String(now.getFullYear());
+
+        let monthKip = 0;
+        let yearKip = 0;
+        let depositKip = 0;
+        let balanceKip = 0;
+
+        docs.forEach(d => {
+          const { total, deposit } = computeDocTotals(d);
+          const curr = d.currency || '₭';
+          const depCurr = d.depositCurrency || curr;
+          const rate = parseNum(d.exchangeRate);
+          const isPaidDone = isDocFullyPaidStatus(d.docStatus);
+
+          const totKip = toKipAmount(total, curr, rate);
+          const depKip = toKipAmount(deposit, depCurr, rate);
+          const balKip = isPaidDone ? 0 : (totKip - depKip);
+
+          depositKip += depKip;
+          if (balKip > 0) balanceKip += balKip;
+
+          if (matchesPeriodPrefix(d, curMonth)) monthKip += totKip;
+          if (matchesPeriodPrefix(d, curYear)) yearKip += totKip;
+        });
+
+        const setText = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+        setText('dashMonthTotal', formatMoney(monthKip, '₭'));
+        setText('dashDepositTotal', formatMoney(depositKip, '₭'));
+        setText('dashBalanceTotal', formatMoney(balanceKip, '₭'));
+        setText('dashYearTotal', formatMoney(yearKip, '₭'));
+
+        const filtered = docs.filter(d => {
+          if (currentFilter === 'repair') return d.docType === 'repair';
+          if (currentFilter === 'receipt') return d.docType === 'receipt';
+          if (currentFilter === 'order') return d.docType === 'order';
+          if (currentFilter === 'pending') {
+            const { balance } = computeDocTotals(d);
+            return balance > 0 || ['ກຳລັງສ້ອມ', 'ລໍຖ້າອາໄຫຼ່', 'ກຳລັງສັ່ງເຄື່ອງ', 'ຄ້າງຊຳລະ'].includes(d.docStatus);
+          }
+          if (currentFilter === 'done') {
+            return ['ສຳເລັດແລ້ວ', 'ຈ່າຍຄົບແລ້ວ', 'ສົ່ງມອບແລ້ວ'].includes(d.docStatus);
+          }
+          return true;
+        });
+
+        setText('homeDocCount', `${filtered.length} ລາຍການ`);
+        const listEl = document.getElementById('homeDocList');
+        if (!listEl) return;
+
+        if (!filtered.length) {
+          listEl.innerHTML = '<div class="empty-state">ບໍ່ມີລາຍການເອກະສານ</div>';
+          return;
+        }
+
+        listEl.innerHTML = filtered.slice(0, 15).map(d => {
+          const { total, balance } = computeDocTotals(d);
+          const isPaidDone = isDocFullyPaidStatus(d.docStatus);
+          const showBalance = !isPaidDone && balance > 0;
+          const curr = d.currency || '₭';
+          const badgeHtml = getDocTypeBadgeHtml(d.docType);
+          const orderPeriodStr = d.docType === 'order' ? formatOrderPeriodText(d) : '';
+          return `
+            <div class="doc-item">
+              <div class="doc-top">
+                <div>
+                  <span class="doc-id en-num">${escapeHtml(d.docNo || d.id)}</span>
+                  ${badgeHtml}
+                </div>
+                <span style="font-size:11.5px;font-weight:700;color:${showBalance ? 'var(--danger)' : 'var(--primary)'};">${escapeHtml(d.docStatus || '')}</span>
+              </div>
+              <div class="doc-meta en-num">
+                👤 ${escapeHtml(d.custName || 'ລູກຄ້າທົ່ວໄປ')}${d.custPhone ? ' • ' + escapeHtml(d.custPhone) : ''} • 📅 ${escapeHtml(d.docDate || '')}
+                ${orderPeriodStr ? `<br>🗓️ ໄລຍະສັ່ງ: ${escapeHtml(orderPeriodStr)}` : ''}
+                ${d.techName ? `<br>👷 ຊ່າງ: ${escapeHtml(d.techName)}` : ''}
+              </div>
+              <div class="doc-foot">
+                <div class="doc-amount en-num">${formatMoney(total, curr)}${showBalance ? ` <span style="font-size:11px;color:var(--danger);">(ຄ້າງ ${formatMoney(balance, curr)})</span>` : ''}</div>
+                <div class="doc-actions">
+                  <button type="button" class="btn btn-outline btn-sm" data-printdoc="${escapeHtml(d.id)}">🖨️</button>
+                  <button type="button" class="btn btn-outline btn-sm" data-editdoc="${escapeHtml(d.id)}">ແກ້ໄຂ</button>
+                  ${(isOwner() || currentSession.permissions?.deleteDoc) ? `<button type="button" class="btn btn-danger btn-sm" data-deldoc="${escapeHtml(d.id)}">ລຶບ</button>` : ''}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderAllDocs() {
+        const q = (document.getElementById('docSearchInput')?.value || '').trim().toLowerCase();
+        const listEl = document.getElementById('allDocList');
+        if (!listEl) return;
+
+        const filtered = docs.filter(d => {
+          if (currentDocTypeFilter !== 'all' && d.docType !== currentDocTypeFilter) return false;
+          if (!q) return true;
+          const hay = [
+            d.docNo, d.custName, d.custPhone, d.deviceModel, d.serialNo, d.symptom, d.techName, d.docDate, d.orderFromDate, d.orderToDate, d.docStatus
+          ].join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+
+        if (!filtered.length) {
+          listEl.innerHTML = '<div class="card"><div class="empty-state">ບໍ່ພົບເອກະສານທີ່ຄົ້ນຫາ</div></div>';
+          return;
+        }
+
+        listEl.innerHTML = filtered.map(d => {
+          const { total, balance } = computeDocTotals(d);
+          const isPaidDone = isDocFullyPaidStatus(d.docStatus);
+          const showBalance = !isPaidDone && balance > 0;
+          const curr = d.currency || '₭';
+          const badgeHtml = getDocTypeBadgeHtml(d.docType);
+          const orderPeriodStr = d.docType === 'order' ? formatOrderPeriodText(d) : '';
+          return `
+            <div class="doc-item">
+              <div class="doc-top">
+                <div>
+                  <span class="doc-id en-num">${escapeHtml(d.docNo || d.id)}</span>
+                  ${badgeHtml}
+                </div>
+                <span style="font-size:11.5px;font-weight:700;color:${showBalance ? 'var(--danger)' : 'var(--primary)'};">${escapeHtml(d.docStatus || '')}</span>
+              </div>
+              <div class="doc-meta en-num">
+                👤 ${escapeHtml(d.custName || '')}${d.custPhone ? ' • ' + escapeHtml(d.custPhone) : ''} • 📅 ${escapeHtml(d.docDate || '')}
+                ${orderPeriodStr ? `<br>🗓️ ໄລຍະສັ່ງ: ${escapeHtml(orderPeriodStr)}` : ''}
+                ${d.deviceModel ? `<br>💻 ${escapeHtml(d.deviceModel)}${d.serialNo ? ' (S/N: ' + escapeHtml(d.serialNo) + ')' : ''}` : ''}
+                ${d.techName ? `<br>👷 ຊ່າງ: ${escapeHtml(d.techName)}` : ''}
+              </div>
+              <div class="doc-foot">
+                <div class="doc-amount en-num">${formatMoney(total, curr)}${showBalance ? ` <span style="font-size:11px;color:var(--danger);">(ຄ້າງ ${formatMoney(balance, curr)})</span>` : ''}</div>
+                <div class="doc-actions">
+                  <button type="button" class="btn btn-outline btn-sm" data-printdoc="${escapeHtml(d.id)}">🖨️ ບິນ</button>
+                  <button type="button" class="btn btn-outline btn-sm" data-editdoc="${escapeHtml(d.id)}">ແກ້ໄຂ</button>
+                  ${(isOwner() || currentSession.permissions?.deleteDoc) ? `<button type="button" class="btn btn-danger btn-sm" data-deldoc="${escapeHtml(d.id)}">ລຶບ</button>` : ''}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function populateReportTechSelect() {
+        const sel = document.getElementById('repTechSelect');
+        if (!sel) return;
+        const prev = sel.value || 'ALL';
+        const names = new Set();
+        technicians.forEach(t => { if (t && t.name) names.add(String(t.name).trim()); });
+        docs.forEach(d => { if (d && d.techName) names.add(String(d.techName).trim()); });
+
+        let html = '<option value="ALL">ຊ່າງທັງໝົດ</option>';
+        names.forEach(n => {
+          html += `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`;
+        });
+        sel.innerHTML = html;
+        if (sel.querySelector(`option[value="${CSS.escape(prev)}"]`)) {
+          sel.value = prev;
+        }
+      }
+
+      function renderReports() {
+        renderShopBranding();
+        populateReportTechSelect();
+
+        const pType = document.getElementById('repPeriodType')?.value || 'month';
+        const mWrap = document.getElementById('repMonthWrap');
+        const yWrap = document.getElementById('repYearWrap');
+        const techFilterWrap = document.getElementById('repTechFilterWrap');
+
+        if (mWrap) mWrap.style.display = pType === 'month' ? 'block' : 'none';
+        if (yWrap) yWrap.style.display = pType === 'year' ? 'block' : 'none';
+        if (techFilterWrap) techFilterWrap.style.display = currentReportTab === 'tech' ? 'block' : 'none';
+
+        const now = new Date();
+        const mVal = document.getElementById('repMonthInput')?.value || `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+        const yVal = document.getElementById('repYearInput')?.value || String(now.getFullYear());
+        const prefix = pType === 'month' ? mVal : String(yVal);
+
+        const dNow = new Date();
+        const pDate = `${String(dNow.getDate()).padStart(2, '0')}/${String(dNow.getMonth() + 1).padStart(2, '0')}/${dNow.getFullYear()}`;
+        const baseDocTitle = currentReportTab === 'finance'
+          ? (pType === 'month' ? `ບົດສະຫຼຸບຍອດປະຈຳເດືອນ (${mVal})` : `ບົດສະຫຼຸບຍອດປະຈຳປີ (${yVal})`)
+          : (pType === 'month' ? `ບົດສະຫຼຸບຜົນງານຊ່າງປະຈຳເດືອນ (${mVal})` : `ບົດສະຫຼຸບຜົນງານຊ່າງປະຈຳປີ (${yVal})`);
+
+        const shopName = shopInfo.name || 'LY FIXMAN';
+        const shopTagline = shopInfo.tagline || '';
+        const contactParts = [];
+        if (shopInfo.phone) contactParts.push(`📞 ${shopInfo.phone}`);
+        if (shopInfo.social) contactParts.push(`🌐 ${shopInfo.social}`);
+        const shopDetail = [shopInfo.address || '', contactParts.join(' • ')].filter(Boolean).join(' • ') || 'ລະບົບຈັດການຮ້ານສ້ອມແປງ';
+        const logoHtml = shopInfo.logoDataUrl
+          ? `<img src="${escapeHtml(shopInfo.logoDataUrl)}" alt="Logo" />`
+          : escapeHtml((shopInfo.logoText || 'LY').slice(0, 4));
+
+        function buildReportHeaderHtml(pageIndex, totalPages) {
+          const pageBadge = totalPages > 1 ? `<div style="font-weight:700;color:var(--primary);margin-top:2px;">ໜ້າ ${pageIndex} / ${totalPages}</div>` : '';
+          const titleSuffix = pageIndex > 1 ? ' (ຕໍ່)' : '';
+          return `
+            <div>
+              <div class="report-top-banner">
+                <div class="report-brand-left">
+                  <div class="report-logo-box">${logoHtml}</div>
+                  <div style="min-width:0;">
+                    <div class="report-shop-name">${escapeHtml(shopName)}</div>
+                    ${shopTagline ? `<div class="report-tagline-txt">${escapeHtml(shopTagline)}</div>` : ''}
+                    <div class="report-sub">${escapeHtml(shopDetail)}</div>
+                  </div>
+                </div>
+                <div class="report-print-date en-num">
+                  <div>ວັນທີພິມ: ${escapeHtml(pDate)}</div>
+                  ${pageBadge}
+                </div>
+              </div>
+              <div class="report-main-title en-num">${escapeHtml(baseDocTitle)}${titleSuffix}</div>
+            </div>
+          `;
+        }
+
+        function buildSignatureHtml() {
+          return `
+            <div class="signature-row">
+              <div>
+                <div style="font-weight:700;">ເຈົ້າຂອງຮ້ານ</div>
+                <div class="sig-line"></div>
+                <div class="report-sig-sub">(ລາຍເຊັນ ແລະ ປະທັບຕາ)</div>
+              </div>
+              <div>
+                <div style="font-weight:700;">ຜູ້ສະຫຼຸບ</div>
+                <div class="sig-line"></div>
+                <div class="report-sig-sub">(ລາຍເຊັນຜູ້ລາຍງານ)</div>
+              </div>
+            </div>
+          `;
+        }
+
+        function paginateEntries(entries) {
+          const FIRST_PAGE_MAX = 8;
+          const NEXT_PAGE_MAX = 12;
+          if (!entries.length) return [[]];
+          const pages = [];
+          pages.push(entries.slice(0, FIRST_PAGE_MAX));
+          let cursor = FIRST_PAGE_MAX;
+          while (cursor < entries.length) {
+            pages.push(entries.slice(cursor, cursor + NEXT_PAGE_MAX));
+            cursor += NEXT_PAGE_MAX;
+          }
+          return pages;
+        }
+
+        const finBody = document.getElementById('financeReportBody');
+        const techBody = document.getElementById('techReportBody');
+        const periodDocs = docs.filter(d => matchesPeriodPrefix(d, prefix));
+
+        function formatReportDateDmy(doc) {
+          const iso = getDocIsoDate(doc);
+          const m = iso && iso.match(/^(\d{4})-(\d{2})-(\d{2})/);
+          if (m) return `${m[3]}/${m[2]}/${m[1]}`;
+          return doc?.docDate || '';
+        }
+
+        if (currentReportTab === 'finance') {
+          if (finBody) finBody.style.display = 'block';
+          if (techBody) techBody.style.display = 'none';
+
+          let sumMonthKip = 0;
+          let sumYearKip = 0;
+          let sumDepositKip = 0;
+          let sumBalanceKip = 0;
+
+          const yearDocs = docs.filter(d => matchesPeriodPrefix(d, String(now.getFullYear())));
+          yearDocs.forEach(d => {
+            const { total } = computeDocTotals(d);
+            sumYearKip += toKipAmount(total, d.currency || '₭', d.exchangeRate);
+          });
+
+          periodDocs.forEach(d => {
+            const { total, deposit } = computeDocTotals(d);
+            const curr = d.currency || '₭';
+            const depCurr = d.depositCurrency || curr;
+            const rate = parseNum(d.exchangeRate);
+            const isPaidDone = isDocFullyPaidStatus(d.docStatus);
+
+            const totKip = toKipAmount(total, curr, rate);
+            const depKip = toKipAmount(deposit, depCurr, rate);
+            const balKip = isPaidDone ? 0 : (totKip - depKip);
+
+            sumMonthKip += totKip;
+            sumDepositKip += depKip;
+            if (balKip > 0) sumBalanceKip += balKip;
+          });
+
+          const summaryGridHtml = `
+            <div class="summary-grid">
+              <div class="stat-box green">
+                <div class="stat-label">${pType === 'month' ? 'ຍອດໃນເດືອນ' : 'ຍອດໃນປີ'}</div>
+                <div class="stat-val en-num">${formatMoney(sumMonthKip, '₭')}</div>
+              </div>
+              <div class="stat-box gold">
+                <div class="stat-label">ຍອດມັດຈຳ</div>
+                <div class="stat-val en-num">${formatMoney(sumDepositKip, '₭')}</div>
+              </div>
+              <div class="stat-box red">
+                <div class="stat-label">ຍອດຄ້າງຊຳລະ</div>
+                <div class="stat-val en-num">${formatMoney(sumBalanceKip, '₭')}</div>
+              </div>
+              <div class="stat-box blue">
+                <div class="stat-label">ຍອດລວມທັງປີ</div>
+                <div class="stat-val en-num">${formatMoney(sumYearKip, '₭')}</div>
+              </div>
+            </div>
+          `;
+
+          const indexedDocs = periodDocs.map((d, idx) => ({ d, num: idx + 1 }));
+          const pages = paginateEntries(indexedDocs);
+          const totalPages = pages.length;
+
+          if (finBody) {
+            finBody.innerHTML = pages.map((pageItems, pIdx) => {
+              const pageNo = pIdx + 1;
+              const isFirst = pageNo === 1;
+              const isLast = pageNo === totalPages;
+
+              const itemsHtml = pageItems.length
+                ? pageItems.map(({ d, num }) => {
+                    const { total, deposit } = computeDocTotals(d);
+                    const curr = d.currency || '₭';
+                    const depCurr = d.depositCurrency || curr;
+                    const rate = parseNum(d.exchangeRate);
+                    const isPaidDone = isDocFullyPaidStatus(d.docStatus);
+                    const totKip = toKipAmount(total, curr, rate);
+                    const depKip = toKipAmount(deposit, depCurr, rate);
+                    const balKip = isPaidDone ? 0 : (totKip - depKip);
+
+                    const typeLabel = getDocTypeLabel(d.docType);
+                    const orderPeriodStr = d.docType === 'order' ? formatOrderPeriodText(d) : '';
+                    const itemNames = Array.isArray(d.items) && d.items.length
+                      ? d.items.map(it => it.name).filter(Boolean).join(', ') || '-'
+                      : '-';
+
+                    const machineParts = [];
+                    if (orderPeriodStr) machineParts.push(`ໄລຍະສັ່ງ: ${escapeHtml(orderPeriodStr)}`);
+                    if (d.deviceModel) machineParts.push(`ເຄື່ອງ: ${escapeHtml(d.deviceModel)}`);
+                    if (d.serialNo) machineParts.push(`S/N: ${escapeHtml(d.serialNo)}`);
+                    machineParts.push(`ລາຍການ: ${escapeHtml(itemNames)}`);
+
+                    const extraParts = [
+                      `ມັດຈຳ: <span class="en-num">${escapeHtml(formatMoney(depKip, '₭'))}</span>`,
+                      `ຄ້າງຊຳລະ: <span class="en-num" style="color:${balKip > 0 ? 'var(--danger)' : 'var(--primary)'};font-weight:700;">${escapeHtml(formatMoney(balKip, '₭'))}</span>`
+                    ];
+                    if (d.techName) {
+                      extraParts.push(`ຊ່າງ: ${escapeHtml(d.techName)}`);
+                    }
+
+                    return `
+                      <div class="report-entry-item">
+                        <div class="report-entry-top">
+                          <span class="en-num">${num}. [${escapeHtml(d.docNo || d.id)}] ${escapeHtml(d.custName || 'ລູກຄ້າທົ່ວໄປ')} (${escapeHtml(typeLabel)})</span>
+                          <span class="report-entry-amt en-num">${escapeHtml(formatMoney(totKip, '₭'))}</span>
+                        </div>
+                        <div class="report-entry-meta">
+                          ວັນທີ: <span class="en-num">${escapeHtml(formatReportDateDmy(d))}</span> • ${machineParts.join(' / ')}
+                        </div>
+                        <div class="report-entry-meta">
+                          ${extraParts.join(' • ')}
+                        </div>
+                      </div>
+                    `;
+                  }).join('')
+                : `<div class="empty-state" style="padding:14px;">ບໍ່ມີຂໍ້ມູນໃນຊ່ວງເວລານີ້</div>`;
+
+              return `
+                <div class="report-page-card">
+                  <div>
+                    ${buildReportHeaderHtml(pageNo, totalPages)}
+                    ${isFirst ? summaryGridHtml : ''}
+                    <div class="report-list-heading">ລາຍການບັນທຶກທີ່ມີຢູ່ໃນລະບົບ (${periodDocs.length} ລາຍການ)${totalPages > 1 ? ` — ໃບທີ ${pageNo}` : ''}:</div>
+                    <div>${itemsHtml}</div>
+                  </div>
+                  ${isLast ? buildSignatureHtml() : ''}
+                </div>
+              `;
+            }).join('');
+          }
+        } else {
+          if (finBody) finBody.style.display = 'none';
+          if (techBody) techBody.style.display = 'block';
+
+          const selectedTech = document.getElementById('repTechSelect')?.value || 'ALL';
+          const techFiltered = periodDocs.filter(d => {
+            if (!d.techName) return false;
+            return selectedTech === 'ALL' || String(d.techName).trim() === selectedTech;
+          });
+
+          let techTotalKip = 0;
+          let techDepositKip = 0;
+          let techBalanceKip = 0;
+          techFiltered.forEach(d => {
+            const { total, deposit } = computeDocTotals(d);
+            const curr = d.currency || '₭';
+            const depCurr = d.depositCurrency || curr;
+            const rate = parseNum(d.exchangeRate);
+            const isPaidDone = isDocFullyPaidStatus(d.docStatus);
+            const totKip = toKipAmount(total, curr, rate);
+            const depKip = toKipAmount(deposit, depCurr, rate);
+            const balKip = isPaidDone ? 0 : (totKip - depKip);
+            techTotalKip += totKip;
+            techDepositKip += depKip;
+            if (balKip > 0) techBalanceKip += balKip;
+          });
+
+          const techSummaryGridHtml = `
+            <div class="summary-grid">
+              <div class="stat-box green">
+                <div class="stat-label">ຍອດຜົນງານຊ່າງ</div>
+                <div class="stat-val en-num">${formatMoney(techTotalKip, '₭')}</div>
+              </div>
+              <div class="stat-box gold">
+                <div class="stat-label">ຍອດມັດຈຳ</div>
+                <div class="stat-val en-num">${formatMoney(techDepositKip, '₭')}</div>
+              </div>
+              <div class="stat-box red">
+                <div class="stat-label">ຍອດຄ້າງຊຳລະ</div>
+                <div class="stat-val en-num">${formatMoney(techBalanceKip, '₭')}</div>
+              </div>
+              <div class="stat-box blue">
+                <div class="stat-label">ຈຳນວນວຽກສ້ອມ</div>
+                <div class="stat-val en-num">${techFiltered.length} ງານ</div>
+              </div>
+            </div>
+          `;
+
+          const indexedTech = techFiltered.map((d, idx) => ({ d, num: idx + 1 }));
+          const tPages = paginateEntries(indexedTech);
+          const totalTPages = tPages.length;
+
+          if (techBody) {
+            techBody.innerHTML = tPages.map((pageItems, pIdx) => {
+              const pageNo = pIdx + 1;
+              const isFirst = pageNo === 1;
+              const isLast = pageNo === totalTPages;
+
+              const itemsHtml = pageItems.length
+                ? pageItems.map(({ d, num }) => {
+                    const { total, deposit } = computeDocTotals(d);
+                    const curr = d.currency || '₭';
+                    const depCurr = d.depositCurrency || curr;
+                    const rate = parseNum(d.exchangeRate);
+                    const isPaidDone = isDocFullyPaidStatus(d.docStatus);
+                    const totKip = toKipAmount(total, curr, rate);
+                    const depKip = toKipAmount(deposit, depCurr, rate);
+                    const balKip = isPaidDone ? 0 : (totKip - depKip);
+                    const itemNames = Array.isArray(d.items) && d.items.length
+                      ? d.items.map(it => it.name).filter(Boolean).join(', ') || '-'
+                      : '-';
+
+                    return `
+                      <div class="report-entry-item">
+                        <div class="report-entry-top">
+                          <span class="en-num">${num}. [${escapeHtml(d.docNo || d.id)}] ${escapeHtml(d.custName || 'ລູກຄ້າທົ່ວໄປ')} (ຊ່າງ: ${escapeHtml(d.techName || '-')})</span>
+                          <span class="report-entry-amt en-num">${escapeHtml(formatMoney(totKip, '₭'))}</span>
+                        </div>
+                        <div class="report-entry-meta">
+                          ວັນທີ: <span class="en-num">${escapeHtml(formatReportDateDmy(d))}</span>${d.deviceModel ? ` • ເຄື່ອງ: ${escapeHtml(d.deviceModel)}` : ''}${d.serialNo ? ` / S/N: ${escapeHtml(d.serialNo)}` : ''} • ລາຍການ: ${escapeHtml(itemNames)}
+                        </div>
+                        <div class="report-entry-meta">
+                          ມັດຈຳ: <span class="en-num">${escapeHtml(formatMoney(depKip, '₭'))}</span> • ຄ້າງຊຳລະ: <span class="en-num" style="color:${balKip > 0 ? 'var(--danger)' : 'var(--primary)'};font-weight:700;">${escapeHtml(formatMoney(balKip, '₭'))}</span>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')
+                : `<div class="empty-state" style="padding:14px;">ບໍ່ມີຜົນງານຊ່າງໃນຊ່ວງເວລານີ້</div>`;
+
+              return `
+                <div class="report-page-card">
+                  <div>
+                    ${buildReportHeaderHtml(pageNo, totalTPages)}
+                    ${isFirst ? techSummaryGridHtml : ''}
+                    <div class="report-list-heading">ລາຍການບັນທຶກທີ່ມີຢູ່ໃນລະບົບ (${techFiltered.length} ລາຍການ)${totalTPages > 1 ? ` — ໃບທີ ${pageNo}` : ''}:</div>
+                    <div>${itemsHtml}</div>
+                  </div>
+                  ${isLast ? buildSignatureHtml() : ''}
+                </div>
+              `;
+            }).join('');
+          }
+        }
+      }
+
+      function renderAll() {
+        renderShopBranding();
+        renderHome();
+        renderAllDocs();
+        renderTechManagerList();
+        renderStaffList();
+        populatePrintDocSelect();
+        renderPrintBillPreview();
+        renderReports();
+      }
+
+      function switchView(viewKey) {
+        if (!currentSession.isLoggedIn) {
+          applySessionUI();
+          return;
+        }
+        if (viewKey === 'new') {
+          openNewEditor('receipt');
+          return;
+        }
+        if (!canAccess(viewKey)) {
+          showToast('ບໍ່ມີສິດເຂົ້າເຖິງສ່ວນນີ້');
+          return;
+        }
+
+        document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+        const target = document.getElementById(`view-${viewKey}`);
+        if (target) target.classList.add('active');
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.nav === viewKey);
+        });
+
+        if (viewKey === 'reports') renderReports();
+        if (viewKey === 'printbill') {
+          populatePrintDocSelect();
+          renderPrintBillPreview();
+        }
+        if (viewKey === 'settings') populateShopSettingsForm();
+        if (viewKey === 'techs') renderTechManagerList();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function openTechModal() {
+        renderTechChipsInModal();
+        const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+        setVal('mDeviceModel', document.getElementById('fDeviceModel')?.value || draftTech.deviceModel);
+        setVal('mSerialNo', document.getElementById('fSerialNo')?.value || draftTech.serialNo);
+        setVal('mSymptom', document.getElementById('fSymptom')?.value || draftTech.symptom);
+        setVal('mTechName', draftTech.techName || document.getElementById('fReceiptTechName')?.value || '');
+        setVal('mTechStatus', draftTech.techStatus || document.getElementById('fDocStatus')?.value || 'ກຳລັງສ້ອມ');
+        document.getElementById('techModal')?.classList.add('open');
+      }
+
+      function closeTechModal() {
+        document.getElementById('techModal')?.classList.remove('open');
+      }
+
+      function saveTechModal() {
+        draftTech = {
+          deviceModel: (document.getElementById('mDeviceModel')?.value || '').trim(),
+          serialNo: (document.getElementById('mSerialNo')?.value || '').trim(),
+          symptom: (document.getElementById('mSymptom')?.value || '').trim(),
+          techName: (document.getElementById('mTechName')?.value || '').trim(),
+          techStatus: document.getElementById('mTechStatus')?.value || 'ກຳລັງສ້ອມ'
+        };
+
+        const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+        setVal('fDeviceModel', draftTech.deviceModel);
+        setVal('fSerialNo', draftTech.serialNo);
+        setVal('fSymptom', draftTech.symptom);
+        setVal('fDocStatus', draftTech.techStatus);
+        populateReceiptTechDropdown(draftTech.techName);
+        updateTechBannerText();
+        closeTechModal();
+        showToast('ບັນທຶກຂໍ້ມູນຝ່າຍຊ່າງແລ້ວ');
+      }
+
+      function printReportFitA4() {
+        window.print();
+      }
+
+      async function downloadElementAsPng(elementId, filenamePrefix) {
+        const el = document.getElementById(elementId);
+        if (!el || typeof html2canvas !== 'function') {
+          showToast('ບໍ່ສາມາດສ້າງຮູບພາບໄດ້');
+          return;
+        }
+        const dateStr = new Date().toISOString().slice(0, 10);
+
+        if (elementId === 'reportCaptureArea') {
+          const activeContainer = currentReportTab === 'finance'
+            ? document.getElementById('financeReportBody')
+            : document.getElementById('techReportBody');
+          const pageCards = activeContainer ? Array.from(activeContainer.querySelectorAll('.report-page-card')) : [];
+          if (!pageCards.length) {
+            showToast('ບໍ່ມີຂໍ້ມູນສຳລັບດາວໂຫຼດ');
+            return;
+          }
+          showToast(`ກຳລັງສ້າງຮູບ A4 (${pageCards.length} ໃບ)...`);
+          try {
+            for (let i = 0; i < pageCards.length; i++) {
+              const card = pageCards[i];
+              card.classList.add('a4-export-sheet');
+              const canvas = await html2canvas(card, {
+                scale: 2,
+                useCORS: true,
+                backgroundColor: '#ffffff'
+              });
+              card.classList.remove('a4-export-sheet');
+              const link = document.createElement('a');
+              const pageSuffix = pageCards.length > 1 ? `_Page${i + 1}` : '';
+              link.download = `${filenamePrefix}_${dateStr}${pageSuffix}.png`;
+              link.href = canvas.toDataURL('image/png');
+              link.click();
+              if (i < pageCards.length - 1) {
+                await new Promise(r => setTimeout(r, 350));
+              }
+            }
+            showToast(`ດາວໂຫຼດຮູບ A4 ຄົບ ${pageCards.length} ໃບສຳເລັດ!`);
+          } catch (err) {
+            pageCards.forEach(c => c.classList.remove('a4-export-sheet'));
+            showToast('ເກີດຂໍ້ຜິດພາດໃນການສ້າງຮູບ');
+          }
+          return;
+        }
+
+        showToast('ກຳລັງສ້າງຮູບພາບ PNG...');
+        html2canvas(el, {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: '#ffffff'
+        }).then(canvas => {
+          const link = document.createElement('a');
+          link.download = `${filenamePrefix}_${dateStr}.png`;
+          link.href = canvas.toDataURL('image/png');
+          link.click();
+          showToast('ດາວໂຫຼດຮູບ PNG ສຳເລັດ!');
+        }).catch(() => {
+          showToast('ເກີດຂໍ້ຜິດພາດໃນການສ້າງຮູບ');
+        });
+      }
+
+      function getGasUrl() {
+        try {
+          const saved = (localStorage.getItem(STORAGE_KEYS.GAS_URL) || '').trim();
+          return saved || DEFAULT_GSHEET_WEBAPP_URL.trim();
+        } catch (e) {
+          return DEFAULT_GSHEET_WEBAPP_URL.trim();
+        }
+      }
+
+      function checkUrlParamGas() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const gasParam = (params.get('gas') || '').trim();
+          const finalUrl = (gasParam && gasParam.startsWith('https://')) ? gasParam : getGasUrl();
+          if (gasParam && gasParam.startsWith('https://')) {
+            localStorage.setItem(STORAGE_KEYS.GAS_URL, gasParam);
+          }
+          const inp = document.getElementById('gasUrlInput');
+          if (inp) inp.value = finalUrl;
+        } catch (e) {}
+      }
+
+      function applyRemotePayload(payload) {
+        if (!payload) return;
+        const list = Array.isArray(payload) ? payload : (Array.isArray(payload.data) ? payload.data : []);
+        const newOrUpdatedDocs = [];
+        const hasRemoteDataArray = Array.isArray(payload) || Array.isArray(payload.data);
+
+        if (hasRemoteDataArray) {
+          const deletedSet = new Set(deletedDocKeys.map(String));
+          const map = new Map();
+
+          list.forEach((raw, idx) => {
+            const norm = normalizeIncomingDoc(raw);
+            if (norm && !deletedSet.has(String(norm.id)) && !deletedSet.has(String(norm.docNo))) {
+              const key = String(norm.docNo || norm.id);
+              const fp = getDocFingerprint(norm);
+              if (hasInitializedRemotePoll && knownDocFingerprints.get(key) !== fp) {
+                newOrUpdatedDocs.push(norm);
+              }
+              knownDocFingerprints.set(key, fp);
+              map.set(key, { ...norm, _sheetOrder: idx });
+            }
+          });
+
+          docs = Array.from(map.values()).reverse();
+        }
+        hasInitializedRemotePoll = true;
+
+        if (payload.shop && typeof payload.shop === 'object') {
+          shopInfo = { ...shopInfo, ...payload.shop };
+        }
+        if (Array.isArray(payload.technicians)) {
+          technicians = payload.technicians;
+        }
+        if (Array.isArray(payload.staff)) {
+          staffList = payload.staff;
+        }
+        saveLocalData();
+        populateLoginAccountOptions();
+        renderAll();
+
+        if (newOrUpdatedDocs.length > 0) {
+          const latest = newOrUpdatedDocs[0];
+          const typeLabel = getDocTypeLabel(latest.docType);
+          const totalFormatted = formatMoney(computeDocTotals(latest).total, latest.currency || '₭');
+          sendBrowserNotification(
+            `${shopInfo.name || 'LY FIXMAN'} • ມີ${typeLabel}ໃໝ່ເຂົ້າມາ`,
+            `ເລກທີ: ${latest.docNo} | ລູກຄ້າ: ${latest.custName} | ຍອດ: ${totalFormatted} (${latest.docStatus})`
+          );
+        }
+      }
+
+      function syncPullFromGas(silent = false) {
+        const url = getGasUrl();
+        if (!url) {
+          if (!silent) showToast('ກະລຸນາໃສ່ລິ້ງ Google Apps Script ກ່ອນ');
+          return;
+        }
+        setSyncStatus('syncing', 'ກຳລັງດຶງຂໍ້ມູນ...');
+
+        const sep = url.includes('?') ? '&' : '?';
+        const jsonUrl = `${url}${sep}action=get&_t=${Date.now()}&_r=${Math.random().toString(36).slice(2, 8)}`;
+
+        fetch(jsonUrl, {
+          method: 'GET',
+          cache: 'no-store',
+          redirect: 'follow'
+        })
+          .then(res => {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.text();
+          })
+          .then(txt => {
+            const clean = String(txt || '').trim();
+            const parsed = JSON.parse(clean);
+            applyRemotePayload(parsed);
+            setSyncStatus('synced', 'ຊິ້ງສຳເລັດ');
+            if (!silent) showToast('ດຶງຂໍ້ມູນຈາກ Google Sheets ສຳເລັດ!');
+          })
+          .catch(() => {
+            const cbName = 'lyFixmanJsonpCb_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+            const script = document.createElement('script');
+            const timer = setTimeout(() => {
+              cleanup();
+              setSyncStatus('error', 'ດຶງຂໍ້ມູນຊ້າ/ຜິດພາດ');
+              if (!silent) showToast('ບໍ່ສາມາດດຶງຂໍ້ມູນຈາກ Sheet ໄດ້');
+            }, 12000);
+
+            function cleanup() {
+              clearTimeout(timer);
+              if (script.parentNode) script.parentNode.removeChild(script);
+              try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+            }
+
+            window[cbName] = function (data) {
+              cleanup();
+              applyRemotePayload(data);
+              setSyncStatus('synced', 'ຊິ້ງສຳເລັດ');
+              if (!silent) showToast('ດຶງຂໍ້ມູນຈາກ Google Sheets ສຳເລັດ!');
+            };
+
+            script.src = `${url}${sep}action=get&callback=${encodeURIComponent(cbName)}&_=${Date.now()}`;
+            script.onerror = function () {
+              cleanup();
+              setSyncStatus('error', 'ເຊື່ອມຕໍ່ບໍ່ໄດ້');
+              if (!silent) showToast('ເຊື່ອມຕໍ່ Google Sheets ບໍ່ໄດ້');
+            };
+            document.body.appendChild(script);
+          });
+      }
+
+      function postPayloadToGas(obj, successMsg) {
+        const url = getGasUrl();
+        if (!url) return;
+        setSyncStatus('syncing', 'ກຳລັງສົ່ງຂໍ້ມູນ...');
+        fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(obj)
+        }).then(() => {
+          setSyncStatus('synced', 'ຊິ້ງສຳເລັດ');
+          if (successMsg) showToast(successMsg);
+        }).catch(() => {
+          setSyncStatus('error', 'ສົ່ງຂໍ້ມູນຜິດພາດ');
+        });
+      }
+
+      function syncPushDocToGas(docObj) {
+        postPayloadToGas({ action: 'saveDoc', doc: docObj });
+      }
+
+      function syncDeleteDocFromGas(docId, docNo) {
+        postPayloadToGas({ action: 'deleteDoc', id: docId || '', docNo: docNo || '' });
+      }
+
+      function syncPushShopToGas(shopObj) {
+        postPayloadToGas({ action: 'saveShop', shop: shopObj });
+      }
+
+      function syncPushTechToGas(techObj) {
+        postPayloadToGas({ action: 'saveTech', tech: techObj });
+      }
+
+      function syncPushStaffToGas(staffObj) {
+        postPayloadToGas({ action: 'saveStaff', staff: staffObj });
+      }
+
+      function syncPushAllDocsToGas() {
+        const url = getGasUrl();
+        if (!url) {
+          showToast('ກະລຸນາໃສ່ລິ້ງ Google Apps Script ກ່ອນ');
+          return;
+        }
+        docs.forEach(d => syncPushDocToGas(d));
+        showToast(`ສົ່ງຂໍ້ມູນ ${docs.length} ເອກະສານໄປ Google Sheets ແລ້ວ`);
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg || 'ຄັດລອກສຳເລັດ!');
+        } catch (e) {
+          showToast('ບໍ່ສາມາດຄັດລອກໄດ້');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function copyTextToClipboard(text, successMsg) {
+        if (!text) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast(successMsg || 'ຄັດລອກສຳເລັດ!');
+          }).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function bindEvents() {
+        document.getElementById('btnCloseAlertBanner')?.addEventListener('click', () => {
+          document.getElementById('browserAlertBanner')?.classList.remove('show');
+        });
+
+        document.getElementById('btnLoginSubmit')?.addEventListener('click', handleLoginSubmit);
+        document.getElementById('loginPinInput')?.addEventListener('keydown', e => {
+          if (e.key === 'Enter') handleLoginSubmit();
+        });
+
+        document.getElementById('btnTogglePinEye')?.addEventListener('click', () => {
+          const inp = document.getElementById('loginPinInput');
+          if (inp) inp.type = inp.type === 'password' ? 'text' : 'password';
+        });
+
+        document.getElementById('btnForgotPin')?.addEventListener('click', () => {
+          const accVal = document.getElementById('loginAccountSelect')?.value || 'owner';
+          if (accVal === 'owner') {
+            showToast(`PIN ເລີ່ມຕົ້ນເຈົ້າຂອງຮ້ານແມ່ນ: ${ownerPin}`);
+          } else {
+            showToast('ຕິດຕໍ່ເຈົ້າຂອງຮ້ານເພື່ອກວດສອບ PIN ພະນັກງານ');
+          }
+        });
+
+        document.getElementById('btnSwitchRoleBadge')?.addEventListener('click', logoutToLoginScreen);
+        document.getElementById('btnTopLogout')?.addEventListener('click', logoutToLoginScreen);
+        document.getElementById('btnSettingsLogout')?.addEventListener('click', logoutToLoginScreen);
+        document.getElementById('btnTopSync')?.addEventListener('click', () => syncPullFromGas(false));
+        document.getElementById('btnTopSettings')?.addEventListener('click', () => switchView('settings'));
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          btn.addEventListener('click', () => switchView(btn.dataset.nav));
+        });
+
+        document.getElementById('btnQuickReceipt')?.addEventListener('click', () => openNewEditor('receipt'));
+        document.getElementById('btnQuickRepair')?.addEventListener('click', () => openNewEditor('repair'));
+        document.getElementById('btnQuickOrder')?.addEventListener('click', () => openNewEditor('order'));
+        document.getElementById('btnDocsNew')?.addEventListener('click', () => openNewEditor('receipt'));
+
+        document.querySelectorAll('#homeFilters .chip').forEach(ch => {
+          ch.addEventListener('click', () => {
+            document.querySelectorAll('#homeFilters .chip').forEach(c => c.classList.remove('active'));
+            ch.classList.add('active');
+            currentFilter = ch.dataset.filter || 'all';
+            renderHome();
+          });
+        });
+
+        document.querySelectorAll('#docsTypeFilters .chip').forEach(ch => {
+          ch.addEventListener('click', () => {
+            document.querySelectorAll('#docsTypeFilters .chip').forEach(c => c.classList.remove('active'));
+            ch.classList.add('active');
+            currentDocTypeFilter = ch.dataset.docfilter || 'all';
+            renderAllDocs();
+          });
+        });
+
+        document.getElementById('docSearchInput')?.addEventListener('input', renderAllDocs);
+
+        document.getElementById('btnTypeReceipt')?.addEventListener('click', () => setEditorDocType('receipt'));
+        document.getElementById('btnTypeRepair')?.addEventListener('click', () => setEditorDocType('repair'));
+        document.getElementById('btnTypeOrder')?.addEventListener('click', () => setEditorDocType('order'));
+        document.getElementById('fDocNo')?.addEventListener('input', e => {
+          const badge = document.getElementById('editorDocBadge');
+          if (badge) badge.textContent = e.target.value.trim() || 'REC-0001';
+        });
+
+        document.getElementById('btnAddItemRow')?.addEventListener('click', () => {
+          draftItems.push({ name: '', qty: 1, price: 0 });
+          renderItemsEditor();
+          recalcTotals();
+        });
+
+        ['fCurrency', 'fDepositCurrency', 'fExchangeRate', 'fDeposit', 'fDocStatus'].forEach(id => {
+          document.getElementById(id)?.addEventListener('input', recalcTotals);
+          document.getElementById(id)?.addEventListener('change', recalcTotals);
+        });
+
+        document.getElementById('btnCancelEdit')?.addEventListener('click', () => switchView('home'));
+        document.getElementById('btnSaveDoc')?.addEventListener('click', saveCurrentDocument);
+
+        document.getElementById('btnOpenTechModal')?.addEventListener('click', openTechModal);
+        document.getElementById('btnCloseTechModal')?.addEventListener('click', closeTechModal);
+        document.getElementById('btnCancelTechModal')?.addEventListener('click', closeTechModal);
+        document.getElementById('btnSaveTechModal')?.addEventListener('click', saveTechModal);
+
+        document.getElementById('btnSaveTechProfile')?.addEventListener('click', saveTechProfile);
+        document.getElementById('btnClearTechForm')?.addEventListener('click', clearTechProfileForm);
+
+        document.getElementById('btnRepTabFinance')?.addEventListener('click', () => {
+          currentReportTab = 'finance';
+          document.getElementById('btnRepTabFinance')?.classList.add('active');
+          document.getElementById('btnRepTabTech')?.classList.remove('active');
+          renderReports();
+        });
+
+        document.getElementById('btnRepTabTech')?.addEventListener('click', () => {
+          currentReportTab = 'tech';
+          document.getElementById('btnRepTabTech')?.classList.add('active');
+          document.getElementById('btnRepTabFinance')?.classList.remove('active');
+          renderReports();
+        });
+
+        ['repPeriodType', 'repMonthInput', 'repYearInput', 'repTechSelect'].forEach(id => {
+          document.getElementById(id)?.addEventListener('change', renderReports);
+          document.getElementById(id)?.addEventListener('input', renderReports);
+        });
+
+        document.getElementById('btnPrintReportA4')?.addEventListener('click', printReportFitA4);
+
+        document.getElementById('btnDownloadReportPng')?.addEventListener('click', () => {
+          downloadElementAsPng('reportCaptureArea', currentReportTab === 'finance' ? 'LY_FIXMAN_Report' : 'LY_FIXMAN_TechReport');
+        });
+
+        document.getElementById('printDocSelect')?.addEventListener('change', renderPrintBillPreview);
+        document.getElementById('btnPrintBillNow')?.addEventListener('click', () => window.print());
+        document.getElementById('btnDownloadBillPng')?.addEventListener('click', () => {
+          const docNo = document.getElementById('billPrintDocNo')?.textContent || 'Bill';
+          downloadElementAsPng('billPrintArea', `LY_FIXMAN_${docNo}`);
+        });
+
+        document.getElementById('btnSaveShopSettings')?.addEventListener('click', saveShopSettings);
+        document.getElementById('setShopLogoFile')?.addEventListener('change', e => {
+          const f = e.target.files?.[0];
+          if (f) {
+            readImageFileToDataUrl(f, 256, dataUrl => {
+              shopInfo.logoDataUrl = dataUrl;
+              saveLocalData();
+              renderShopBranding();
+              showToast('ອັບໂຫຼດໂລໂກ້ຮ້ານແລ້ວ');
+            });
+          }
+        });
+        document.getElementById('btnClearShopLogo')?.addEventListener('click', () => {
+          shopInfo.logoDataUrl = '';
+          const inp = document.getElementById('setShopLogoFile');
+          if (inp) inp.value = '';
+          saveLocalData();
+          renderShopBranding();
+        });
+
+        document.getElementById('setShopQrFile')?.addEventListener('change', e => {
+          const f = e.target.files?.[0];
+          if (f) {
+            readImageFileToDataUrl(f, 400, dataUrl => {
+              shopInfo.qrDataUrl = dataUrl;
+              saveLocalData();
+              renderShopBranding();
+              showToast('ອັບໂຫຼດ QR Code ຮ້ານແລ້ວ');
+            });
+          }
+        });
+        document.getElementById('btnClearShopQr')?.addEventListener('click', () => {
+          shopInfo.qrDataUrl = '';
+          const inp = document.getElementById('setShopQrFile');
+          if (inp) inp.value = '';
+          saveLocalData();
+          renderShopBranding();
+        });
+
+        document.getElementById('btnSaveStaffProfile')?.addEventListener('click', saveStaffProfile);
+        document.getElementById('btnClearStaffForm')?.addEventListener('click', clearStaffForm);
+
+        document.getElementById('btnSaveOwnerPin')?.addEventListener('click', () => {
+          if (!isOwner()) return;
+          const p = (document.getElementById('setOwnerPinInput')?.value || '').trim();
+          if (p.length < 4) {
+            showToast('ລະຫັດ PIN ຕ້ອງມີຢ່າງໜ້ອຍ 4 ຕົວອັກສອນ');
+            return;
+          }
+          ownerPin = p;
+          const inp = document.getElementById('setOwnerPinInput');
+          if (inp) inp.value = '';
+          saveLocalData();
+          showToast('ບັນທຶກລະຫັດ PIN ເຈົ້າຂອງຮ້ານໃໝ່ແລ້ວ!');
+        });
+
+        document.getElementById('btnSaveGasUrl')?.addEventListener('click', () => {
+          const url = (document.getElementById('gasUrlInput')?.value || '').trim();
+          localStorage.setItem(STORAGE_KEYS.GAS_URL, url);
+          showToast('ບັນທຶກລິ້ງແລ້ວ');
+          if (url) syncPullFromGas(false);
+        });
+
+        document.getElementById('btnUseEmbeddedUrl')?.addEventListener('click', () => {
+          const inp = document.getElementById('gasUrlInput');
+          if (inp) inp.value = DEFAULT_GSHEET_WEBAPP_URL;
+          localStorage.setItem(STORAGE_KEYS.GAS_URL, DEFAULT_GSHEET_WEBAPP_URL);
+          showToast('ຕັ້ງລິ້ງເລີ່ມຕົ້ນແລ້ວ');
+          if (DEFAULT_GSHEET_WEBAPP_URL) syncPullFromGas(false);
+        });
+
+        document.getElementById('btnPullData')?.addEventListener('click', () => syncPullFromGas(false));
+        document.getElementById('btnPushData')?.addEventListener('click', syncPushAllDocsToGas);
+        document.getElementById('btnForceClearLocalCache')?.addEventListener('click', () => {
+          docs = [];
+          deletedDocKeys = [];
+          knownDocFingerprints = new Map();
+          hasInitializedRemotePoll = false;
+          localStorage.removeItem(STORAGE_KEYS.DOCS);
+          localStorage.removeItem(STORAGE_KEYS.DELETED_IDS);
+          renderAll();
+          syncPullFromGas(false);
+        });
+
+        document.getElementById('btnCopyStaffLink')?.addEventListener('click', () => {
+          const gasUrl = (document.getElementById('gasUrlInput')?.value || '').trim() || getGasUrl();
+          const baseHref = window.location.href.split('?')[0];
+          const shareUrl = gasUrl ? `${baseHref}?gas=${encodeURIComponent(gasUrl)}` : baseHref;
+          copyTextToClipboard(shareUrl, 'ຄັດລອກລິ້ງ GitHub ແລ້ວ!');
+        });
+
+        document.getElementById('btnCopyGasCode')?.addEventListener('click', () => {
+          const codeTxt = document.getElementById('gasCodePreview')?.textContent || '';
+          copyTextToClipboard(codeTxt, 'ຄັດລອກໂຄດ Code.gs ແລ້ວ!');
+        });
+
+        document.addEventListener('input', e => {
+          const t = e.target;
+          if (!t) return;
+          if (t.matches('[data-itemname]')) {
+            const idx = parseInt(t.dataset.itemname, 10);
+            if (draftItems[idx]) draftItems[idx].name = t.value;
+          } else if (t.matches('[data-itemqty]')) {
+            const idx = parseInt(t.dataset.itemqty, 10);
+            if (draftItems[idx]) {
+              draftItems[idx].qty = t.value;
+              recalcTotals();
+            }
+          } else if (t.matches('[data-itemprice]')) {
+            const idx = parseInt(t.dataset.itemprice, 10);
+            if (draftItems[idx]) {
+              draftItems[idx].price = t.value;
+              recalcTotals();
+            }
+          }
+        });
+
+        document.addEventListener('click', e => {
+          const t = e.target.closest('button');
+          if (!t) return;
+
+          if (t.dataset.editdoc) editDoc(t.dataset.editdoc);
+          else if (t.dataset.deldoc) deleteDoc(t.dataset.deldoc);
+          else if (t.dataset.printdoc) openPrintBillForDoc(t.dataset.printdoc);
+          else if (t.dataset.delitem !== undefined) {
+            const idx = parseInt(t.dataset.delitem, 10);
+            draftItems.splice(idx, 1);
+            renderItemsEditor();
+            recalcTotals();
+          } else if (t.dataset.picktech) {
+            const inp = document.getElementById('mTechName');
+            if (inp) inp.value = t.dataset.picktech;
+          } else if (t.dataset.edittech) editTechProfile(t.dataset.edittech);
+          else if (t.dataset.deltech) deleteTechProfile(t.dataset.deltech);
+          else if (t.dataset.editstaff) editStaffProfile(t.dataset.editstaff);
+          else if (t.dataset.delstaff) deleteStaffProfile(t.dataset.delstaff);
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        loadLocalData();
+        markAllCurrentDocsAsKnown();
+        checkUrlParamGas();
+
+        const now = new Date();
+        const mInp = document.getElementById('repMonthInput');
+        const yInp = document.getElementById('repYearInput');
+        if (mInp && !mInp.value) {
+          mInp.value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+        }
+        if (yInp && !yInp.value) {
+          yInp.value = String(now.getFullYear());
+        }
+
+        saveLocalData();
+        populateLoginAccountOptions();
+        applySessionUI();
+        bindEvents();
+        renderAll();
+
+        if (getGasUrl()) {
+          syncPullFromGas(true);
+          setInterval(() => {
+            if (!document.hidden && getGasUrl()) {
+              syncPullFromGas(true);
+            }
+          }, 15000);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
