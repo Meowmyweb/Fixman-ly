@@ -141,128 +141,136 @@
 
           <div id="staffNameFieldWrap" class="hidden space-y-2.5">
             <div>
-              <label for="loginStaffSelect" class="block text-[13px] font-semibold text-[#1e293b] mb-1.5">ເລືອກລາຍຊື່ພະນັກງານ</label>
-              <div class="relative">
-                <select id="loginStaffSelect" onchange="onLoginStaffSelectChange()" class="w-full appearance-none px-4 py-3 pr-10 rounded-xl border border-[#cbd5e1] bg-white text-[14px] font-medium text-[#0f172a] focus:outline-none focus:border-[#164b37] focus:ring-2 focus:ring-[#164b37]/15">
-                  <option value="">-- ພະນັກງານທົ່ວໄປ --</option>
-                </select>
-                <span class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[#0f172a] text-xs">⌄</span>
-              </div>
+              <label for="loginStaffSelect" class="block text-[13px] font-semibold text-[#1e293b] mb-1.5">ເລືອກຊື່ພະນັກງານ</label>
+              <select id="loginStaffSelect" onchange="onLoginStaffSelectChange()" class="w-full px-4 py-3 rounded-xl border border-[#cbd5e1] bg-white text-[14px] font-medium text-[#0f172a] focus:outline-none focus:border-[#164b37]">
+                <option value="">-- ພະນັກງານທົ່ວໄປ --</option>
+              </select>
             </div>
             <div>
               <label for="staffNameInput" class="block text-[13px] font-semibold text-[#1e293b] mb-1.5">ຊື່ພະນັກງານ</label>
-              <input id="staffNameInput" type="text" autocomplete="off" data-lpignore="true" placeholder="ລະບຸຊື່ພະນັກງານ" class="w-full px-4 py-3 rounded-xl border border-[#cbd5e1] bg-white text-[14px] text-[#0f172a] placeholder:text-[#94a3b8] focus:outline-none focus:border-[#164b37] focus:ring-2 focus:ring-[#164b37]/15" />
+              <input id="staffNameInput" type="text" placeholder="ປ້ອນຊື່ພະນັກງານ (ຖ້າມີ)" class="w-full px-4 py-3 rounded-xl border border-[#cbd5e1] text-[14px] text-[#0f172a] focus:outline-none focus:border-[#164b37]" />
             </div>
           </div>
 
           <div id="ownerPinFieldWrap">
             <label for="loginPinInput" class="block text-[13px] font-semibold text-[#1e293b] mb-1.5">ລະຫັດ PIN</label>
             <div class="relative">
-              <input id="loginPinInput" type="text" inputmode="numeric" maxlength="8" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" onkeydown="if(event.key==='Enter'){event.preventDefault();handleLoginSubmit();}" placeholder="ໃສ່ລະຫັດ PIN" class="pin-masked w-full px-4 py-3 pr-11 rounded-xl border border-[#cbd5e1] bg-white text-[14px] text-[#0f172a] placeholder:text-[#94a3b8] focus:outline-none focus:border-[#164b37] focus:ring-2 focus:ring-[#164b37]/15" />
-              <button type="button" onclick="toggleLoginPinVisibility()" title="ສະແດງ/ເຊື່ອງ PIN" class="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748b] hover:text-[#1e293b] text-sm px-1 cursor-pointer">
+              <input id="loginPinInput" type="text" inputmode="numeric" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();handleLoginSubmit();}" placeholder="ໃສ່ລະຫັດ PIN" class="pin-masked w-full px-4 py-3 pr-11 rounded-xl border border-[#cbd5e1] text-[14px] text-[#0f172a] placeholder:text-[#94a3b8] focus:outline-none focus:border-[#164b37] focus:ring-2 focus:ring-[#164b37]/15" />
+              <button type="button" onclick="toggleLoginPinVisibility()" aria-label="ສະແດງ/ເຊື່ອງລະຫັດ PIN" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-700 text-base cursor-pointer">
                 <span id="pinEyeIcon">👁️</span>
               </button>
             </div>
             <div class="flex justify-end mt-1.5">
-              <button type="button" onclick="openForgotPinModal()" class="text-[12px] font-medium text-[#2563eb] hover:underline cursor-pointer">
+              <button type="button" onclick="openForgotPinModal()" class="text-[12px] font-semibold text-[#2563eb] hover:underline cursor-pointer">
                 ລືມລະຫັດ PIN?
               </button>
             </div>
           </div>
 
-          <button type="button" onclick="handleLoginSubmit()" class="w-full mt-2 py-3.5 rounded-2xl bg-[#164b37] hover:bg-[#113b2b] active:scale-[0.99] text-white text-[15px] font-bold shadow-sm transition cursor-pointer">
+          <button type="button" onclick="handleLoginSubmit()" class="w-full py-3.5 rounded-xl bg-[#164b37] hover:bg-[#113b2b] text-white text-[15px] font-bold shadow-sm transition cursor-pointer mt-1">
             ເຂົ້າສູ່ລະບົບ
           </button>
         </div>
       </div>
     </section>
 
-    <!-- ໂມດູນລືມລະຫັດ PIN -->
+    <!-- ໜ້າຕ່າງຕັ້ງລະຫັດ PIN ໃໝ່ (#forgotPinModal) -->
     <div id="forgotPinModal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
-      <div class="w-full max-w-[360px] bg-white rounded-2xl border border-slate-200 shadow-xl p-5 space-y-4">
-        <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
-          <h3 class="text-sm font-bold text-slate-900">🔑 ຕັ້ງລະຫັດ PIN ໃໝ່</h3>
-          <button type="button" onclick="closeForgotPinModal()" class="text-slate-400 hover:text-slate-700 text-sm font-bold cursor-pointer">✕</button>
-        </div>
-        <input id="resetPinInput" type="text" maxlength="8" placeholder="ລະຫັດ PIN ໃໝ່ (4-8 ຕົວ)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#164b37]" />
-        <div class="flex justify-end gap-2">
-          <button type="button" onclick="closeForgotPinModal()" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold cursor-pointer">ຍົກເລີກ</button>
-          <button type="button" onclick="confirmResetPin()" class="px-4 py-2 rounded-xl bg-[#164b37] text-white text-xs font-semibold cursor-pointer">ບັນທຶກ PIN</button>
+      <div class="w-full max-w-xs bg-white rounded-2xl p-5 shadow-xl border border-slate-200 space-y-3">
+        <h3 class="font-bold text-base text-slate-900">🔑 ຕັ້ງລະຫັດ PIN ໃໝ່</h3>
+        <p class="text-xs text-slate-500">ປ້ອນລະຫັດ PIN ໃໝ່ (4-8 ຕົວເລກ) ສຳລັບເຈົ້າຂອງຮ້ານ</p>
+        <input id="resetPinInput" type="text" inputmode="numeric" maxlength="8" placeholder="ລະຫັດ PIN ໃໝ່" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#164b37]" />
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button type="button" onclick="closeForgotPinModal()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer">
+            ຍົກເລີກ
+          </button>
+          <button type="button" onclick="confirmResetPin()" class="px-4 py-2 rounded-xl bg-[#164b37] hover:bg-[#113b2b] text-white text-xs font-bold cursor-pointer">
+            ບັນທຶກ PIN
+          </button>
         </div>
       </div>
     </div>
 
-    <!-- ພື້ນທີ່ຫຼັກຂອງແອັບ -->
-    <main id="appMain" class="no-print hidden w-full px-3.5 pt-4 space-y-4">
+    <!-- ເນື້ອຫາຫຼັກ (#appMain) -->
+    <main id="appMain" class="hidden w-full px-3 pt-3 space-y-4">
 
       <!-- 1. ໜ້າຫຼັກ (#view-dashboard) -->
       <div id="view-dashboard" class="app-view space-y-4">
-        <div class="grid grid-cols-2 gap-3">
-          <div class="bg-white rounded-2xl p-3.5 border border-slate-200 border-l-4 border-l-teal-700 shadow-2xs">
-            <p class="text-[11px] text-slate-500">ຍອດລວມທັງໝົດ (₭)</p>
-            <p id="statTotal" class="text-lg font-bold text-teal-800 mt-0.5">₭ 0</p>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="bg-white rounded-2xl p-3 border border-slate-200">
+            <p class="text-xs text-slate-500">ຍອດລວມທັງໝົດ</p>
+            <p id="statTotal" class="text-lg font-bold text-teal-800 mt-1">₭ 0</p>
           </div>
-          <div class="bg-white rounded-2xl p-3.5 border border-slate-200 border-l-4 border-l-amber-500 shadow-2xs">
-            <p class="text-[11px] text-slate-500">ມັດຈຳແລ້ວ (₭)</p>
-            <p id="statDeposit" class="text-lg font-bold text-amber-700 mt-0.5">₭ 0</p>
+          <div class="bg-white rounded-2xl p-3 border border-slate-200">
+            <p class="text-xs text-slate-500">ຍອດມັດຈຳແລ້ວ</p>
+            <p id="statDeposit" class="text-lg font-bold text-amber-600 mt-1">₭ 0</p>
           </div>
-          <div class="bg-white rounded-2xl p-3.5 border border-slate-200 border-l-4 border-l-rose-500 shadow-2xs">
-            <p class="text-[11px] text-slate-500">ຄ້າງຊຳລະ (₭)</p>
-            <p id="statBalance" class="text-lg font-bold text-rose-700 mt-0.5">₭ 0</p>
+          <div class="bg-white rounded-2xl p-3 border border-slate-200">
+            <p class="text-xs text-slate-500">ຍອດຄ້າງຊຳລະ</p>
+            <p id="statBalance" class="text-lg font-bold text-rose-600 mt-1">₭ 0</p>
           </div>
-          <div class="bg-white rounded-2xl p-3.5 border border-slate-200 border-l-4 border-l-indigo-600 shadow-2xs">
-            <p class="text-[11px] text-slate-500">ຈຳນວນເອກະສານ</p>
-            <p id="statCount" class="text-lg font-bold text-indigo-800 mt-0.5">0 ໃບ</p>
+          <div class="bg-white rounded-2xl p-3 border border-slate-200">
+            <p class="text-xs text-slate-500">ຈຳນວນເອກະສານ</p>
+            <p id="statCount" class="text-lg font-bold text-slate-800 mt-1">0 ໃບ</p>
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl p-3.5 border border-slate-200 flex flex-wrap items-center gap-2">
-          <button type="button" onclick="openCreateDoc('receipt')" class="px-3 py-2 rounded-xl bg-teal-800 hover:bg-teal-900 text-white text-xs font-semibold cursor-pointer">
-            + ໃບຮັບເງິນ
-          </button>
-          <button type="button" onclick="openCreateDoc('repair')" class="px-3 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold cursor-pointer">
-            + ໃບຮັບສ້ອມ
-          </button>
-          <button type="button" onclick="openCreateDoc('order')" class="px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold cursor-pointer">
-            + ໃບສັ່ງເຄື່ອງ
-          </button>
+        <div class="bg-white rounded-2xl p-3.5 border border-slate-200 space-y-2.5">
+          <h2 class="font-bold text-sm text-slate-800">⚡ ສ້າງເອກະສານດ່ວນ</h2>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="openCreateDoc('receipt')" class="p-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-900 font-semibold text-xs text-center transition cursor-pointer">
+              🧾 ໃບຮັບເງິນ
+            </button>
+            <button type="button" onclick="openCreateDoc('repair')" class="p-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 font-semibold text-xs text-center transition cursor-pointer">
+              🔧 ໃບຮັບສ້ອມ
+            </button>
+            <button type="button" onclick="openCreateDoc('order')" class="p-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-900 font-semibold text-xs text-center transition cursor-pointer">
+              📦 ໃບສັ່ງເຄື່ອງ
+            </button>
+          </div>
         </div>
 
         <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
-          <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
-            <h2 class="font-bold text-sm text-slate-800">ລາຍການລ່າສຸດ</h2>
-            <button type="button" onclick="switchView('docs')" class="text-xs font-semibold text-teal-700 hover:underline cursor-pointer">ເບິ່ງທັງໝົດ →</button>
+          <div class="px-3.5 py-2.5 border-b border-slate-100 flex items-center justify-between">
+            <h2 class="font-bold text-sm text-slate-800">📋 ລາຍການເອກະສານລ່າສຸດ</h2>
+            <button type="button" onclick="switchView('docs')" class="text-xs font-semibold text-teal-800 hover:underline cursor-pointer">ເບິ່ງທັງໝົດ →</button>
           </div>
-          <div id="recentDocsList" class="p-3 space-y-2.5"></div>
+          <div id="recentDocsList" class="p-2.5 space-y-2">
+            <p class="p-5 text-center text-xs text-slate-400">ຍັງບໍ່ມີລາຍການເອກະສານ</p>
+          </div>
         </div>
       </div>
 
-      <!-- 2. ລາຍການເອກະສານ (#view-docs) -->
-      <div id="view-docs" class="app-view hidden space-y-3.5">
-        <div class="bg-white rounded-2xl p-3.5 border border-slate-200 space-y-2.5">
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button type="button" data-filter="all" onclick="setDocFilter('all')" class="doc-filter-btn px-2.5 py-1 rounded-xl text-xs font-semibold bg-teal-800 text-white cursor-pointer">ທັງໝົດ</button>
-            <button type="button" data-filter="receipt" onclick="setDocFilter('receipt')" class="doc-filter-btn px-2.5 py-1 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 cursor-pointer">ໃບຮັບເງິນ</button>
-            <button type="button" data-filter="repair" onclick="setDocFilter('repair')" class="doc-filter-btn px-2.5 py-1 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 cursor-pointer">ໃບຮັບສ້ອມ</button>
-            <button type="button" data-filter="order" onclick="setDocFilter('order')" class="doc-filter-btn px-2.5 py-1 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 cursor-pointer">ໃບສັ່ງເຄື່ອງ</button>
+      <!-- 2. ເອກະສານ (#view-docs) -->
+      <div id="view-docs" class="app-view hidden space-y-3">
+        <div class="bg-white rounded-2xl p-3 border border-slate-200 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" data-filter="all" onclick="setDocFilter('all')" class="doc-filter-btn px-2.5 py-1 rounded-xl text-xs font-semibold bg-teal-800 text-white cursor-pointer">ທັງໝົດ</button>
+              <button type="button" data-filter="receipt" onclick="setDocFilter('receipt')" class="doc-filter-btn px-2.5 py-1 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 cursor-pointer">ໃບຮັບເງິນ</button>
+              <button type="button" data-filter="repair" onclick="setDocFilter('repair')" class="doc-filter-btn px-2.5 py-1 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 cursor-pointer">ໃບຮັບສ້ອມ</button>
+              <button type="button" data-filter="order" onclick="setDocFilter('order')" class="doc-filter-btn px-2.5 py-1 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 cursor-pointer">ໃບສັ່ງເຄື່ອງ</button>
+            </div>
+            <button type="button" onclick="openCreateDoc('receipt')" class="px-3 py-1.5 rounded-xl bg-teal-800 hover:bg-teal-900 text-white text-xs font-semibold cursor-pointer shrink-0">
+              + ສ້າງໃໝ່
+            </button>
           </div>
-          <input id="docSearchInput" type="text" oninput="renderDocsList()" placeholder="ຄົ້ນຫາເລກທີໃບ, ຊື່ລູກຄ້າ, ເບີໂທ..." class="w-full px-3 py-1.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-600" />
+
+          <input id="docSearchInput" type="text" oninput="renderDocsList()" placeholder="🔍 ຄົ້ນຫາເລກທີ, ຊື່ລູກຄ້າ, ເບີໂທ, ຊື່ຊ່າງ..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-teal-700" />
         </div>
 
         <div id="allDocsList" class="space-y-2.5"></div>
       </div>
 
-      <!-- 3. ສ້າງ / ແກ້ໄຂໃບ (#view-create) -->
+      <!-- 3. ສ້າງໃບ (#view-create) -->
       <div id="view-create" class="app-view hidden">
-        <form id="docForm" onsubmit="handleSaveDoc(event)" class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3.5">
-          <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
-            <h2 id="docFormTitle" class="text-base font-bold text-slate-900">ສ້າງເອກະສານໃໝ່</h2>
-            <span id="docNoBadgeTop" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700">REC-0001</span>
+        <form id="docForm" data-doc-type="receipt" onsubmit="handleSaveDoc(event)" class="bg-white rounded-2xl p-4 border border-slate-200 space-y-3.5 shadow-2xs">
+          <div class="flex items-center justify-between">
+            <h2 id="docFormTitle" class="font-bold text-base text-slate-900">ສ້າງເອກະສານໃໝ່</h2>
+            <span id="docNoBadgeTop" class="px-2.5 py-1 rounded-lg bg-emerald-100/80 text-emerald-900 text-xs font-bold">REC-0001</span>
           </div>
 
-          <input type="hidden" id="docId" />
-
-          <div class="grid grid-cols-3 gap-2 bg-slate-100/90 p-1.5 rounded-2xl border border-slate-200/80">
+          <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-slate-100/90 border border-slate-200/80">
             <button type="button" id="docTypeTab-receipt" onclick="selectDocTypeTab('receipt')" class="doc-type-tab py-2 px-2 rounded-xl text-xs font-bold bg-white text-slate-900 shadow-2xs transition cursor-pointer">
               ໃບຮັບເງິນ
             </button>
@@ -274,36 +282,41 @@
             </button>
           </div>
 
-          <div id="orderPeriodBox" class="hidden bg-slate-50/90 p-3 rounded-xl border border-slate-200 space-y-2">
-            <p class="text-xs font-bold text-slate-800">🗓️ ກຳນົດໄລຍະເວລາສັ່ງເຄື່ອງ</p>
+          <input type="hidden" id="docId" />
+
+          <div id="orderPeriodBox" class="hidden rounded-2xl p-3 bg-sky-50/75 border border-sky-200 space-y-2">
+            <p class="text-xs font-bold text-sky-900 flex items-center gap-1.5">
+              <span>📅</span>
+              <span>ກຳນົດໄລຍະເວລາສັ່ງເຄື່ອງ</span>
+            </p>
+            <input type="hidden" id="orderPeriod" />
             <div class="grid grid-cols-2 gap-2.5">
               <div>
-                <label class="block text-[11px] font-semibold text-slate-600 mb-1">ແຕ່ວັນທີ</label>
-                <input id="orderPeriodStart" type="date" onchange="syncOrderPeriodFromDates()" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs text-slate-800" />
+                <label class="block text-[11px] font-semibold text-slate-700 mb-1">ແຕ່ວັນທີ</label>
+                <input id="orderPeriodStart" type="date" onchange="syncOrderPeriodFromDates()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-medium text-slate-800 focus:outline-none focus:border-sky-600" />
               </div>
               <div>
-                <label class="block text-[11px] font-semibold text-slate-600 mb-1">ຫາວັນທີ</label>
-                <input id="orderPeriodEnd" type="date" onchange="syncOrderPeriodFromDates()" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs text-slate-800" />
+                <label class="block text-[11px] font-semibold text-slate-700 mb-1">ຫາວັນທີ</label>
+                <input id="orderPeriodEnd" type="date" onchange="syncOrderPeriodFromDates()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-medium text-slate-800 focus:outline-none focus:border-sky-600" />
               </div>
             </div>
-            <input id="orderPeriod" type="hidden" />
           </div>
 
           <div class="grid grid-cols-2 gap-2.5">
             <div>
               <label class="block text-xs font-semibold text-slate-600 mb-1">ເລກທີເອກະສານ</label>
-              <input id="docNo" type="text" required oninput="document.getElementById('docNoBadgeTop').textContent = this.value || '-'" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900" />
+              <input id="docNo" type="text" oninput="document.getElementById('docNoBadgeTop').textContent = this.value || '-'" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50/60 focus:bg-white text-sm font-semibold text-slate-900" required />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-600 mb-1">ວັນທີ</label>
-              <input id="docDate" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+              <input id="docDate" type="date" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50/60 focus:bg-white text-sm text-slate-900" required />
             </div>
           </div>
 
           <div class="grid grid-cols-2 gap-2.5">
             <div>
               <label class="block text-xs font-semibold text-slate-600 mb-1">ສະກຸນເງິນ (ບິນຫຼັກ)</label>
-              <select id="docCurrency" onchange="onDocCurrencyChange()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900">
+              <select id="docCurrency" onchange="onDocCurrencyChange()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50/60 text-sm text-slate-900">
                 <option value="LAK">ກີບ (₭)</option>
                 <option value="THB">ບາດ (฿)</option>
                 <option value="USD">ໂດລາ ($)</option>
@@ -312,132 +325,119 @@
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-600 mb-1">ສະຖານະເອກະສານ</label>
-              <select id="docStatus" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900">
+              <select id="docStatus" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50/60 text-sm text-slate-900">
                 <option value="ຈ່າຍຄົບແລ້ວ">ຈ່າຍຄົບແລ້ວ</option>
-                <option value="ມັດຈຳແລ້ວ">ມັດຈຳແລ້ວ</option>
-                <option value="ກຳລັງດຳເນີນການ">ກຳລັງດຳເນີນການ</option>
+                <option value="ກຳລັງສ້ອມ">ກຳລັງສ້ອມ</option>
+                <option value="ລໍຖ້າອາໄຫຼ່">ລໍຖ້າອາໄຫຼ່</option>
                 <option value="ກຳລັງສັ່ງເຄື່ອງ">ກຳລັງສັ່ງເຄື່ອງ</option>
                 <option value="ສຳເລັດແລ້ວ">ສຳເລັດແລ້ວ</option>
-                <option value="ລໍຖ້າອາໄຫຼ່">ລໍຖ້າອາໄຫຼ່</option>
                 <option value="ມອບເຄື່ອງແລ້ວ">ມອບເຄື່ອງແລ້ວ</option>
+                <option value="ມັດຈຳແລ້ວ">ມັດຈຳແລ້ວ</option>
+                <option value="ລໍຖ້າຊຳລະ">ລໍຖ້າຊຳລະ</option>
               </select>
             </div>
           </div>
 
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">ຊ່າງຮັບຜິດຊອບ</label>
-            <select id="techSelect" onchange="onTechSelectChange()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-slate-800">
+            <select id="techSelect" onchange="onTechSelectChange()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50/60 text-sm text-slate-900">
               <option value="">-- ເລືອກຊ່າງຮັບຜິດຊອບ --</option>
             </select>
-            <input id="techName" type="text" list="techDatalist" placeholder="ຫຼື ພິມຊື່ຊ່າງສ້ອມ..." class="hidden w-full mt-1.5 px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-            <datalist id="techDatalist"></datalist>
           </div>
 
-          <div class="grid grid-cols-1 gap-2.5 bg-slate-50/70 p-3 rounded-xl border border-slate-200">
-            <p class="text-xs font-bold text-slate-800">👤 ຂໍ້ມູນລູກຄ້າ / ຜູ້ສັ່ງເຄື່ອງ</p>
+          <div id="foreignRateCalcPanel" class="hidden grid-cols-1 gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
             <div class="grid grid-cols-2 gap-2">
               <div>
+                <label id="exchangeRateLabel" class="block text-xs font-semibold text-slate-600 mb-1">ອັດຕາແລກປ່ຽນ</label>
+                <input id="docExchangeRate" type="number" min="0" step="any" oninput="onDocRateOrPaidForeignChange()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold bg-white" />
+              </div>
+              <div>
+                <label id="docTotalForeignLabel" class="block text-xs font-semibold text-blue-700 mb-1">ຍອດລວມເປັນສະກຸນເລືອກ</label>
+                <div id="docConvertedPreview" class="w-full px-3 py-2 rounded-xl border border-blue-200 bg-blue-50 text-blue-800 text-sm font-bold">
+                  ₭ 0
+                </div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label id="docPaidForeignLabel" class="block text-xs font-semibold text-emerald-700 mb-1">ລູກຄ້າຈ່າຍເປັນສະກຸນເລືອກ</label>
+                <input id="docPaidForeign" type="number" min="0" step="any" placeholder="0" oninput="onDocPaidForeignInput()" class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-emerald-50/40 text-sm font-bold text-emerald-900" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">ເທົ່າກັບເງິນກີບ (₭)</label>
+                <div id="docPaidLakPreview" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-800 text-sm font-bold">
+                  ₭ 0
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-xs pt-1 border-t border-slate-200">
+              <span id="docForeignRemainLabel" class="font-semibold text-slate-600">ຍອດຄ້າງຊຳລະ / ເງິນທອນ:</span>
+              <span id="docForeignRemainValue" class="font-bold text-slate-900">0</span>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 pt-1">
+            <h3 class="text-xs font-bold text-emerald-900 flex items-center gap-1.5">
+              <span>👤</span>
+              <span>ຂໍ້ມູນລູກຄ້າ / ຜູ້ສັ່ງເຄື່ອງ</span>
+            </h3>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
                 <label class="block text-xs font-semibold text-slate-600 mb-1">ຊື່ລູກຄ້າ / ຮ້ານຄ້າ</label>
-                <input id="custName" type="text" required placeholder="ຊື່ລູກຄ້າ" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                <input id="custName" type="text" placeholder="ຊື່ລູກຄ້າ" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50/60 focus:bg-white text-sm" required />
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-600 mb-1">ເບີໂທ</label>
-                <input id="custPhone" type="text" placeholder="020 xxxxxxxx" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                <input id="custPhone" type="text" placeholder="020 xxxxxxxx" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50/60 focus:bg-white text-sm" />
               </div>
             </div>
-            <div class="grid grid-cols-2 gap-2">
+            <div class="grid grid-cols-2 gap-2.5">
               <div>
                 <label class="block text-xs font-semibold text-slate-600 mb-1">ທີ່ຢູ່</label>
-                <input id="custAddress" type="text" placeholder="ບ້ານ / ເມືອງ / ແຂວງ" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                <input id="custAddress" type="text" placeholder="ບ້ານ / ເມືອງ / ແຂວງ" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50/60 focus:bg-white text-sm" />
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-600 mb-1">WhatsApp / FB</label>
-                <input id="custSocial" type="text" placeholder="ຊື່ FB ຫຼື ເບີ WhatsApp" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+                <input id="custSocial" type="text" placeholder="ຊື່ FB ຫຼື ເບີ WhatsApp" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50/60 focus:bg-white text-sm" />
               </div>
             </div>
           </div>
 
-          <div id="repairTechInfoBox" class="hidden bg-amber-50/60 p-3 rounded-xl border border-amber-200/80 space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <div>
-                <p class="text-xs font-bold text-slate-800">🛠️ ຂໍ້ມູນຝ່າຍຊ່າງມືອາຊີບ</p>
-                <p class="text-[11px] text-slate-500">ສະຖານະ: <span id="repairSubStatusText">ກຳລັງສ້ອມ</span></p>
-              </div>
-              <button type="button" onclick="toggleRepairDeviceFields()" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold cursor-pointer">
-                ຊ່າງຮັບງານ
-              </button>
-            </div>
-            <div id="repairDeviceFields" class="grid grid-cols-2 gap-2 pt-1">
-              <div>
-                <label class="block text-[11px] font-semibold text-slate-600 mb-1">ລຸ້ນເຄື່ອງ (Model)</label>
-                <input id="deviceModel" type="text" placeholder="ເຊັ່ນ: Acer A315-53G" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs" />
-              </div>
-              <div>
-                <label class="block text-[11px] font-semibold text-slate-600 mb-1">ເລກເຄື່ອງ (S/N)</label>
-                <input id="deviceSn" type="text" placeholder="Serial Number" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs" />
-              </div>
-            </div>
+          <div id="noteSymptomBox" class="hidden pt-0.5">
+            <label id="docNoteLabel" class="block text-xs font-semibold text-slate-600 mb-1">ອາການເບື້ອງຕົ້ນ</label>
+            <input id="docNote" type="text" placeholder="ອາການເສຍ / ລາຍລະອຽດເພີ່ມເຕີມ" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50/60 focus:bg-white text-sm" />
           </div>
 
-          <div id="noteSymptomBox" class="hidden">
-            <label id="docNoteLabel" class="block text-xs font-semibold text-slate-700 mb-1">ອາການເບື້ອງຕົ້ນ / ໝາຍເຫດການສັ່ງ</label>
-            <input id="docNote" type="text" placeholder="ອາການເສຍ / ລາຍລະອຽດເພີ່ມເຕີມ" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-          </div>
-
-          <div class="bg-slate-50/70 rounded-xl p-3 space-y-2.5 border border-slate-200">
+          <div class="space-y-2 pt-1">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-slate-800">ລາຍການສິນຄ້າ / ບໍລິການ</span>
-              <button type="button" onclick="addItemRow()" class="text-xs font-bold text-slate-800 hover:text-teal-800 px-2 py-1 rounded-lg hover:bg-slate-200/70 cursor-pointer">
+              <label class="text-xs font-bold text-emerald-900 flex items-center gap-1.5">
+                <span>🛒</span>
+                <span>ລາຍການສິນຄ້າ / ບໍລິການ</span>
+              </label>
+              <button type="button" onclick="addItemRow()" class="px-2.5 py-1 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs font-semibold cursor-pointer">
                 + ເພີ່ມລາຍການ
               </button>
             </div>
-            <div id="itemsContainer" class="space-y-2.5"></div>
+            <div id="itemsContainer" class="space-y-2"></div>
           </div>
 
-          <div id="foreignRateCalcPanel" class="hidden grid-cols-1 gap-2.5 bg-emerald-50/60 p-3 rounded-xl border border-emerald-200">
-            <div class="grid grid-cols-2 gap-2">
-              <div>
-                <label id="exchangeRateLabel" class="block text-[11px] font-semibold text-slate-600 mb-1">1 ບາດ (฿) = ກີບ</label>
-                <input id="docExchangeRate" type="number" min="0.0001" step="any" oninput="onDocRateOrPaidForeignChange()" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900" />
-              </div>
-              <div>
-                <label id="docTotalForeignLabel" class="block text-[11px] font-semibold text-slate-600 mb-1">ຍອດລວມທຽບເທົ່າ</label>
-                <div id="docConvertedPreview" class="w-full px-3 py-1.5 rounded-xl border border-emerald-200 bg-white text-xs font-bold text-emerald-800">฿ 0.00</div>
-              </div>
-            </div>
-            <div id="foreignPayCalcBox" class="pt-2 border-t border-emerald-200/80 space-y-2">
-              <div class="grid grid-cols-2 gap-2 items-end">
-                <div>
-                  <label id="docPaidForeignLabel" class="block text-[11px] font-bold text-blue-900 mb-1">ລູກຄ້າຈ່າຍເປັນສະກຸນເລືອກ</label>
-                  <input id="docPaidForeign" type="number" min="0" step="any" placeholder="ໃສ່ຈຳນວນເງິນ..." oninput="onDocPaidForeignInput()" class="w-full px-3 py-1.5 rounded-xl border border-blue-300 bg-white text-xs font-bold text-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-                </div>
-                <div>
-                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">ຄິດເປັນເງິນກີບ (₭)</label>
-                  <div id="docPaidLakPreview" class="w-full px-3 py-1.5 rounded-xl border border-blue-200 bg-blue-50/70 text-xs font-bold text-blue-900">₭ 0</div>
-                </div>
-              </div>
-              <div class="flex items-center justify-between gap-2 text-[11px] bg-white/90 px-2.5 py-1.5 rounded-lg border border-slate-200">
-                <span id="docForeignRemainLabel" class="text-slate-600 font-medium">ຍອດຄ້າງ / ເງິນທອນ:</span>
-                <span id="docForeignRemainValue" class="font-bold text-slate-800">฿ 0.00</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="bg-slate-50/90 p-3.5 rounded-xl border border-slate-200 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <span class="text-sm font-bold text-slate-900">ລວມທັງໝົດ</span>
-              <span id="docTotalDisplay" class="text-sm font-bold text-slate-900">₭ 0</span>
-            </div>
+          <div class="rounded-2xl p-3.5 bg-emerald-50/45 border border-emerald-200/80 space-y-2.5">
             <input id="docTotal" type="hidden" value="0" />
+            <input id="docBalance" type="hidden" value="0" />
 
-            <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <div class="flex items-center justify-between pb-2 border-b border-dashed border-emerald-300/80">
+              <span class="text-sm font-bold text-emerald-900">ລວມທັງໝົດ</span>
+              <span id="docTotalDisplay" class="text-base font-bold text-emerald-900">₭ 0</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
               <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">ເງິນມັດຈຳ</label>
-                <input id="docDeposit" type="number" min="0" step="any" value="0" oninput="onDocDepositLakInput()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900" />
+                <input id="docDeposit" type="number" min="0" step="any" value="0" oninput="onDocDepositLakInput()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold text-slate-900" />
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">ສະກຸນເງິນມັດຈຳ</label>
-                <select id="depositCurrency" onchange="onDepositCurrencyChange()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900">
+                <select id="depositCurrency" onchange="onDepositCurrencyChange()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-slate-900">
                   <option value="LAK">ກີບ (₭)</option>
                   <option value="THB">ບາດ (฿)</option>
                   <option value="USD">ໂດລາ ($)</option>
@@ -446,61 +446,57 @@
               </div>
             </div>
 
-            <div class="flex items-center justify-between pt-2 border-t border-slate-200/80">
-              <div>
-                <p class="text-xs font-semibold text-slate-700">ຍອດຄ້າງຊຳລະ</p>
-                <p id="docBalanceStatusHint" class="text-[11px] font-medium text-emerald-700">ຈ່າຍຄົບແລ້ວ</p>
-              </div>
-              <span id="docBalanceDisplay" class="text-sm font-bold text-slate-900">₭ 0</span>
+            <div class="flex items-center justify-between pt-0.5">
+              <span class="text-xs font-medium text-slate-700">ຍອດຄ້າງຊຳລະ</span>
+              <span id="docBalanceDisplay" class="text-sm font-bold text-emerald-800">₭ 0</span>
             </div>
-            <input id="docBalance" type="hidden" value="0" />
+            <p id="docBalanceStatusHint" class="text-[11px] text-slate-500">ຈ່າຍຄົບແລ້ວ</p>
           </div>
 
           <div class="grid grid-cols-2 gap-2.5 pt-1">
-            <button type="button" onclick="cancelDocForm()" class="py-2.5 px-3 rounded-xl bg-transparent hover:bg-slate-100 text-slate-800 text-xs font-bold cursor-pointer">
+            <button type="button" onclick="cancelDocForm()" class="py-2.5 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold cursor-pointer">
               ຍົກເລີກ
             </button>
-            <button type="submit" class="py-2.5 px-3 rounded-xl bg-[#164b37] hover:bg-[#113b2b] text-white text-xs font-bold shadow-2xs cursor-pointer">
-              💾 ບັນທຶກເອກະສານ
+            <button type="submit" class="py-2.5 px-4 rounded-xl bg-[#164b37] hover:bg-[#113b2b] text-white text-xs font-bold shadow-2xs cursor-pointer flex items-center justify-center gap-1.5">
+              <span>💾</span>
+              <span>ບັນທຶກເອກະສານ</span>
             </button>
           </div>
         </form>
       </div>
 
       <!-- 4. ພິມບິນ (#view-print) -->
-      <div id="view-print" class="app-view hidden space-y-4">
-        <div class="bg-white rounded-2xl p-4 border border-slate-200">
-          <h2 class="font-bold text-sm text-slate-800 mb-2.5">ເລືອກເອກະສານເພື່ອເປີດໜ້າຕ່າງໃບບິນ</h2>
+      <div id="view-print" class="app-view hidden">
+        <div class="bg-white rounded-2xl p-3.5 border border-slate-200 space-y-2.5">
+          <h2 class="font-bold text-sm text-slate-800">🖨️ ເລືອກເອກະສານເພື່ອພິມໃບບິນ</h2>
           <div id="printSelectList" class="divide-y divide-slate-100"></div>
         </div>
       </div>
 
       <!-- 5. ຊ່າງສ້ອມ (#view-techs) -->
       <div id="view-techs" class="app-view hidden space-y-3.5">
-        <!-- ສະຫຼຸບພາບລວມຊ່າງສ້ອມ (KPI Cards) -->
         <div class="grid grid-cols-3 gap-2">
-          <div class="bg-white rounded-2xl p-3 border border-slate-200 border-t-4 border-t-teal-700 shadow-2xs">
-            <p class="text-[10px] font-semibold text-slate-500">ຊ່າງທັງໝົດ</p>
+          <div class="bg-white rounded-2xl p-3 border border-slate-200">
+            <p class="text-[11px] text-slate-500">ຊ່າງທັງໝົດ</p>
             <p id="techKpiCount" class="text-base font-bold text-teal-800 mt-0.5">0 ຄົນ</p>
           </div>
-          <div class="bg-white rounded-2xl p-3 border border-slate-200 border-t-4 border-t-amber-500 shadow-2xs">
-            <p class="text-[10px] font-semibold text-slate-500">ວຽກກຳລັງສ້ອມ</p>
-            <p id="techKpiActiveJobs" class="text-base font-bold text-amber-700 mt-0.5">0 ງານ</p>
+          <div class="bg-white rounded-2xl p-3 border border-slate-200">
+            <p class="text-[11px] text-slate-500">ວຽກກຳລັງເຮັດ</p>
+            <p id="techKpiActiveJobs" class="text-base font-bold text-amber-600 mt-0.5">0 ງານ</p>
           </div>
-          <div class="bg-white rounded-2xl p-3 border border-slate-200 border-t-4 border-t-emerald-600 shadow-2xs">
-            <p class="text-[10px] font-semibold text-slate-500">ຍອດຜົນງານລວມ</p>
-            <p id="techKpiRevenue" class="text-xs font-bold text-emerald-800 mt-1 truncate">₭ 0</p>
+          <div class="bg-white rounded-2xl p-3 border border-slate-200">
+            <p class="text-[11px] text-slate-500">ຍອດຜົນງານຊ່າງ</p>
+            <p id="techKpiRevenue" class="text-sm font-bold text-slate-900 mt-1 truncate">₭ 0</p>
           </div>
         </div>
 
-        <!-- ຟອມເພີ່ມ / ແກ້ໄຂຂໍ້ມູນຊ່າງສ້ອມ -->
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-2xs space-y-3">
-          <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-2">
+          <div class="flex items-center justify-between gap-2">
             <div>
               <h2 id="techFormHeading" class="font-bold text-sm text-slate-900">👷 ຈັດການຂໍ້ມູນຊ່າງສ້ອມ</h2>
-              <p class="text-[11px] text-slate-500">ບັນທຶກຂໍ້ມູນຊ່າງ, ຄວາມຊຳນານ ແລະ ສະຖານະຮັບງານ</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">ເພີ່ມ ຫຼື ແກ້ໄຂຂໍ້ມູນຊ່າງເພື່ອໃຊ້ເລືອກໃນໃບຮັບສ້ອມ ແລະ ລາຍງານ</p>
             </div>
-            <button type="button" onclick="syncTechniciansFromDocsAndCloud()" class="px-2.5 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 text-[11px] font-semibold shrink-0 cursor-pointer">
+            <button type="button" onclick="syncTechniciansFromDocsAndCloud()" class="px-2.5 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 text-[11px] font-bold shrink-0 cursor-pointer">
               🔄 ດຶງຊື່ຊ່າງຈາກໃບບິນ/Sheet
             </button>
           </div>
@@ -510,28 +506,33 @@
           <div class="space-y-2.5 bg-slate-50/80 p-3 rounded-xl border border-slate-200">
             <div class="grid grid-cols-2 gap-2">
               <div>
-                <label class="block text-[11px] font-semibold text-slate-600 mb-1">ຊື່ຊ່າງ *</label>
-                <input id="techNameInput" type="text" placeholder="ເຊັ່ນ: ຊ່າງລີ້..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-900 focus:outline-none focus:border-teal-700" />
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">ຊື່ຊ່າງສ້ອມ *</label>
+                <input id="techNameInput" type="text" placeholder="ເຊັ່ນ: ຊ່າງລີ້" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-900 focus:outline-none focus:border-teal-700" />
               </div>
               <div>
                 <label class="block text-[11px] font-semibold text-slate-600 mb-1">ຄວາມຊຳນານ / ຕຳແໜ່ງ</label>
-                <input id="techSpecialtyInput" type="text" placeholder="ເຊັ່ນ: ຄອມພິວເຕີ / ໄຟຟ້າ" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs text-slate-900 focus:outline-none focus:border-teal-700" />
+                <input id="techSpecialtyInput" type="text" placeholder="ເຊັ່ນ: ຊ່າງຄອມພິວເຕີ / ມືຖື" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs text-slate-900 focus:outline-none focus:border-teal-700" />
               </div>
             </div>
 
             <div class="grid grid-cols-2 gap-2">
               <div>
-                <label class="block text-[11px] font-semibold text-slate-600 mb-1">ເບີໂທ</label>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">ເບີໂທຕິດຕໍ່</label>
                 <input id="techPhoneInput" type="text" placeholder="020 xxxxxxxx" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs text-slate-900 focus:outline-none focus:border-teal-700" />
               </div>
               <div>
-                <label class="block text-[11px] font-semibold text-slate-600 mb-1">ສະຖານະ</label>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">ສະຖານະການເຮັດວຽກ</label>
                 <select id="techStatusInput" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-900 focus:outline-none focus:border-teal-700">
                   <option value="ພ້ອມຮັບງານ">🟢 ພ້ອມຮັບງານ</option>
                   <option value="ກຳລັງຕິດວຽກ">🟡 ກຳລັງຕິດວຽກ</option>
                   <option value="ພັກວຽກ">🔴 ພັກວຽກ</option>
                 </select>
               </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">ທີ່ຢູ່</label>
+              <input id="techAddressInput" type="text" placeholder="ບ້ານ / ເມືອງ / ແຂວງ" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs text-slate-900 focus:outline-none focus:border-teal-700" />
             </div>
 
             <div>
@@ -550,13 +551,12 @@
           </div>
         </div>
 
-        <!-- ຄົ້ນຫາ & ລາຍຊື່ຊ່າງສ້ອມທັງໝົດ -->
         <div class="bg-white rounded-2xl p-3.5 border border-slate-200 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <h3 class="font-bold text-xs text-slate-800">ລາຍຊື່ຊ່າງສ້ອມ & ຜົນງານ</h3>
             <span id="techListCountBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-semibold">0 ຄົນ</span>
           </div>
-          <input id="techSearchInput" type="text" oninput="renderTechs()" placeholder="🔍 ຄົ້ນຫາຊື່ຊ່າງ, ຄວາມຊຳນານ, ເບີໂທ..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50/70 focus:bg-white text-xs focus:outline-none focus:border-teal-700" />
+          <input id="techSearchInput" type="text" oninput="renderTechs()" placeholder="🔍 ຄົ້ນຫາຊື່ຊ່າງ, ຄວາມຊຳນານ, ເບີໂທ, ທີ່ຢູ່..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50/70 focus:bg-white text-xs focus:outline-none focus:border-teal-700" />
         </div>
 
         <div id="techsList" class="space-y-3"></div>
@@ -661,6 +661,16 @@
                 <label class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer shrink-0">
                   📷 ເລືອກຮູບ
                   <input type="file" accept="image/*" onchange="handleQrFileUpload(event)" class="hidden" />
+                </label>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">ໂລໂກ້ຮ້ານ (URL/ຮູບ)</label>
+              <div class="flex gap-2 items-center">
+                <input id="shopLogoInput" type="text" placeholder="ວາງລິ້ງໂລໂກ້ຮ້ານ ຫຼື ເລືອກໄຟລ໌..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+                <label class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer shrink-0">
+                  📷 ໂລໂກ້ຮ້ານ
+                  <input type="file" accept="image/*" onchange="handleLogoFileUpload(event)" class="hidden" />
                 </label>
               </div>
             </div>
@@ -1038,7 +1048,8 @@
       phone: '020 9639 7797',
       facebook: 'Ly soukpasert',
       address: 'ບ້ານມະນີວົງໄຊ ເມືອງອຸທຸມພອນ ແຂວງສະຫວັນນະເຂດ',
-      qrUrl: ''
+      qrUrl: '',
+      logoUrl: ''
     };
 
     const DEFAULT_RATES = {
@@ -1710,56 +1721,34 @@
 
     function populateDocTechSelect(selectedName) {
       const sel = document.getElementById('techSelect');
-      const nameInp = document.getElementById('techName');
       if (!sel) return;
       const techs = getMergedTechniciansList();
       sel.innerHTML = '<option value="">-- ເລືອກຊ່າງຮັບຜິດຊອບ --</option>' +
-        techs.map(t => `<option value="${escapeHtml(t.name)}">${escapeHtml(t.name)}${t.specialty ? ' (' + escapeHtml(t.specialty) + ')' : ''}</option>`).join('') +
-        '<option value="__custom__">✏️ ພິມຊື່ຊ່າງເອງ...</option>';
+        techs.map(t => `<option value="${escapeHtml(t.name)}">${escapeHtml(t.name)}${t.specialty ? ' (' + escapeHtml(t.specialty) + ')' : ''}</option>`).join('');
 
       const cleanTarget = String(selectedName || '').trim();
       if (!cleanTarget || cleanTarget === '__custom__') {
-        sel.value = cleanTarget === '__custom__' ? '__custom__' : '';
-        if (nameInp && cleanTarget !== '__custom__') {
-          nameInp.value = '';
-          nameInp.classList.add('hidden');
-        }
+        sel.value = '';
         return;
       }
       const matched = techs.some(t => String(t.name || '').trim() === cleanTarget);
       if (matched) {
         sel.value = cleanTarget;
-        if (nameInp) { nameInp.value = cleanTarget; nameInp.classList.add('hidden'); }
       } else {
-        sel.value = '__custom__';
-        if (nameInp) { nameInp.value = cleanTarget; nameInp.classList.remove('hidden'); }
+        const opt = document.createElement('option');
+        opt.value = cleanTarget;
+        opt.textContent = cleanTarget;
+        sel.appendChild(opt);
+        sel.value = cleanTarget;
       }
     }
 
     function onTechSelectChange() {
       const sel = document.getElementById('techSelect');
-      const nameInp = document.getElementById('techName');
-      if (!sel || !nameInp) return;
+      if (!sel) return;
       if (sel.value === '__custom__') {
-        nameInp.classList.remove('hidden');
-        nameInp.focus();
-      } else {
-        nameInp.classList.add('hidden');
-        nameInp.value = sel.value || '';
+        sel.value = '';
       }
-    }
-
-    function toggleRepairDeviceFields() {
-      const box = document.getElementById('repairDeviceFields');
-      const stText = document.getElementById('repairSubStatusText');
-      if (box) box.classList.remove('hidden');
-      if (stText) stText.textContent = 'ຊ່າງຮັບງານແລ້ວ';
-      const curTech = (document.getElementById('techSelect')?.value || '').trim();
-      const merged = getMergedTechniciansList();
-      if (!curTech && merged[0]) {
-        populateDocTechSelect(merged[0].name);
-      }
-      showToast('ເປີດຊ່ອງບັນທຶກລຸ້ນເຄື່ອງ ແລະ S/N ຂອງຝ່າຍຊ່າງແລ້ວ');
     }
 
     function selectDocTypeTab(type) {
@@ -1786,13 +1775,11 @@
       });
 
       const orderBox = document.getElementById('orderPeriodBox');
-      const repairBox = document.getElementById('repairTechInfoBox');
       const noteBox = document.getElementById('noteSymptomBox');
       const noteLbl = document.getElementById('docNoteLabel');
       const noteInp = document.getElementById('docNote');
 
       if (orderBox) orderBox.classList.toggle('hidden', t !== 'order');
-      if (repairBox) repairBox.classList.toggle('hidden', t !== 'repair');
       if (noteBox) noteBox.classList.toggle('hidden', t === 'receipt');
 
       if (noteLbl && noteInp) {
@@ -1994,8 +1981,6 @@
       document.getElementById('custAddress').value = '';
       document.getElementById('docStatus').value = 'ຈ່າຍຄົບແລ້ວ';
       applyOrderPeriodToDateInputs('');
-      document.getElementById('deviceModel').value = '';
-      document.getElementById('deviceSn').value = '';
       populateDocTechSelect('');
       document.getElementById('docNote').value = '';
       document.getElementById('docCurrency').value = 'LAK';
@@ -2046,9 +2031,8 @@
       const depositRawAmount = Number(document.getElementById('docDeposit').value) || 0;
       const exchangeRate = Number(document.getElementById('docExchangeRate').value) || (state.rates && state.rates[currency]) || DEFAULT_RATES[currency] || 1;
 
-      const selTechVal = document.getElementById('techSelect')?.value || '';
-      const typedTechVal = (document.getElementById('techName')?.value || '').trim();
-      const finalTechName = selTechVal === '__custom__' ? typedTechVal : (selTechVal || typedTechVal);
+      const selTechVal = (document.getElementById('techSelect')?.value || '').trim();
+      const finalTechName = selTechVal === '__custom__' ? '' : selTechVal;
 
       return {
         id: existingId || ('doc_' + Date.now()),
@@ -2061,8 +2045,8 @@
         custAddress: (document.getElementById('custAddress').value || '').trim(),
         docStatus: document.getElementById('docStatus').value || 'ຈ່າຍຄົບແລ້ວ',
         orderPeriod: (document.getElementById('orderPeriod').value || '').trim(),
-        deviceModel: (document.getElementById('deviceModel').value || '').trim(),
-        deviceSn: (document.getElementById('deviceSn').value || '').trim(),
+        deviceModel: (prevDoc && prevDoc.deviceModel) ? prevDoc.deviceModel : '',
+        deviceSn: (prevDoc && prevDoc.deviceSn) ? prevDoc.deviceSn : '',
         techName: finalTechName,
         note: (document.getElementById('docNote').value || '').trim(),
         currency: currency,
@@ -2125,8 +2109,6 @@
       document.getElementById('custAddress').value = doc.custAddress || '';
       document.getElementById('docStatus').value = doc.docStatus || 'ຈ່າຍຄົບແລ້ວ';
       applyOrderPeriodToDateInputs(doc.orderPeriod || '');
-      document.getElementById('deviceModel').value = doc.deviceModel || '';
-      document.getElementById('deviceSn').value = doc.deviceSn || '';
       populateDocTechSelect(doc.techName || '');
       document.getElementById('docNote').value = doc.note || '';
 
@@ -2325,6 +2307,7 @@
       const specInp = document.getElementById('techSpecialtyInput');
       const phoneInp = document.getElementById('techPhoneInput');
       const statusInp = document.getElementById('techStatusInput');
+      const addrInp = document.getElementById('techAddressInput');
       const noteInp = document.getElementById('techNoteInput');
       const heading = document.getElementById('techFormHeading');
       const submitBtn = document.getElementById('saveTechSubmitBtn');
@@ -2335,6 +2318,7 @@
       if (specInp) specInp.value = '';
       if (phoneInp) phoneInp.value = '';
       if (statusInp) statusInp.value = 'ພ້ອມຮັບງານ';
+      if (addrInp) addrInp.value = '';
       if (noteInp) noteInp.value = '';
       if (heading) heading.textContent = '👷 ຈັດການຂໍ້ມູນຊ່າງສ້ອມ';
       if (submitBtn) submitBtn.textContent = '💾 ບັນທຶກຂໍ້ມູນຊ່າງ';
@@ -2351,6 +2335,7 @@
       document.getElementById('techSpecialtyInput').value = target.specialty || '';
       document.getElementById('techPhoneInput').value = target.phone || '';
       document.getElementById('techStatusInput').value = target.status || 'ພ້ອມຮັບງານ';
+      document.getElementById('techAddressInput').value = target.address || '';
       document.getElementById('techNoteInput').value = target.note || '';
 
       const heading = document.getElementById('techFormHeading');
@@ -2372,6 +2357,7 @@
       const specialty = (document.getElementById('techSpecialtyInput')?.value || '').trim();
       const phone = (document.getElementById('techPhoneInput')?.value || '').trim();
       const status = (document.getElementById('techStatusInput')?.value || 'ພ້ອມຮັບງານ').trim();
+      const address = (document.getElementById('techAddressInput')?.value || '').trim();
       const note = (document.getElementById('techNoteInput')?.value || '').trim();
       const editId = (document.getElementById('editTechId')?.value || '').trim();
 
@@ -2391,6 +2377,7 @@
         specialty: specialty,
         phone: phone,
         status: status,
+        address: address,
         note: note,
         updatedAt: Date.now()
       };
@@ -2442,6 +2429,7 @@
             specialty: m.specialty || '',
             phone: m.phone || '',
             status: m.status || 'ພ້ອມຮັບງານ',
+            address: m.address || '',
             note: m.note || '',
             updatedAt: Date.now()
           });
@@ -2466,6 +2454,7 @@
           const existing = byNameKey.get(nameKey);
           if (!existing.phone && obj.phone) existing.phone = String(obj.phone).trim();
           if (!existing.specialty && obj.specialty) existing.specialty = String(obj.specialty).trim();
+          if (!existing.address && obj.address) existing.address = String(obj.address).trim();
           if (!existing.note && obj.note) existing.note = String(obj.note).trim();
           if (obj.status) existing.status = String(obj.status).trim();
           if (extra && extra.doc) {
@@ -2481,6 +2470,7 @@
           specialty: String(obj.specialty || obj.position || '').trim(),
           phone: String(obj.phone || '').trim(),
           status: String(obj.status || 'ພ້ອມຮັບງານ').trim(),
+          address: String(obj.address || '').trim(),
           note: String(obj.note || '').trim(),
           fromDocsOnly: !!(extra && extra.fromDocsOnly),
           docs: (extra && extra.doc) ? [extra.doc] : [],
@@ -2518,10 +2508,6 @@
     function renderTechs() {
       const mergedTechs = getMergedTechniciansList();
       const list = document.getElementById('techsList');
-      const dl = document.getElementById('techDatalist');
-      if (dl) {
-        dl.innerHTML = mergedTechs.map(t => `<option value="${escapeHtml(t.name)}"></option>`).join('');
-      }
 
       const completedStatuses = ['ຈ່າຍຄົບແລ້ວ', 'ສຳເລັດແລ້ວ', 'ມອບເຄື່ອງແລ້ວ'];
       let totalActiveJobs = 0;
@@ -2551,6 +2537,7 @@
         return t.name.toLowerCase().includes(query) ||
           t.specialty.toLowerCase().includes(query) ||
           t.phone.toLowerCase().includes(query) ||
+          t.address.toLowerCase().includes(query) ||
           t.note.toLowerCase().includes(query);
       });
 
@@ -2622,13 +2609,14 @@
                   </div>
                   <p class="text-[11px] font-medium text-teal-800">${escapeHtml(t.specialty || 'ຊ່າງສ້ອມທົ່ວໄປ')}</p>
                   ${t.phone ? `<a href="tel:${escapeHtml(t.phone)}" class="inline-block text-[11px] text-slate-600 hover:text-teal-800 font-medium">📞 ${escapeHtml(t.phone)}</a>` : ''}
+                  ${t.address ? `<p class="text-[11px] text-slate-600">📍 ${escapeHtml(t.address)}</p>` : ''}
                   ${t.note ? `<p class="text-[11px] text-slate-500">📝 ${escapeHtml(t.note)}</p>` : ''}
                 </div>
               </div>
 
               <div class="flex items-center gap-1 shrink-0">
                 <button type="button" onclick="editTechnician('${t.id}')" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 text-[11px] font-semibold cursor-pointer">✏️ ແກ້ໄຂ</button>
-                <button type="button" onclick="deleteTechnician('${t.id}')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-semibold cursor-pointer">🗑️ ລຶບ</button>
+                <button type="button" onclick="deleteTechnician('${t.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-semibold cursor-pointer">🗑️ ລຶບ</button>
               </div>
             </div>
 
@@ -2677,6 +2665,28 @@
       reader.readAsDataURL(file);
     }
 
+    function handleLogoFileUpload(e) {
+      const file = e && e.target && e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        if (ev && ev.target && ev.target.result) {
+          document.getElementById('shopLogoInput').value = ev.target.result;
+          showToast('ໂຫຼດຮູບໂລໂກ້ຮ້ານແລ້ວ • ກົດບັນທຶກຂໍ້ມູນຮ້ານ');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function applyLogoBoxContent(boxEl, logoUrl) {
+      if (!boxEl) return;
+      if (logoUrl) {
+        boxEl.innerHTML = `<img src="${escapeHtml(logoUrl)}" alt="ໂລໂກ້ຮ້ານ" class="w-full h-full object-cover" />`;
+      } else {
+        boxEl.textContent = 'LY';
+      }
+    }
+
     function saveShopSettings() {
       state.shop = {
         name: (document.getElementById('shopNameInput').value || '').trim() || 'LY FIXMAN',
@@ -2684,7 +2694,8 @@
         phone: (document.getElementById('shopPhoneInput').value || '').trim(),
         facebook: (document.getElementById('shopFacebookInput').value || '').trim(),
         address: (document.getElementById('shopAddressInput').value || '').trim(),
-        qrUrl: (document.getElementById('shopQrInput').value || '').trim()
+        qrUrl: (document.getElementById('shopQrInput').value || '').trim(),
+        logoUrl: (document.getElementById('shopLogoInput').value || '').trim()
       };
       saveLocalState();
       appendActivityLog('ແກ້ໄຂຂໍ້ມູນຮ້ານ', state.shop.name);
@@ -2720,6 +2731,8 @@
     function renderShopHeader() {
       document.getElementById('headerShopName').textContent = state.shop.name || 'LY FIXMAN';
       document.getElementById('headerSlogan').textContent = state.shop.slogan || '';
+      applyLogoBoxContent(document.getElementById('headerLogoBox'), state.shop.logoUrl || '');
+      applyLogoBoxContent(document.getElementById('billLogoBox'), state.shop.logoUrl || '');
       const loginTitle = document.getElementById('loginShopTitle');
       if (loginTitle) loginTitle.textContent = state.shop.name || 'LY FIXMAN';
       document.getElementById('shopNameInput').value = state.shop.name || '';
@@ -2728,6 +2741,7 @@
       document.getElementById('shopFacebookInput').value = state.shop.facebook || '';
       document.getElementById('shopAddressInput').value = state.shop.address || '';
       document.getElementById('shopQrInput').value = state.shop.qrUrl || '';
+      if (document.getElementById('shopLogoInput')) document.getElementById('shopLogoInput').value = state.shop.logoUrl || '';
       document.getElementById('gasUrlInput').value = state.gasUrl || '';
 
       const rates = Object.assign({}, DEFAULT_RATES, state.rates || {});
@@ -2917,6 +2931,7 @@
                 specialty: String((obj && obj.specialty) || '').trim(),
                 phone: String((obj && obj.phone) || '').trim(),
                 status: String((obj && obj.status) || 'ພ້ອມຮັບງານ').trim(),
+                address: String((obj && obj.address) || '').trim(),
                 note: String((obj && obj.note) || '').trim(),
                 updatedAt: (obj && obj.updatedAt) || Date.now()
               });
@@ -2924,6 +2939,7 @@
               const cur = combinedTechMap.get(key);
               if (!cur.phone && obj && obj.phone) cur.phone = String(obj.phone).trim();
               if (!cur.specialty && obj && obj.specialty) cur.specialty = String(obj.specialty).trim();
+              if (!cur.address && obj && obj.address) cur.address = String(obj.address).trim();
             }
           };
           (Array.isArray(state.techs) ? state.techs : []).forEach(addToCombined);
@@ -3218,12 +3234,10 @@
           <div class="space-y-1.5">
             <div class="border-b border-dotted border-slate-400 w-3/4 mx-auto h-6"></div>
             <p class="text-xs font-bold text-slate-900">ເຈົ້າຂອງຮ້ານ</p>
-            <p class="text-[10px] text-slate-400">(ລາຍເຊັນ ແລະ ປະທັບຕາ)</p>
           </div>
           <div class="space-y-1.5">
             <div class="border-b border-dotted border-slate-400 w-3/4 mx-auto h-6"></div>
             <p class="text-xs font-bold text-slate-900">ຜູ້ສະຫຼຸບ</p>
-            <p class="text-[10px] text-slate-400">(ລາຍເຊັນຜູ້ລາຍງານ)</p>
           </div>
         </div>
       `;
@@ -3622,11 +3636,6 @@
       ctx.textAlign = 'center';
       ctx.fillText('ເຈົ້າຂອງຮ້ານ', 315, sigLineY - 52);
       ctx.fillText('ຜູ້ສະຫຼຸບ', 925, sigLineY - 52);
-
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = '17px "Noto Sans Lao", sans-serif';
-      ctx.fillText('(ລາຍເຊັນ ແລະ ປະທັບຕາ)', 315, sigLineY + 28);
-      ctx.fillText('(ລາຍເຊັນຜູ້ລາຍງານ)', 925, sigLineY + 28);
       ctx.textAlign = 'left';
     }
 
